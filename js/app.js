@@ -773,6 +773,38 @@ $('#fsBtn').addEventListener('click', () => {
   else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
 });
 
+/* ---------- Close button and the phone's back button ---------- */
+// Only in the installed app (Google Play or home screen). In a browser tab, the tab's own X closes it.
+const installed = matchMedia('(display-mode: fullscreen), (display-mode: standalone), (display-mode: minimal-ui)').matches || document.referrer.startsWith('android-app://') || navigator.standalone === true;
+let toastTimer = 0;
+function toast(t, ms = 2000) { $('#toastText').textContent = t; $('#toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('#toast').hidden = true; }, ms); }
+function exitApp() {
+  try { window.close(); } catch (e) {}
+  // Android app: stepping back past the first page closes it
+  setTimeout(() => { history.go(-(history.state && history.state.cy === 'top' ? 2 : 1)); }, 120);
+}
+let closeArmed = 0;
+$('#closeBtn').addEventListener('click', () => {
+  if (Date.now() - closeArmed < 2000) { $('#toast').hidden = true; return exitApp(); }
+  closeArmed = Date.now(); toast('Tap × again to close');
+});
+if (installed) {
+  $('#closeBtn').hidden = false;
+  // A spare history step so the back button lands here instead of leaving the app
+  history.replaceState({ cy: 'root' }, ''); history.pushState({ cy: 'top' }, '');
+  let backArmed = 0, refill = 0;
+  addEventListener('popstate', () => {
+    clearTimeout(refill);
+    const again = () => history.pushState({ cy: 'top' }, '');
+    if (!$('#sheetWrap').hidden) { $('#sheetWrap').hidden = true; return again(); }   // close Settings first
+    if (game) { endGame(); return again(); }                                          // leave the game
+    if (screen !== 'home') { go('home'); return again(); }                            // back to the clock
+    // On Home: press back twice within 2 seconds to exit
+    backArmed = Date.now(); toast('Press back again to exit');
+    refill = setTimeout(() => { if (history.state && history.state.cy === 'root') again(); }, 2000);
+  });
+}
+
 /* ---------- Main tick ---------- */
 let lastMinute = -1;
 function tick() {

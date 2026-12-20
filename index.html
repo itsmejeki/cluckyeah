@@ -27,6 +27,7 @@
       <button class="card iconbtn wide" id="wxBtn" aria-haspopup="true"><div class="ps"></div><div class="pp"></div><span class="ico" id="wxIcon"></span><span id="wxLabel">Sunny</span></button>
       <button class="card iconbtn" id="fsBtn" aria-label="Full screen"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="card iconbtn" id="setBtn" aria-label="Settings"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1-2-.7-1.1 0-2.5 1.4-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
+      <button class="card iconbtn" id="closeBtn" aria-label="Close CluckYeah" hidden><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
 
@@ -162,6 +163,7 @@
 </div>
 
 <!-- Settings sheet -->
+<div id="toast" class="card toast" role="status" aria-live="polite" hidden><div class="ps"></div><div class="pp"></div><span id="toastText"></span></div>
 <div id="sheetWrap" hidden>
   <div class="card sheet" id="sheet" role="dialog" aria-label="Settings"><div class="ps"></div><div class="pp"></div>
     <div class="head-row"><h1>Settings</h1><button class="big primary small-btn" id="setDone">Done</button></div>

@@ -48,7 +48,7 @@ h1{margin:0;font-size:44px;line-height:1}
 .screen{position:absolute;inset:0;pointer-events:none}
 .screen>*{pointer-events:auto}
 .main-card{position:absolute;left:528px;width:640px;top:50%;transform:translateY(-50%);padding:26px 32px 28px;display:flex;flex-direction:column;gap:14px;max-height:668px}
-#home .clock-card{top:96px;transform:none;gap:18px;padding:28px 34px 30px}
+#home .clock-card{top:382px;transform:translateY(-50%);gap:18px;padding:28px 34px 30px}
 .head-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .note{font-size:19px;font-weight:400;opacity:.9}
 .lbl{font-size:22px}

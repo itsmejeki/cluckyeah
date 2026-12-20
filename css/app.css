@@ -206,3 +206,6 @@ body.portrait .modes{left:160px;top:1150px}
 body.portrait .sheet{width:760px}
 body.portrait .sheet-grid{grid-template-columns:1fr}
 #locCity{font-family:inherit;font-size:19px;font-weight:inherit;border:2px solid #C9A27E;border-radius:10px;background:#FFFDF7;height:38px;padding:0 10px;width:220px;color:inherit;user-select:text}
+
+/* Battery saver: no idle motion (timers and the breathing guide still work) */
+body.saver .k,body.saver .k *,body.saver .r,body.saver .r *,body.saver .desk-prop *,body.saver .seed{animation:none!important}

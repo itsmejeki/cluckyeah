@@ -16,7 +16,7 @@ const defaults = {
   wear: { head: null, face: null, neck: null, pin: null, bg: null },
   wx: null, bg: 'photos', font: 'Gaegu', h24: false, sound: true, remindAt: '10:00',
   studyKind: 'Study', studyBreak: 5, studyMins: 25, tech: 0, brLen: 3, ask: null,
-  wxLoc: { name: 'Westmont, IL', lat: 41.80, lon: -87.98 }, lastWx: null, best: 0
+  wxLoc: { name: 'Westmont, IL', lat: 41.80, lon: -87.98 }, lastWx: null, best: 0, saver: 'auto'
 };
 let S;
 try { S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, defaults); }
@@ -76,8 +76,21 @@ const chime = () => { tone(784, .5, .16, 0); tone(988, .5, .16, .22); tone(1175,
 
 /* ---------- Keep the screen awake ---------- */
 let lock = null;
-async function wake() { try { if ('wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } } catch (e) {} }
+async function wake() { if (saverOn) return; try { if ('wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
+
+/* ---------- Battery saver ----------
+   Auto: when the tablet is on battery and at 20% or less, the chick and rewards stop moving
+   and the screen is allowed to sleep. On: always. Off: never. */
+let bat = null, saverOn = false;
+function updatePower() {
+  const low = bat && !bat.charging && bat.level <= 0.2;
+  saverOn = S.saver === 'on' || (S.saver === 'auto' && !!low);
+  document.body.classList.toggle('saver', saverOn);
+  if (saverOn && lock) { lock.release().catch(() => {}); lock = null; }
+  if (!saverOn) wake();
+}
+if (navigator.getBattery) navigator.getBattery().then(b => { bat = b; b.addEventListener('levelchange', updatePower); b.addEventListener('chargingchange', updatePower); updatePower(); }).catch(() => {});
 addEventListener('pointerdown', () => { audio(); wake(); }, { once: true });
 
 /* ---------- Background, weather and colors ---------- */
@@ -103,7 +116,7 @@ function liveKind() {
   return 'clear';
 }
 async function fetchWeather() {
-  if (!navigator.onLine) return;
+  if (!navigator.onLine || document.hidden) return;
   const L = S.wxLoc || defaults.wxLoc;
   try {
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&current=weather_code,is_day,temperature_2m&temperature_unit=fahrenheit&timezone=auto`);
@@ -639,7 +652,9 @@ function renderSettings() {
   buildWxChoices();
   $('#h24').checked = S.h24; $('#sound').checked = S.sound; $('#remindAt').value = S.remindAt;
   $('#locName').textContent = (S.wxLoc || defaults.wxLoc).name;
+  $('#saverChoices').innerHTML = [['auto', 'Auto (low battery)'], ['on', 'On'], ['off', 'Off']].map(([k, l]) => `<button class="chip${S.saver === k ? ' on' : ''}" data-saver="${k}">${l}</button>`).join('');
 }
+$('#saverChoices').addEventListener('click', e => { const b = e.target.closest('[data-saver]'); if (!b) return; S.saver = b.dataset.saver; save(); updatePower(); renderSettings(); });
 function setLoc(name, lat, lon) { S.wxLoc = { name, lat: +(+lat).toFixed(3), lon: +(+lon).toFixed(3) }; S.lastWx = null; save(); renderSettings(); fetchWeather(); }
 $('#locHere').addEventListener('click', () => {
   if (!navigator.geolocation) { $('#locMsg').textContent = 'This tablet can’t share its location.'; return; }
@@ -723,6 +738,6 @@ function opening() {
 }
 
 /* ---------- Start ---------- */
-applyFont(); applyTheme(); refreshClock(); go('home'); opening(); fetchWeather();
+applyFont(); applyTheme(); refreshClock(); go('home'); opening(); fetchWeather(); updatePower();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

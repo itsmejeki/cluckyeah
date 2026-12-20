@@ -822,18 +822,20 @@ const installed = matchMedia('(display-mode: fullscreen), (display-mode: standal
 let toastTimer = 0;
 function toast(t, ms = 2000) { $('#toastText').textContent = t; $('#toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('#toast').hidden = true; }, ms); }
 const isAndroid = /Android/i.test(navigator.userAgent);
+const HOME_INTENT = 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;launchFlags=0x10000000;end';
 function exitApp() {
-  // Installed on a computer: the app's own window can close itself
-  try { window.close(); } catch (e) {}
-  // On Android a web page can't close its app, so go to the home screen instead (same as pressing Home)
-  if (isAndroid) setTimeout(() => {
-    if (document.visibilityState === 'visible')
-      location.href = 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;launchFlags=0x10000000;end';
-  }, 150);
+  if (isAndroid) {
+    // Android won't let a page close its app, so jump to the home screen right inside the tap
+    location.href = HOME_INTENT;
+  } else {
+    try { window.close(); } catch (e) {}   // installed on a computer: the window can close itself
+  }
+  // Still here? Say how to close, instead of asking again
+  setTimeout(() => { if (document.visibilityState === 'visible') toast(isAndroid ? 'Press back twice, or swipe up, to close' : 'Close this window to exit', 3500); }, 700);
 }
 let closeArmed = 0;
 $('#closeBtn').addEventListener('click', () => {
-  if (Date.now() - closeArmed < 2000) { $('#toast').hidden = true; return exitApp(); }
+  if (Date.now() - closeArmed < 2500) { closeArmed = 0; $('#toast').hidden = true; return exitApp(); }
   closeArmed = Date.now(); toast('Tap × again to close');
 });
 if (installed) {

@@ -18,6 +18,36 @@ window.DATA = {
   noRest: ['Lymph and fascia flow'],
   defaultRoutine: [['Neck rolls', 30], ['Shoulder stretch', 30], ['Hamstring stretch', 60], ['Hip flexor stretch', 60], ['Cat-cow', 45], ['Child’s pose', 60]],
 
+  // Which move the chick does for each stretch (css/poses.css). Anything not listed uses the jumping jacks.
+  poses: {
+    'p-neck': ['Neck rolls', 'Ear to shoulder', 'Upper trap stretch', 'Neck side tilts'],
+    'p-shrug': ['Shoulder rolls', 'Shoulder rolls with breath'],
+    'p-reach': ['Shoulder stretch', 'Wrist and forearm stretch'],
+    'p-open': ['Doorway chest opener', 'Belly breaths with arm raise'],
+    'p-twist': ['Seated spinal twist', 'Rag-doll twists', 'Lying twist', 'Hip circles'],
+    'p-side': ['Side reach'],
+    'p-fold': ['Hamstring stretch', 'Child’s pose', 'Knees to chest', 'Butterfly stretch'],
+    'p-catcow': ['Cat-cow', 'Pelvic tilts'],
+    'p-lunge': ['Standing hip flexor stretch', 'Hip flexor stretch', 'Quad stretch', 'Calf stretch'],
+    'p-bounce': ['Heel bounces', 'Light hops in place', 'Ankle circles'],
+    'p-shake': ['Shake out arms and hands', 'Loose arm swings'],
+    'p-rest': ['Legs up the wall', 'Glute bridge hold', 'Thread the needle', 'Figure-four stretch', 'Deep breaths']
+  },
+
+  // Random nudges: [line, button]. b = Breathe now, s = Stretch now, t = Thanks
+  nudges: [
+    ['Take a breath with me? Just one minute.', 'b'], ['Have you relaxed your shoulders yet?', 't'],
+    ['Peep! Unclench that jaw.', 't'], ['Look away from the screen for 20 seconds.', 't'],
+    ['Sip some water. Stay egg-stra hydrated.', 't'], ['Let’s fluff our feathers: a quick stretch?', 's'],
+    ['In through the beak… I mean nose. Out slowly.', 'b'], ['You’ve been brooding a while. Break time?', 's'],
+    ['Wing check: roll those shoulders back.', 's'], ['Cheep thrills: three deep breaths.', 'b'],
+    ['Don’t get cooped up. Stand and stretch!', 's'], ['Feeling ruffled? Let’s breathe it out.', 'b'],
+    ['Sit tall like a rooster. How’s that posture?', 't'], ['Hatch a little calm: box breathing?', 'b'],
+    ['Blink, blink. Rest your eyes a moment.', 't'], ['Egg-hale… and exhale. Nice.', 'b'],
+    ['Nest a minute. You’ve earned it.', 't'], ['Shake your tail feathers, then settle in.', 's'],
+    ['Peck around: name five things you can see.', 't'], ['Cluck in with yourself. How are you feeling?', 't']
+  ],
+
   // How to do it, and where you feel it
   how: {
     'Neck rolls': ['Drop your chin to your chest, then slowly roll your head side to side in a half circle. Keep your shoulders loose.', 'Back and sides of your neck'],

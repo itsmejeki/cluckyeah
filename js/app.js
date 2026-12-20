@@ -16,7 +16,7 @@ const defaults = {
   wear: { head: null, face: null, neck: null, pin: null, bg: null },
   wx: null, bg: 'photos', font: 'Gaegu', h24: false, sound: true, remindAt: '10:00',
   studyKind: 'Study', studyBreak: 5, studyMins: 25, tech: 0, brLen: 3, ask: null,
-  wxLoc: { name: 'Westmont, IL', lat: 41.80, lon: -87.98 }, lastWx: null, best: 0, saver: 'auto'
+  wxLoc: { name: 'Westmont, IL', lat: 41.80, lon: -87.98 }, lastWx: null, best: 0, saver: 'auto', nudges: true, nextNudge: 0, nudgeBag: []
 };
 let S;
 try { S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, defaults); }
@@ -72,6 +72,16 @@ function tone(f, dur, vol = .18, when = 0) {
 const beepShort = () => tone(880, .15);
 const beepLong = () => tone(660, .6);
 const softBeep = () => tone(520, .25, .1);
+function chirp() {
+  if (!S.sound) return; const c = audio(); if (!c) return;
+  [0, .16].forEach(w => {
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + w;
+    o.type = 'sine'; o.frequency.setValueAtTime(2300, t); o.frequency.exponentialRampToValueAtTime(3400, t + .06); o.frequency.exponentialRampToValueAtTime(2600, t + .1);
+    o.connect(g); g.connect(c.destination);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
+    o.start(t); o.stop(t + .14);
+  });
+}
 const chime = () => { tone(784, .5, .16, 0); tone(988, .5, .16, .22); tone(1175, .9, .16, .44); };
 
 /* ---------- Keep the screen awake ---------- */
@@ -181,6 +191,7 @@ function applyFont() {
 /* ---------- The chick ---------- */
 let screen = 'home', chickMode = 'idle', overrideMode = null, overrideTimer = 0, lastChick = '';
 const EGGS = ['egg', 'crack1', 'about', 'cracking'];
+const POSE = {}; for (const [cls, names] of Object.entries(D.poses)) names.forEach(n => { POSE[n] = cls; });
 const EGG_MODE = { egg: 'egg0', crack1: 'egg1', about: 'egg2', cracking: 'egg2' };
 const SHADOW = '<ellipse class="k-shadow" cx="60" cy="121" rx="26" ry="4" fill="rgba(74,46,34,.18)"></ellipse>';
 function chickSVG(stageKey, mode, { wear = true, backdrop = false, label = 'The CluckYeah chick' } = {}) {
@@ -204,8 +215,8 @@ function modeFor() {
   const h = new Date().getHours(), night = h >= 20 || h < 5;
   const stage = stageFor(totalDays()).key;
   if (EGGS.includes(stage)) return EGG_MODE[stage];
-  if (screen === 'home') { if (askShowing) return 'wave'; return night ? 'sleepy' : 'idle'; }
-  if (screen === 'stretch') return 'stretch';
+  if (screen === 'home') { if (askShowing || nudgeShowing) return 'wave'; return night ? 'sleepy' : 'idle'; }
+  if (screen === 'stretch') { const st = srRun && srRun.steps[srRun.i]; if (st && st.rest) return 'p-rest'; return (st && POSE[st.n]) || 'stretch'; }
   if (screen === 'study') return 'study ' + D.study.mode[S.studyKind];
   if (screen === 'breathe') return brRun ? 'bj' : 'breathe';
   if (screen === 'ourchick') return stage === 'rooster' ? 'idle' : 'preen';
@@ -234,7 +245,7 @@ let askShowing = false, punTimer = 0;
 const bubble = (t, ask = false) => { $('#bubbleText').textContent = t; $('#bubble').classList.toggle('ask', ask); };
 function randomPun() { return D.puns[Math.floor(Math.random() * D.puns.length)]; }
 function punTick() {
-  if (askShowing || brRun) return;
+  if (askShowing || nudgeShowing || brRun) return;
   if (screen === 'study' && !stRun) return;
   bubble(randomPun());
 }
@@ -244,12 +255,65 @@ function checkAsk() {
   if (!S.ask || S.ask.date !== k) { S.ask = { date: k, at: 9 * 60 + Math.floor(Math.random() * 600) }; save(); }
   const mins = now.getHours() * 60 + now.getMinutes();
   const want = screen === 'home' && !doneToday() && mins >= S.ask.at && mins < 22 * 60;
+  if (want && nudgeShowing) return;
   if (want !== askShowing) {
     askShowing = want;
     if (want) bubble('Have you stretched today?', true); else bubble(randomPun());
     renderChick();
   }
 }
+
+/* ---------- Random nudges (like a Breathelet: no schedule, a gentle surprise) ---------- */
+let nudgeShowing = false, nudgeFade = 0;
+const QUIET_FROM = 21, QUIET_TO = 8;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const isQuiet = d => d.getHours() >= QUIET_FROM || d.getHours() < QUIET_TO;
+function planNudge(from = Date.now(), lo = 60, hi = 120) {
+  const t = new Date(from + rnd(lo, hi) * 60000);
+  if (isQuiet(t)) { // wait for a random time after 8 AM
+    if (t.getHours() >= QUIET_FROM) t.setDate(t.getDate() + 1);
+    t.setHours(QUIET_TO, 0, 0, 0); t.setTime(t.getTime() + rnd(0, 60) * 60000);
+  }
+  S.nextNudge = t.getTime(); save();
+}
+function pushNudge(mins = 30) { if (S.nextNudge && S.nextNudge - Date.now() < mins * 60000) planNudge(Date.now(), mins, mins + 30); }
+function nextLine() {
+  if (!S.nudgeBag || !S.nudgeBag.length) { // shuffle all 20, none repeats until every one has shown
+    S.nudgeBag = D.nudges.map((_, i) => i);
+    for (let i = S.nudgeBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [S.nudgeBag[i], S.nudgeBag[j]] = [S.nudgeBag[j], S.nudgeBag[i]]; }
+  }
+  const i = S.nudgeBag.shift(); save(); return D.nudges[i] || D.nudges[0];
+}
+const BUSY = () => srRun || stRun || brRun || game;
+function checkNudge() {
+  if (!S.nudges) return;
+  if (!S.nextNudge) return planNudge();
+  const now = Date.now(); if (now < S.nextNudge || nudgeShowing) return;
+  if (isQuiet(new Date())) return planNudge(now, 0, 0);
+  if (screen !== 'home' || BUSY() || askShowing || document.visibilityState !== 'visible' || $('#opening')) return; // try again next minute
+  showNudge();
+}
+function showNudge() {
+  const [line, kind] = nextLine();
+  nudgeShowing = true; planNudge();
+  $('#bubbleText').textContent = line; $('#bubble').classList.add('ask', 'nudge');
+  const go1 = $('#nuGo');
+  go1.hidden = kind === 't'; go1.textContent = kind === 'b' ? 'Breathe now' : 'Stretch now'; go1.dataset.to = kind === 'b' ? 'breathe' : 'stretch';
+  $('#nuLater').textContent = kind === 't' ? 'Thanks!' : 'Later';
+  $('#bubbleActs').hidden = false;
+  chirp();
+  clearTimeout(overrideTimer); overrideMode = 'nudge'; renderChick();
+  overrideTimer = setTimeout(() => { overrideMode = null; renderChick(); }, 2600);
+  clearTimeout(nudgeFade); nudgeFade = setTimeout(() => endNudge(), 120000);
+}
+function endNudge(quiet) {
+  if (!nudgeShowing) return;
+  nudgeShowing = false; clearTimeout(nudgeFade);
+  $('#bubble').classList.remove('ask', 'nudge'); $('#bubbleActs').hidden = true;
+  if (!quiet) { bubble(randomPun()); checkAsk(); renderChick(); }
+}
+$('#nuLater').addEventListener('click', e => { e.stopPropagation(); endNudge(); });
+$('#nuGo').addEventListener('click', e => { e.stopPropagation(); const to = e.currentTarget.dataset.to; endNudge(true); go(to); });
 
 /* ---------- Home ---------- */
 function refreshClock() {
@@ -307,7 +371,7 @@ function go(name) {
   if (game) endGame(true);
   for (const s of ['home', 'stretch', 'study', 'breathe', 'ourchick', 'game']) $('#' + s).hidden = s !== name;
   $('#desk').hidden = name !== 'study';
-  askShowing = false;
+  askShowing = false; endNudge(true);
   if (name === 'home') { refreshHome(); bubble(randomPun()); checkAsk(); }
   if (name === 'stretch') { showStretch('setup'); bubble('Let’s wing it!'); }
   if (name === 'study') { showStudy('setup'); }
@@ -374,7 +438,7 @@ function nextStep() {
   $('#srCount').classList.toggle('rest', st.rest);
   const nx = r.steps.slice(r.i + 1).find(s => !s.rest);
   $('#srNext').textContent = nx ? `Next: ${nx.n} · ${secLabel(nx.s)}` : 'Last one!';
-  tickStretch();
+  renderChick(); tickStretch();
 }
 function tickStretch() {
   const r = srRun; if (!r) return;
@@ -390,9 +454,9 @@ function tickStretch() {
 $('#srPause').addEventListener('click', () => { const r = srRun; if (!r) return; if (r.paused) { r.end = Date.now() + r.left * 1000; r.paused = false; $('#srPause').textContent = 'Pause'; } else { r.left = (r.end - Date.now()) / 1000; r.paused = true; $('#srPause').textContent = 'Resume'; } });
 $('#srSkip').addEventListener('click', () => { if (srRun) nextStep(); });
 $('#srStop').addEventListener('click', () => { stopStretch(); showStretch('setup'); });
-function stopStretch() { srRun = null; }
+function stopStretch() { if (srRun) { srRun = null; renderChick(); } }
 function finishStretch() {
-  const r = srRun; srRun = null; chime();
+  const r = srRun; srRun = null; chime(); pushNudge();
   if (r.full) markToday(true);
   const mins = Math.max(1, Math.round(r.total / 60));
   $('#sdText').textContent = r.full ? `${r.count} stretches in about ${mins} min. Today is marked as stretched.` : `${mins} minute of stretching. Nice!`;
@@ -449,7 +513,7 @@ $('#stPause').addEventListener('click', () => { const r = stRun; if (!r) return;
 $('#stSkip').addEventListener('click', () => { if (stRun) nextBlock(); });
 $('#stStop').addEventListener('click', () => { stopStudy(); showStudy('setup'); });
 function stopStudy() { stRun = null; }
-function finishStudy() { stRun = null; chime(); showStudy('done'); bubble('Egg-cellent focus!'); celebrate(); }
+function finishStudy() { stRun = null; chime(); pushNudge(); showStudy('done'); bubble('Egg-cellent focus!'); celebrate(); }
 $('#deskStretch').addEventListener('click', () => { go('stretch'); const l = D.routines['Sat a lot']; startStretch(l.map(([n, s]) => ({ n, s })), S.rest, true); });
 
 /* ---------- BREATHE ---------- */
@@ -526,7 +590,7 @@ $('#brPause').addEventListener('click', () => {
 });
 $('#brStop').addEventListener('click', () => { stopBreathe(); showBreathe('setup'); bubble('Ready when you are'); renderChick(true); });
 function stopBreathe() { brRun = null; windAnims.forEach(a => a.cancel()); windAnims = []; }
-function finishBreathe() { stopBreathe(); chime(); showBreathe('setup'); bubble('Nice work!'); celebrate(); }
+function finishBreathe() { stopBreathe(); chime(); pushNudge(); showBreathe('setup'); bubble('Nice work!'); celebrate(); }
 
 /* ---------- PECK THE SEEDS (break game) ---------- */
 let game = null;
@@ -650,7 +714,7 @@ function renderSettings() {
     D.plainColors.map(([n, c]) => `<button class="swatch${S.bg === c ? ' on' : ''}" data-bg="${c}" style="background:${c}" aria-label="${n}"></button>`).join('');
   $('#fontChoices').innerHTML = D.fonts.map(f => `<button class="font-opt${S.font === f ? ' on' : ''}" data-font="${f}" style="font-family:'${f}';font-weight:${D.fontWeight[f]}"><b>${f}</b><span>2:47 · Cluck yeah!</span></button>`).join('');
   buildWxChoices();
-  $('#h24').checked = S.h24; $('#sound').checked = S.sound; $('#remindAt').value = S.remindAt;
+  $('#h24').checked = S.h24; $('#sound').checked = S.sound; $('#nudgeOn').checked = S.nudges; $('#remindAt').value = S.remindAt;
   $('#locName').textContent = (S.wxLoc || defaults.wxLoc).name;
   $('#saverChoices').innerHTML = [['auto', 'Auto (low battery)'], ['on', 'On'], ['off', 'Off']].map(([k, l]) => `<button class="chip${S.saver === k ? ' on' : ''}" data-saver="${k}">${l}</button>`).join('');
 }
@@ -698,6 +762,7 @@ $('#customColor').addEventListener('input', e => { S.bg = e.target.value; save()
 $('#fontChoices').addEventListener('click', e => { const b = e.target.closest('[data-font]'); if (!b) return; S.font = b.dataset.font; save(); applyFont(); renderSettings(); });
 $('#h24').addEventListener('change', e => { S.h24 = e.target.checked; save(); refreshClock(); });
 $('#sound').addEventListener('change', e => { S.sound = e.target.checked; save(); });
+$('#nudgeOn').addEventListener('change', e => { S.nudges = e.target.checked; if (S.nudges) planNudge(); else endNudge(); save(); });
 $('#remindAt').addEventListener('change', e => { S.remindAt = e.target.value || '10:00'; save(); refreshHome(); });
 $('#testBeep').addEventListener('click', () => { const was = S.sound; S.sound = true; chime(); S.sound = was; });
 
@@ -713,7 +778,7 @@ let lastMinute = -1;
 function tick() {
   refreshClock();
   const m = new Date().getMinutes();
-  if (m !== lastMinute) { lastMinute = m; applyTheme(); if (screen === 'home') { refreshHome(); checkAsk(); } renderChick(); }
+  if (m !== lastMinute) { lastMinute = m; applyTheme(); if (screen === 'home') { refreshHome(); checkAsk(); } checkNudge(); renderChick(); }
 }
 setInterval(tick, 1000);
 setInterval(() => { tickStretch(); tickStudy(); tickBreathe(); }, 200);

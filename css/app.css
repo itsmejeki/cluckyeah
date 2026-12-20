@@ -209,3 +209,10 @@ body.portrait .sheet-grid{grid-template-columns:1fr}
 
 /* Battery saver: no idle motion (timers and the breathing guide still work) */
 body.saver .k,body.saver .k *,body.saver .r,body.saver .r *,body.saver .desk-prop *,body.saver .seed{animation:none!important}
+/* Random nudges: the bubble grows two buttons */
+.bubble.nudge{flex-direction:column;gap:12px;font-size:26px}
+.bubble .acts{display:flex;gap:10px;justify-content:center}
+.bubble .acts[hidden]{display:none}
+.bubble .pill{border-radius:999px;padding:8px 18px;font-size:21px;background:#FFFDF7;box-shadow:0 2px 0 rgba(138,99,66,.35);font-family:inherit;font-weight:inherit;color:inherit}
+.bubble .pill.go{background:var(--accent);color:var(--accent-ink,#FFFDF7)}
+.bubble .pill[hidden]{display:none}

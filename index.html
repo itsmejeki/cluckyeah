@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/poses.css">
 <link rel="stylesheet" href="css/app.css">
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </head>
@@ -31,6 +32,7 @@
 
   <!-- The chick, his bubble and his desk -->
   <div class="card bubble" id="bubble" aria-live="polite"><div class="ps"></div><div class="pp"></div><span id="bubbleText">Cluck yeah, keep going!</span>
+    <div class="acts" id="bubbleActs" hidden><button class="pill go" id="nuGo">Breathe now</button><button class="pill" id="nuLater">Later</button></div>
     <svg class="tail" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 2 C14 8 18 18 16 28 C24 18 30 10 36 2Z"/></svg></div>
   <button id="chickBtn" aria-label="Tap the chick to make him jump"></button>
   <div id="desk" hidden></div>
@@ -173,7 +175,7 @@
         <div class="row wrap"><span class="lbl small">Weather location:</span><b id="locName">Westmont, IL</b><button class="chip" id="locHere">Use this tablet’s location</button></div>
         <div class="row"><input id="locCity" type="text" placeholder="Type a city" aria-label="City for the weather"><button class="chip" id="locSet">Set</button><span class="note" id="locMsg"></span></div>
         <div class="row"><label class="lbl small" for="remindAt">Stretch reminder</label><input type="time" id="remindAt" value="10:00"></div>
-        <div class="row"><label class="toggle"><input type="checkbox" id="h24"> 24-hour clock</label><label class="toggle"><input type="checkbox" id="sound" checked> Beeps</label><button class="chip" id="testBeep">Test beep</button></div>
+        <div class="row"><label class="toggle"><input type="checkbox" id="h24"> 24-hour clock</label><label class="toggle"><input type="checkbox" id="sound" checked> Beeps</label><label class="toggle"><input type="checkbox" id="nudgeOn" checked> Chick nudges</label><button class="chip" id="testBeep">Test beep</button></div>
       </div>
       <div>
         <div class="lbl">Font (every page and card)</div>

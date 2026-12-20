@@ -1,0 +1,110 @@
+/* CluckYeah: a move for every stretch, plus the nudge hop. Parts move, nothing is redrawn. */
+/* ---- Stretch poses (parts move, nothing is redrawn) ---- */
+.k .k-foot-left,.k .k-foot-right{transform-box:fill-box;transform-origin:50% 0}
+.k .k-eyes{transform-box:fill-box;transform-origin:50% 50%}
+/* 1 neck: slow tilt side to side, eyes closed */
+@keyframes p-nk{0%,100%{transform:rotate(0)}20%,35%{transform:rotate(-13deg)}65%,80%{transform:rotate(13deg)}}
+@keyframes p-shut{0%,100%{transform:scaleY(.15)}}
+.k.p-neck .k-chick,.k.p-neck .k-rooster{animation:p-nk 6s ease-in-out infinite}
+.k.p-neck .k-eye-left,.k.p-neck .k-eye-right{transform:scaleY(.15)}
+.k.p-neck .k-tuft{animation:k-sway 3s ease-in-out infinite}
+/* 2 shrug: both wings lift, body rises, then roll down */
+@keyframes p-shb{0%,60%,100%{transform:scale(1,1)}25%,40%{transform:scale(.97,1.05)}}
+@keyframes p-shl{0%,60%,100%{transform:rotate(0)}25%,40%{transform:rotate(38deg)}50%{transform:rotate(-12deg)}}
+@keyframes p-shr{0%,60%,100%{transform:rotate(0)}25%,40%{transform:rotate(-38deg)}50%{transform:rotate(12deg)}}
+.k.p-shrug .k-chick,.k.p-shrug .k-rooster{animation:p-shb 2.4s ease-in-out infinite}
+.k.p-shrug .k-wing-left{animation:p-shl 2.4s ease-in-out infinite}
+.k.p-shrug .k-wing-right{animation:p-shr 2.4s ease-in-out infinite}
+/* 3 reach and hold: one wing straight out, hold, switch */
+@keyframes p-rhr{0%,45%,100%{transform:rotate(0)}8%,40%{transform:rotate(-80deg)}}
+@keyframes p-rhl{0%,50%,95%,100%{transform:rotate(0)}58%,90%{transform:rotate(80deg)}}
+@keyframes p-rhb{0%,100%{transform:rotate(0)}8%,40%{transform:rotate(-3deg)}58%,90%{transform:rotate(3deg)}}
+.k.p-reach .k-wing-right{animation:p-rhr 6s ease-in-out infinite}
+.k.p-reach .k-wing-left{animation:p-rhl 6s ease-in-out infinite}
+.k.p-reach .k-chick,.k.p-reach .k-rooster{animation:p-rhb 6s ease-in-out infinite}
+/* 4 open up: wings float up wide, chest puffs, beak opens */
+@keyframes p-opb{0%,100%{transform:scale(1)}40%,60%{transform:scale(1.07)}}
+@keyframes p-opl{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(72deg)}}
+@keyframes p-opr{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(-72deg)}}
+@keyframes p-oo{0%,30%{opacity:0}31%,62%{opacity:1}63%,100%{opacity:0}}
+@keyframes p-oc{0%,30%{opacity:1}31%,62%{opacity:0}63%,100%{opacity:1}}
+.k.p-open .k-chick,.k.p-open .k-rooster{animation:p-opb 5s ease-in-out infinite}
+.k.p-open .k-wing-left{animation:p-opl 5s ease-in-out infinite}
+.k.p-open .k-wing-right{animation:p-opr 5s ease-in-out infinite}
+.k.p-open .k-beak-open{animation:p-oo 5s steps(1) infinite}
+.k.p-open .k-beak-closed{animation:p-oc 5s steps(1) infinite}
+/* 5 twist: body turns (squeezes), eyes look over the shoulder, wings follow */
+@keyframes p-twb{0%,100%{transform:scaleX(1)}20%,35%{transform:scaleX(.9) translateX(-3px)}65%,80%{transform:scaleX(.9) translateX(3px)}}
+@keyframes p-twe{0%,100%{transform:translateX(0)}20%,35%{transform:translateX(-6px)}65%,80%{transform:translateX(6px)}}
+@keyframes p-twl{0%,50%,100%{transform:rotate(0)}20%,35%{transform:rotate(30deg)}}
+@keyframes p-twr{0%,50%,100%{transform:rotate(0)}65%,80%{transform:rotate(-30deg)}}
+.k.p-twist .k-chick,.k.p-twist .k-rooster{animation:p-twb 4s ease-in-out infinite}
+.k.p-twist .k-eyes,.k.p-twist .k-beak,.k.p-twist .k-cheeks{animation:p-twe 4s ease-in-out infinite}
+.k.p-twist .k-wing-left{animation:p-twl 4s ease-in-out infinite}
+.k.p-twist .k-wing-right{animation:p-twr 4s ease-in-out infinite}
+/* 6 side bend: lean one way, the other wing reaches over */
+@keyframes p-sbb{0%,100%{transform:rotate(0)}20%,40%{transform:rotate(-11deg)}60%,80%{transform:rotate(11deg)}}
+@keyframes p-sbl{0%,50%,100%{transform:rotate(0)}60%,80%{transform:rotate(95deg)}}
+@keyframes p-sbr{0%,50%,100%{transform:rotate(0)}20%,40%{transform:rotate(-95deg)}}
+.k.p-side .k-chick,.k.p-side .k-rooster{animation:p-sbb 5s ease-in-out infinite}
+.k.p-side .k-wing-left{animation:p-sbl 5s ease-in-out infinite}
+.k.p-side .k-wing-right{animation:p-sbr 5s ease-in-out infinite}
+/* 7 fold: bows low and rounds, eyes close, slow breath */
+@keyframes p-fdb{0%,100%{transform:scale(1,1) translateY(0)}30%,75%{transform:scale(1.07,.84) translateY(2px)}50%{transform:scale(1.09,.82) translateY(2px)}}
+@keyframes p-fde{0%,22%,85%,100%{transform:scaleY(1)}30%,75%{transform:scaleY(.15)}}
+@keyframes p-fdl{0%,100%{transform:rotate(0)}30%,75%{transform:rotate(-25deg)}}
+@keyframes p-fdr{0%,100%{transform:rotate(0)}30%,75%{transform:rotate(25deg)}}
+.k.p-fold .k-chick,.k.p-fold .k-rooster{animation:p-fdb 6s ease-in-out infinite}
+.k.p-fold .k-eye-left,.k.p-fold .k-eye-right{animation:p-fde 6s ease-in-out infinite}
+.k.p-fold .k-wing-left{animation:p-fdl 6s ease-in-out infinite}
+.k.p-fold .k-wing-right{animation:p-fdr 6s ease-in-out infinite}
+/* 8 cat-cow: round up and look down, then dip and look up */
+@keyframes p-ccb{0%,100%{transform:scale(1.05,.93)}50%{transform:scale(.95,1.07)}}
+@keyframes p-cce{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+@keyframes p-cco{0%,35%,65%,100%{opacity:0}40%,60%{opacity:1}}
+@keyframes p-ccc{0%,35%,65%,100%{opacity:1}40%,60%{opacity:0}}
+.k.p-catcow .k-chick,.k.p-catcow .k-rooster{animation:p-ccb 4s ease-in-out infinite}
+.k.p-catcow .k-eyes,.k.p-catcow .k-beak,.k.p-catcow .k-cheeks{animation:p-cce 4s ease-in-out infinite}
+.k.p-catcow .k-beak-open{animation:p-cco 4s steps(1) infinite}
+.k.p-catcow .k-beak-closed{animation:p-ccc 4s steps(1) infinite}
+/* 9 lunge: one foot steps back, body leans into it, switch */
+.k.p-lunge .k-chick,.k.p-lunge .k-rooster{animation:p-lgb 6s ease-in-out infinite}
+@keyframes p-lgfr{0%,45%,100%{transform:translate(0,0)}8%,40%{transform:translate(10px,-2px)}}
+@keyframes p-lgfl{0%,50%,95%,100%{transform:translate(0,0)}58%,90%{transform:translate(-10px,-2px)}}
+@keyframes p-lgb{0%,100%{transform:rotate(0) scale(1,1)}8%,40%{transform:rotate(-7deg) scale(1.02,.96)}58%,90%{transform:rotate(7deg) scale(1.02,.96)}}
+.k.p-lunge .k-foot-right{animation:p-lgfr 6s ease-in-out infinite}
+.k.p-lunge .k-foot-left{animation:p-lgfl 6s ease-in-out infinite}
+/* 10 bounce: soft heel bounces and tiny hops */
+@keyframes p-bnb{0%,100%{transform:translateY(0) scale(1,1)}15%{transform:translateY(0) scale(1.05,.94)}35%{transform:translateY(-12px) scale(.97,1.04)}55%{transform:translateY(0) scale(1.05,.94)}70%{transform:translateY(0) scale(1,1)}}
+@keyframes p-bnf{0%,15%,55%,100%{transform:scaleY(1)}35%{transform:scaleY(.6)}}
+@keyframes p-bns{0%,15%,55%,100%{transform:scale(1);opacity:1}35%{transform:scale(.75);opacity:.6}}
+.k.p-bounce .k-chick,.k.p-bounce .k-rooster{animation:p-bnb .9s ease-in-out infinite}
+.k.p-bounce .k-feet{animation:p-bnf .9s ease-in-out infinite}
+.k.p-bounce .k-shadow{animation:p-bns .9s ease-in-out infinite}
+.k.p-bounce .k-tuft{animation:k-sway .45s ease-in-out infinite}
+/* 11 shake out: quick loose wing flaps, little body jiggle */
+@keyframes p-skl{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(30deg)}}
+@keyframes p-skr{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-30deg)}}
+@keyframes p-skb{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.k.p-shake .k-wing-left{animation:p-skl .22s ease-in-out infinite}
+.k.p-shake .k-wing-right{animation:p-skr .22s ease-in-out -.11s infinite}
+.k.p-shake .k-chick,.k.p-shake .k-rooster{animation:p-skb .3s ease-in-out infinite}
+.k.p-shake .k-tuft{animation:k-sway .3s ease-in-out infinite}
+/* 12 rest and breathe: settles low, eyes shut, slow belly breaths */
+@keyframes p-rsb{0%,100%{transform:scale(1.04,.94)}45%,55%{transform:scale(1.1,.99)}}
+.k.p-rest .k-chick,.k.p-rest .k-rooster{animation:p-rsb 6s ease-in-out infinite}
+.k.p-rest .k-eye-left,.k.p-rest .k-eye-right{transform:scaleY(.15)}
+.k.p-rest .k-wing-left{transform:rotate(-8deg)}.k.p-rest .k-wing-right{transform:rotate(8deg)}
+/* nudge: hop + chirp */
+@keyframes n-hop{0%,40%,100%{transform:translateY(0) scale(1,1)}5%{transform:scale(1.06,.92)}12%{transform:translateY(-22px) scale(.96,1.05)}19%{transform:translateY(0) scale(1.05,.94)}24%{transform:translateY(-10px)}30%{transform:translateY(0)}}
+@keyframes n-wl{0%,40%,100%{transform:rotate(0)}8%,22%{transform:rotate(55deg)}15%{transform:rotate(20deg)}}
+@keyframes n-wr{0%,40%,100%{transform:rotate(0)}8%,22%{transform:rotate(-55deg)}15%{transform:rotate(-20deg)}}
+@keyframes n-bo{0%,4%{opacity:0}5%,32%{opacity:1}33%,100%{opacity:0}}
+@keyframes n-bc{0%,4%{opacity:1}5%,32%{opacity:0}33%,100%{opacity:1}}
+.k.nudge .k-chick,.k.nudge .k-rooster{animation:n-hop 5s ease-in-out infinite}
+.k.nudge .k-wing-left{animation:n-wl 5s ease-in-out infinite}
+.k.nudge .k-wing-right{animation:n-wr 5s ease-in-out infinite}
+.k.nudge .k-beak-open{animation:n-bo 5s steps(1) infinite}
+.k.nudge .k-beak-closed{animation:n-bc 5s steps(1) infinite}
+.k.nudge .k-eye-left,.k.nudge .k-eye-right{animation:k-blink 4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.k,.k *,.nb,

@@ -232,6 +232,17 @@ function refreshHome() {
   else { chip.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${due ? 'Time to stretch' : 'Stretch today'} · streak ${st}`; chip.className = 'chip-btn soft'; }
   chip.querySelector('svg') && (chip.querySelector('svg').style.cssText = 'width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round');
   chip.setAttribute('aria-pressed', doneToday() ? 'true' : 'false');
+  $('#growNote').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C8 3 5 9 5 14a7 7 0 0 0 14 0c0-5-3-11-7-11z"/></svg>' + esc(growNote());
+}
+function growNote() {
+  const n = totalDays(), plural = k => k + ' more stretch day' + (k === 1 ? '' : 's');
+  if (n === 0) return 'Stretch today and your egg starts to crack';
+  if (n < 3) return plural(3 - n) + ' until he hatches';
+  if (n < 7) return plural(7 - n) + ' until he grows bigger';
+  if (n < 14) return plural(14 - n) + ' until he’s a young chicken';
+  if (n < 21) return plural(21 - n) + ' until he’s a proud rooster';
+  const next = A.rewards.find(r => r.day > n);
+  return next ? plural(next.day - n) + ' until: ' + next.name : 'Every reward unlocked. Cluck yeah!';
 }
 $('#stretchChip').addEventListener('click', () => { const was = doneToday(); markToday(!was); if (!was) celebrate(); checkAsk(); });
 $('#chickChip').addEventListener('click', () => go('ourchick'));

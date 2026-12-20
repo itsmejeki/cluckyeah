@@ -107,4 +107,4 @@
 .k.nudge .k-beak-open{animation:n-bo 5s steps(1) infinite}
 .k.nudge .k-beak-closed{animation:n-bc 5s steps(1) infinite}
 .k.nudge .k-eye-left,.k.nudge .k-eye-right{animation:k-blink 4s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){.k,.k *,.nb,
+@media (prefers-reduced-motion: reduce){.k,.k *{animation:none!important}}

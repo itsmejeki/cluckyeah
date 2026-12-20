@@ -183,3 +183,26 @@ input[type=time],input[type=color]{font-family:inherit;font-size:20px;border:2px
 @keyframes opfade{to{opacity:0}}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important}.op-wobble,.op-spring,.op-pop .k-shell-top{animation:none!important}}
+
+/* Round 2: break game */
+#chickBtn{transition:transform .3s ease}
+.game-btn{align-self:center}
+#seedField{position:absolute;inset:0;pointer-events:none!important;z-index:4}
+.seed{position:absolute;width:44px;height:52px;pointer-events:auto;display:flex;align-items:center;justify-content:center;animation:seedIn .35s cubic-bezier(.34,1.56,.64,1) both}
+.seed svg{width:22px;height:28px;fill:#E9C98A;stroke:#8A6342;stroke-width:2.2;stroke-linejoin:round}
+.seed.gold svg{width:26px;height:33px;fill:#F6C744;filter:drop-shadow(0 0 6px rgba(255,214,80,.9))}
+@keyframes seedIn{from{transform:translateY(-30px) scale(.4);opacity:0}}
+.plus{position:absolute;font-size:30px;color:var(--accent);pointer-events:none;animation:plusUp .7s ease-out forwards}
+@keyframes plusUp{to{transform:translateY(-40px);opacity:0}}
+
+/* Round 2: portrait (chick above the card) */
+body.portrait #stage{width:800px;height:1280px}
+body.portrait .bubble{left:230px;top:130px}
+body.portrait #chickBtn{left:235px;top:230px}
+body.portrait #desk{left:240px;top:450px}
+body.portrait .main-card{left:80px;top:910px}
+body.portrait #home .clock-card{top:820px}
+body.portrait .modes{left:160px;top:1150px}
+body.portrait .sheet{width:760px}
+body.portrait .sheet-grid{grid-template-columns:1fr}
+#locCity{font-family:inherit;font-size:19px;font-weight:inherit;border:2px solid #C9A27E;border-radius:10px;background:#FFFDF7;height:38px;padding:0 10px;width:220px;color:inherit;user-select:text}

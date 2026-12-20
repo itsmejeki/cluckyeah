@@ -1,0 +1,9 @@
+/* The 8 font choices, bundled so the app works offline. Fonts: SIL Open Font License. */
+@font-face{font-family:'Gaegu';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/gaegu-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Patrick Hand';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Itim';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/itim-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Mali';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/mali-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Sniglet';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/sniglet-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Grandstander';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/grandstander-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-800-normal.woff2) format('woff2')}

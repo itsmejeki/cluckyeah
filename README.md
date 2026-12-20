@@ -13,6 +13,8 @@ Open it: https://itsmejeki.github.io/cluckyeah/
 - `js/art.js` – the layered chick drawings and rewards (generated, don't hand-edit)
 - `js/app.js` – the app
 - `assets/` – background photos, chick SVGs, reward SVGs
+- `fonts/` + `css/fonts.css` – the 8 fonts, bundled for offline use
+- `manifest.webmanifest`, `icons/`, `sw.js` – home-screen install and offline (bump VERSION in sw.js when files change)
 
 Progress is saved on the tablet (localStorage), not here, so updating these files never erases it.
 

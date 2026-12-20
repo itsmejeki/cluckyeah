@@ -15,7 +15,8 @@ const defaults = {
   log: [], routine: D.defaultRoutine.map(([n, s]) => ({ n, s })), rest: 10,
   wear: { head: null, face: null, neck: null, pin: null, bg: null },
   wx: null, bg: 'photos', font: 'Gaegu', h24: false, sound: true, remindAt: '10:00',
-  studyKind: 'Study', studyBreak: 5, studyMins: 25, tech: 0, brLen: 3, ask: null
+  studyKind: 'Study', studyBreak: 5, studyMins: 25, tech: 0, brLen: 3, ask: null,
+  wxLoc: { name: 'Westmont, IL', lat: 41.80, lon: -87.98 }, lastWx: null, best: 0
 };
 let S;
 try { S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, defaults); }
@@ -51,7 +52,9 @@ const stageFor = n => [...D.stages].reverse().find(s => n >= s.days);
 
 /* ---------- Screen size: one 1280x800 stage scaled to fit ---------- */
 function fit() {
-  const sc = Math.min(innerWidth / 1280, innerHeight / 800);
+  const portrait = innerHeight > innerWidth;
+  document.body.classList.toggle('portrait', portrait);
+  const sc = portrait ? Math.min(innerWidth / 800, innerHeight / 1280) : Math.min(innerWidth / 1280, innerHeight / 800);
   document.documentElement.style.setProperty('--scale', sc.toFixed(4));
 }
 addEventListener('resize', fit); fit();
@@ -83,9 +86,34 @@ const WX_ICON = {
   rain: '<svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/></svg>',
   storm: '<svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15z"/><path d="M12 14l-2 4h3l-2 4"/></svg>',
   snow: '<svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 14z"/><path d="M8 18h.01M12 19h.01M16 18h.01M10 21h.01M14 21h.01"/></svg>',
-  night: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'
+  night: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+  cloudy: '<svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 18z"/></svg>',
+  fog: '<svg viewBox="0 0 24 24"><path d="M4 9h16M6 13h12M4 17h16"/></svg>'
 };
-const WX_NAMES = { auto: 'Auto', sunny: 'Sunny', rain: 'Rain', storm: 'Storm', snow: 'Snow' };
+const WX_NAMES = { auto: 'Auto (live)', sunny: 'Sunny', rain: 'Rain', storm: 'Storm', snow: 'Snow' };
+// Live weather from Open-Meteo (free, no key). Weather code -> what to show.
+function liveKind() {
+  const w = S.lastWx; if (!w) return null;
+  const c = w.code;
+  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return 'rain';
+  if (c >= 95) return 'storm';
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'snow';
+  if (c === 45 || c === 48) return 'fog';
+  if (c === 2 || c === 3) return 'cloudy';
+  return 'clear';
+}
+async function fetchWeather() {
+  if (!navigator.onLine) return;
+  const L = S.wxLoc || defaults.wxLoc;
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&current=weather_code,is_day,temperature_2m&temperature_unit=fahrenheit&timezone=auto`);
+    if (!r.ok) return; const j = await r.json(); const c = j.current; if (!c) return;
+    S.lastWx = { code: c.weather_code, isDay: c.is_day, temp: Math.round(c.temperature_2m), at: Date.now() }; save();
+    themeKey = ''; applyTheme();
+  } catch (e) { /* offline or failed: keep the last weather */ }
+}
+setInterval(fetchWeather, 30 * 60 * 1000);
+addEventListener('online', fetchWeather);
 function manualWx() {
   if (S.wx && S.wx.pick && Date.now() < S.wx.until) return S.wx.pick;
   return 'auto';
@@ -98,7 +126,8 @@ function setWx(pick) {
 let themeKey = '';
 function applyTheme() {
   const now = new Date(), h = now.getHours(), m = now.getMonth();
-  const night = h >= 20 || h < 5, w = manualWx();
+  const night = h >= 20 || h < 5, manual = manualWx(), live = liveKind();
+  const w = manual !== 'auto' ? manual : (live === 'rain' || live === 'storm' || live === 'snow' ? live : 'auto');
   let photo, pal = 'day';
   if (w === 'rain') photo = 'rainy';
   else if (w === 'storm') photo = 'Stormy';
@@ -110,14 +139,20 @@ function applyTheme() {
   const plain = S.bg !== 'photos';
   if (plain) pal = 'day';
   const k = [photo, pal, S.bg, night].join('|');
-  const shown = w === 'auto' ? (night ? 'night' : 'sunny') : w;
-  $('#wxIcon').innerHTML = WX_ICON[shown]; $('#wxLabel').textContent = w === 'auto' ? (night ? 'Clear' : 'Sunny') : WX_NAMES[w];
+  let shown = w, label = WX_NAMES[w];
+  if (w === 'auto') {
+    if (live === 'cloudy') { shown = 'cloudy'; label = 'Cloudy'; }
+    else if (live === 'fog') { shown = 'fog'; label = 'Foggy'; }
+    else { shown = night ? 'night' : 'sunny'; label = night ? 'Clear' : 'Sunny'; }
+  }
+  if (manual === 'auto' && S.lastWx && Date.now() - S.lastWx.at < 3 * 3600e3) label += ' · ' + S.lastWx.temp + '°';
+  $('#wxIcon').innerHTML = WX_ICON[shown]; $('#wxLabel').textContent = label;
   $('#wxBtn').setAttribute('aria-label', 'Weather: ' + $('#wxLabel').textContent);
   if (k === themeKey) return; themeKey = k;
   const bgEl = $('#bg');
   if (plain) { bgEl.style.backgroundImage = 'none'; bgEl.style.backgroundColor = S.bg; }
   else { bgEl.style.backgroundColor = night ? '#221B55' : '#FFFDF7'; bgEl.style.backgroundImage = `url("assets/photos/${photo}.jpeg")`; }
-  $('#opening').style.backgroundImage = plain ? 'none' : `url("assets/photos/${photo}.jpeg")`;
+  const op = $('#opening'); if (op) op.style.backgroundImage = plain ? 'none' : `url("assets/photos/${photo}.jpeg")`;
   $('#dim').classList.toggle('on', !plain && night && ['rainy', 'Stormy', 'winter'].includes(photo));
   const P = { day: ['#0E3B2C', '#2F8A5F'], sunset: ['#5A1F2B', '#9C3355'], night: ['#221B55', '#4B3FA8'] }[pal];
   const r = document.documentElement.style; r.setProperty('--ink', P[0]); r.setProperty('--accent', P[1]);
@@ -256,7 +291,8 @@ function go(name) {
   if (name !== 'study') stopStudy(true);
   if (name !== 'breathe') stopBreathe(true);
   screen = name;
-  for (const s of ['home', 'stretch', 'study', 'breathe', 'ourchick']) $('#' + s).hidden = s !== name;
+  if (game) endGame(true);
+  for (const s of ['home', 'stretch', 'study', 'breathe', 'ourchick', 'game']) $('#' + s).hidden = s !== name;
   $('#desk').hidden = name !== 'study';
   askShowing = false;
   if (name === 'home') { refreshHome(); bubble(randomPun()); checkAsk(); }
@@ -376,7 +412,7 @@ $('#studyStart').addEventListener('click', () => { S.studyMins = Math.min(240, M
 function startStudy(mins) {
   const blocks = [{ kind: 'focus', s: mins * 60 }]; if (S.studyBreak) blocks.push({ kind: 'break', s: S.studyBreak * 60 });
   stRun = { blocks, i: -1, mins, end: 0, left: 0, paused: false };
-  showStudy('run'); nextBlock(); bubble(randomPun());
+  $('#stGame').hidden = true; showStudy('run'); nextBlock(); bubble(randomPun());
 }
 function nextBlock() {
   const r = stRun; r.i++;
@@ -386,6 +422,7 @@ function nextBlock() {
   $('#stTitle').textContent = b.kind === 'focus' ? `${S.studyKind} · ${r.mins} min` : `Break · ${Math.round(b.s / 60)} min`;
   $('#stSub').textContent = r.blocks.length > 1 ? `Block ${r.i + 1} of ${r.blocks.length}` : 'Focus';
   if (b.kind === 'break') bubble('Nest time, take a break.');
+  $('#stGame').hidden = b.kind !== 'break';
   tickStudy();
 }
 function tickStudy() {
@@ -478,6 +515,79 @@ $('#brStop').addEventListener('click', () => { stopBreathe(); showBreathe('setup
 function stopBreathe() { brRun = null; windAnims.forEach(a => a.cancel()); windAnims = []; }
 function finishBreathe() { stopBreathe(); chime(); showBreathe('setup'); bubble('Nice work!'); celebrate(); }
 
+/* ---------- PECK THE SEEDS (break game) ---------- */
+let game = null;
+function openGame(from) {
+  game = { from, prevScreen: screen, score: 0, end: 0, running: false, seeds: [], spawn: 0, timer: 0 };
+  $('#' + screen).hidden = true; $('#desk').hidden = true; $('#game').hidden = false;
+  $('#gScore').textContent = 0; $('#gTime').textContent = 60; $('#gBest').textContent = S.best || 0;
+  $('#gStart').hidden = false; $('#gStart').textContent = 'Start'; $('#gSkip').textContent = 'Skip';
+  $('#gameHelp').textContent = 'Tap a seed and he hops over to peck it. Gold seeds are worth 3!';
+  bubble('Feeling a little peckish?');
+  const prev = screen; screen = 'game'; renderChick(); screen = 'game'; game.prevScreen = prev;
+}
+$('#stGame').addEventListener('click', () => openGame('study'));
+$('#sdGame').addEventListener('click', () => openGame('stretch'));
+$('#gStart').addEventListener('click', () => {
+  if (!game) return;
+  if (!game.running && game.end && Date.now() > game.end) { const f = game.from; endGame(true); openGame(f); }
+  startGame();
+});
+$('#gSkip').addEventListener('click', () => endGame());
+function startGame() {
+  const g = game; $('#bubble').style.opacity = 0; g.running = true; g.score = 0; g.end = Date.now() + 60000; $('#gStart').hidden = true; $('#gScore').textContent = 0;
+  g.spawn = setInterval(spawnSeed, 850); spawnSeed(); spawnSeed();
+  g.timer = setInterval(() => {
+    const left = Math.max(0, Math.ceil((g.end - Date.now()) / 1000)); $('#gTime').textContent = left;
+    const now = Date.now();
+    g.seeds = g.seeds.filter(s => { if (now > s.until) { s.el.remove(); return false; } return true; });
+    if (left <= 0) finishGame();
+  }, 200);
+}
+function spawnSeed() {
+  const g = game; if (!g || !g.running || g.seeds.length >= 6) return;
+  const gold = Math.random() < .13, el = document.createElement('button');
+  const P = document.body.classList.contains('portrait');
+  const x = P ? 110 + Math.random() * 520 : 30 + Math.random() * 450, y = P ? 470 + Math.random() * 110 : 600 + Math.random() * 150;
+  el.className = 'seed' + (gold ? ' gold' : ''); el.style.left = x + 'px'; el.style.top = y + 'px';
+  el.setAttribute('aria-label', gold ? 'Gold seed, worth 3' : 'Seed');
+  el.innerHTML = '<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 2 C16 8 17 18 10 24 C3 18 4 8 10 2Z"/></svg>';
+  const s = { el, x, gold, until: Date.now() + 4200 + Math.random() * 1500 }; g.seeds.push(s);
+  el.addEventListener('pointerdown', e => { e.preventDefault(); peck(s); });
+  $('#seedField').appendChild(el);
+}
+function peck(s) {
+  const g = game; if (!g || !g.running) return;
+  g.seeds = g.seeds.filter(x => x !== s);
+  const pts = s.gold ? 3 : 1; g.score += pts; $('#gScore').textContent = g.score;
+  tone(s.gold ? 988 : 784, .12, .12);
+  const pop = document.createElement('div'); pop.className = 'plus'; pop.textContent = '+' + pts; pop.style.left = s.el.style.left; pop.style.top = s.el.style.top;
+  $('#seedField').appendChild(pop); setTimeout(() => pop.remove(), 700); s.el.remove();
+  const cx = document.body.classList.contains('portrait') ? 400 : 292;
+  const dx = document.body.classList.contains('portrait') ? Math.max(-190, Math.min(190, s.x + 14 - cx)) : Math.max(-140, Math.min(50, s.x + 14 - cx));
+  const cb = $('#chickBtn'); cb.style.transform = `translateX(${dx}px)`;
+  clearTimeout(overrideTimer); overrideMode = 'jump'; renderChick();
+  overrideTimer = setTimeout(() => { overrideMode = null; renderChick(); }, 700);
+}
+function finishGame() {
+  const g = game; clearInterval(g.spawn); clearInterval(g.timer); g.running = false;
+  g.seeds.forEach(s => s.el.remove()); g.seeds = [];
+  const best = g.score > (S.best || 0); if (best) { S.best = g.score; save(); }
+  $('#gBest').textContent = S.best || 0; $('#chickBtn').style.transform = '';
+  $('#gameHelp').textContent = best ? `New best: ${g.score} seeds!` : `You pecked ${g.score} seeds.`;
+  $('#gStart').hidden = false; $('#gStart').textContent = 'Play again'; $('#gSkip').textContent = 'Done';
+  $('#bubble').style.opacity = ''; bubble('Egg-cellent pecking!'); celebrate();
+}
+function endGame(silent) {
+  const g = game; if (!g) return; clearInterval(g.spawn); clearInterval(g.timer);
+  g.seeds.forEach(s => s.el.remove()); $('#seedField').innerHTML = ''; $('#chickBtn').style.transform = ''; $('#bubble').style.opacity = '';
+  game = null; $('#game').hidden = true;
+  if (silent) return;
+  screen = g.prevScreen; $('#' + screen).hidden = false; $('#desk').hidden = screen !== 'study';
+  if (screen === 'study' && stRun) bubble('Nest time, take a break.');
+  renderChick(true);
+}
+
 /* ---------- OUR CHICK ---------- */
 function renderOurChick() {
   const n = totalDays(), st = stageFor(n), next = D.stages.find(s => s.days > n);
@@ -508,7 +618,7 @@ $('#closet').addEventListener('click', e => {
 });
 
 /* ---------- Weather menu ---------- */
-function wxButtons() { return ['auto', 'sunny', 'rain', 'storm', 'snow'].map(k => `<button class="chip${manualWx() === k ? ' on' : ''}" data-wx="${k}">${k === 'auto' ? 'By time of day' : WX_NAMES[k]}</button>`).join(''); }
+function wxButtons() { return ['auto', 'sunny', 'rain', 'storm', 'snow'].map(k => `<button class="chip${manualWx() === k ? ' on' : ''}" data-wx="${k}">${WX_NAMES[k]}</button>`).join(''); }
 function buildWxChoices() { $('#wxChoices').innerHTML = wxButtons(); $('#wxChoices2').innerHTML = wxButtons(); }
 $('#wxBtn').addEventListener('click', e => {
   e.stopPropagation(); const m = $('#wxMenu'); buildWxChoices();
@@ -528,7 +638,43 @@ function renderSettings() {
   $('#fontChoices').innerHTML = D.fonts.map(f => `<button class="font-opt${S.font === f ? ' on' : ''}" data-font="${f}" style="font-family:'${f}';font-weight:${D.fontWeight[f]}"><b>${f}</b><span>2:47 · Cluck yeah!</span></button>`).join('');
   buildWxChoices();
   $('#h24').checked = S.h24; $('#sound').checked = S.sound; $('#remindAt').value = S.remindAt;
+  $('#locName').textContent = (S.wxLoc || defaults.wxLoc).name;
 }
+function setLoc(name, lat, lon) { S.wxLoc = { name, lat: +(+lat).toFixed(3), lon: +(+lon).toFixed(3) }; S.lastWx = null; save(); renderSettings(); fetchWeather(); }
+$('#locHere').addEventListener('click', () => {
+  if (!navigator.geolocation) { $('#locMsg').textContent = 'This tablet can’t share its location.'; return; }
+  $('#locMsg').textContent = 'Finding you…';
+  navigator.geolocation.getCurrentPosition(p => { setLoc('This tablet', p.coords.latitude, p.coords.longitude); $('#locMsg').textContent = 'Got it!'; },
+    () => { $('#locMsg').textContent = 'Location wasn’t allowed. Type a city instead.'; }, { timeout: 15000 });
+});
+$('#locSet').addEventListener('click', async () => {
+  const q = $('#locCity').value.trim(); if (!q) return;
+  $('#locMsg').textContent = 'Looking…';
+  try {
+    const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name=' + encodeURIComponent(q.split(',')[0]));
+    const j = await r.json(); const g = j.results && j.results[0];
+    if (!g) { $('#locMsg').textContent = 'Couldn’t find that city.'; return; }
+    setLoc(g.name + (g.admin1 ? ', ' + g.admin1 : ''), g.latitude, g.longitude); $('#locCity').value = ''; $('#locMsg').textContent = 'Set!';
+  } catch (e) { $('#locMsg').textContent = 'Needs internet to look up a city.'; }
+});
+$('#exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ app: 'CluckYeah', saved: new Date().toISOString(), data: S }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cluckyeah-progress-' + dayKey(new Date()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  $('#backupMsg').textContent = 'Saved to your Downloads.';
+});
+$('#importBtn').addEventListener('click', () => $('#importFile').click());
+$('#importFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text()); const d = j && j.app === 'CluckYeah' ? j.data : j;
+    if (!d || !Array.isArray(d.log)) throw new Error('not a backup');
+    if (!confirm(`Load this backup? It has ${d.log.length} stretch days and replaces what’s on this tablet now.`)) return;
+    S = Object.assign({}, defaults, d); S.wear = Object.assign({}, defaults.wear, d.wear); save();
+    $('#backupMsg').textContent = 'Progress loaded!';
+    themeKey = ''; applyFont(); applyTheme(); renderSettings(); go(screen === 'game' ? 'home' : screen);
+  } catch (err) { $('#backupMsg').textContent = 'That file isn’t a CluckYeah backup.'; }
+});
 $('#setBtn').addEventListener('click', () => { renderSettings(); $('#sheetWrap').hidden = false; });
 $('#setDone').addEventListener('click', () => { $('#sheetWrap').hidden = true; });
 $('#sheetWrap').addEventListener('click', e => { if (e.target.id === 'sheetWrap') $('#sheetWrap').hidden = true; });
@@ -577,5 +723,6 @@ function opening() {
 }
 
 /* ---------- Start ---------- */
-applyFont(); applyTheme(); refreshClock(); go('home'); opening();
+applyFont(); applyTheme(); refreshClock(); go('home'); opening(); fetchWeather();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF1C9">
 <title>CluckYeah · stretch, study, breathe</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Patrick+Hand&family=Itim&family=Mali:wght@400;700&family=Sniglet:wght@400;800&family=Grandstander:wght@400;800&family=Fredoka:wght@400;700&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
-<link rel="icon" href="assets/chick/chick-3-tiny.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
@@ -75,6 +76,7 @@
     <div class="card main-card" id="stretchDone" hidden><div class="ps"></div><div class="pp"></div>
       <h1>All done, nice work!</h1>
       <p class="big-p" id="sdText"></p>
+      <button class="chip-btn soft game-btn" id="sdGame">Play a quick game</button>
       <div class="row btns"><button class="big primary" id="sdMark">Mark stretched today</button><button class="big white" id="sdAgain">Again</button><button class="big white" data-go="home">Clock</button></div>
     </div>
   </section>
@@ -96,6 +98,7 @@
       <div class="head-row"><h1 id="stTitle">Study</h1><span class="note" id="stSub"></span></div>
       <div class="countdown huge" id="stCount">25:00</div>
       <div class="bar"><div id="stBar"></div></div>
+      <button class="chip-btn soft game-btn" id="stGame" hidden>Play a quick game</button>
       <div class="row btns"><button class="big white" id="stPause">Pause</button><button class="big white" id="stSkip">Skip</button><button class="big white" id="stStop">Stop</button></div>
     </div>
     <div class="card main-card" id="studyDone" hidden><div class="ps"></div><div class="pp"></div>
@@ -120,6 +123,17 @@
       <div class="wind" id="wind"></div>
       <div class="row between"><span class="lbl" id="brRound">Round 1</span><span class="lbl" id="brLeft">3:00 left</span></div>
       <div class="row btns"><button class="big dark" id="brPause">Pause</button><button class="big white" id="brStop">Stop</button></div>
+    </div>
+  </section>
+
+  <!-- PECK THE SEEDS -->
+  <section id="game" class="screen" hidden>
+    <div id="seedField" aria-label="Seeds to peck"></div>
+    <div class="card main-card" id="gameCard"><div class="ps"></div><div class="pp"></div>
+      <h1>Peck the seeds</h1>
+      <p class="big-p" id="gameHelp">Tap a seed and he hops over to peck it. Gold seeds are worth 3!</p>
+      <div class="stats"><div><b id="gScore">0</b><span>seeds</span></div><div><b id="gTime">60</b><span>seconds left</span></div><div><b id="gBest">0</b><span>best</span></div></div>
+      <div class="row btns"><button class="big primary" id="gStart">Start</button><button class="big white" id="gSkip">Skip</button></div>
     </div>
   </section>
 
@@ -155,12 +169,16 @@
         <div class="row"><label class="lbl small" for="customColor">Custom color</label><input type="color" id="customColor" value="#FFF1C9"></div>
         <div class="lbl">Weather</div>
         <div class="row wrap" id="wxChoices2"></div>
+        <div class="row wrap"><span class="lbl small">Weather location:</span><b id="locName">Westmont, IL</b><button class="chip" id="locHere">Use this tablet’s location</button></div>
+        <div class="row"><input id="locCity" type="text" placeholder="Type a city" aria-label="City for the weather"><button class="chip" id="locSet">Set</button><span class="note" id="locMsg"></span></div>
         <div class="row"><label class="lbl small" for="remindAt">Stretch reminder</label><input type="time" id="remindAt" value="10:00"></div>
         <div class="row"><label class="toggle"><input type="checkbox" id="h24"> 24-hour clock</label><label class="toggle"><input type="checkbox" id="sound" checked> Beeps</label><button class="chip" id="testBeep">Test beep</button></div>
       </div>
       <div>
         <div class="lbl">Font (every page and card)</div>
         <div class="fonts" id="fontChoices"></div>
+        <div class="lbl">Backup</div>
+        <div class="row wrap"><button class="chip" id="exportBtn">Export my progress</button><button class="chip" id="importBtn">Import progress</button><input type="file" id="importFile" accept="application/json,.json" hidden><span class="note" id="backupMsg"></span></div>
       </div>
     </div>
     <div class="footer">© 2026 CluckYeah</div>

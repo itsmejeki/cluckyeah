@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF1C9">
+<title>CluckYeah · stretch, study, breathe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Patrick+Hand&family=Itim&family=Mali:wght@400;700&family=Sniglet:wght@400;800&family=Grandstander:wght@400;800&family=Fredoka:wght@400;700&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/chick/chick-3-tiny.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div id="dim" aria-hidden="true"></div>
+
+<div id="stage">
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="card pill-date"><div class="ps"></div><div class="pp"></div><span id="dateText">Today</span></div>
+    <div class="top-right">
+      <button class="card iconbtn wide" id="wxBtn" aria-haspopup="true"><div class="ps"></div><div class="pp"></div><span class="ico" id="wxIcon"></span><span id="wxLabel">Sunny</span></button>
+      <button class="card iconbtn" id="fsBtn" aria-label="Full screen"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="card iconbtn" id="setBtn" aria-label="Settings"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1-2-.7-1.1 0-2.5 1.4-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
+    </div>
+  </div>
+
+  <!-- The chick, his bubble and his desk -->
+  <div class="card bubble" id="bubble" aria-live="polite"><div class="ps"></div><div class="pp"></div><span id="bubbleText">Cluck yeah, keep going!</span>
+    <svg class="tail" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 2 C14 8 18 18 16 28 C24 18 30 10 36 2Z"/></svg></div>
+  <button id="chickBtn" aria-label="Tap the chick to make him jump"></button>
+  <div id="desk" hidden></div>
+
+  <!-- HOME -->
+  <section id="home" class="screen">
+    <div class="card main-card clock-card"><div class="ps"></div><div class="pp"></div>
+      <div class="clock" id="clock" aria-live="off"></div>
+      <div class="week" id="week"></div>
+      <div class="summary" id="summary"></div>
+      <div class="row center">
+        <button class="chip-btn soft" id="stretchChip"></button>
+        <button class="chip-btn white" id="chickChip">Our chick</button>
+      </div>
+    </div>
+    <div class="modes">
+      <button class="mode primary" data-go="stretch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7a3 3 0 0 1 6 0"/><path d="M8.5 7h7"/><path d="M7 21h10a2 2 0 0 0 2-2.4l-1.2-6A4 4 0 0 0 13.9 9h-3.8a4 4 0 0 0-3.9 3.6l-1.2 6A2 2 0 0 0 7 21z"/></svg>Stretch</button>
+      <button class="mode" data-go="study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 6v13.5"/></svg>Study</button>
+      <button class="mode" data-go="breathe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 19h6"/></svg>Breathe</button>
+    </div>
+  </section>
+
+  <!-- STRETCH -->
+  <section id="stretch" class="screen" hidden>
+    <div class="card main-card" id="stretchSetup"><div class="ps"></div><div class="pp"></div>
+      <div class="head-row"><h1>Stretch</h1><span class="note">Go easy, and stop if anything hurts.</span></div>
+      <div class="row"><span class="lbl">Quick timer</span><button class="chip" data-quick="30">30s</button><button class="chip" data-quick="45">45s</button><button class="chip" data-quick="60">1 min</button></div>
+      <div><div class="lbl">How’s your day?</div><div class="row wrap" id="dayChips"></div></div>
+      <div class="inner" id="routineBox"></div>
+      <div class="row" id="pvActions"></div>
+      <div class="row btns"><button class="big primary" id="startRoutine">Start routine</button><button class="big white" data-go="home">Back to clock</button></div>
+    </div>
+    <div class="card main-card" id="stretchRun" hidden><div class="ps"></div><div class="pp"></div>
+      <div class="head-row"><h1 id="srTitle">Stretch 1 of 6</h1><span class="note" id="srClock"></span></div>
+      <div class="run-mid">
+        <div class="count-box"><div class="sr-name" id="srName"></div><div class="countdown" id="srCount">0:30</div></div>
+        <div class="inner tip"><div id="srTip"></div><div class="feel" id="srFeel"></div></div>
+      </div>
+      <div class="bar"><div id="srBar"></div></div>
+      <div class="next" id="srNext"></div>
+      <div class="row btns"><button class="big white" id="srPause">Pause</button><button class="big white" id="srSkip">Skip</button><button class="big white" id="srStop">Stop</button></div>
+    </div>
+    <div class="card main-card" id="stretchDone" hidden><div class="ps"></div><div class="pp"></div>
+      <h1>All done, nice work!</h1>
+      <p class="big-p" id="sdText"></p>
+      <div class="row btns"><button class="big primary" id="sdMark">Mark stretched today</button><button class="big white" id="sdAgain">Again</button><button class="big white" data-go="home">Clock</button></div>
+    </div>
+  </section>
+
+  <!-- STUDY -->
+  <section id="study" class="screen" hidden>
+    <div class="card main-card" id="studySetup"><div class="ps"></div><div class="pp"></div>
+      <h1>Study</h1>
+      <div><div class="lbl">What are you working on?</div><div class="row" id="kindChips"></div></div>
+      <div class="row" id="quickLens"></div>
+      <div class="inner">
+        <div class="lbl">Your own length</div>
+        <div class="row"><label for="mins" class="lbl small">Minutes</label><input id="mins" type="number" min="1" max="240" value="25" inputmode="numeric"></div>
+        <div class="row wrap"><span class="lbl small">Then break</span><span id="breakChips" class="row"></span></div>
+      </div>
+      <div class="row btns"><button class="big primary" id="studyStart">Start study</button><button class="big white" data-go="home">Back to clock</button></div>
+    </div>
+    <div class="card main-card" id="studyRun" hidden><div class="ps"></div><div class="pp"></div>
+      <div class="head-row"><h1 id="stTitle">Study</h1><span class="note" id="stSub"></span></div>
+      <div class="countdown huge" id="stCount">25:00</div>
+      <div class="bar"><div id="stBar"></div></div>
+      <div class="row btns"><button class="big white" id="stPause">Pause</button><button class="big white" id="stSkip">Skip</button><button class="big white" id="stStop">Stop</button></div>
+    </div>
+    <div class="card main-card" id="studyDone" hidden><div class="ps"></div><div class="pp"></div>
+      <h1>Study time done</h1>
+      <p class="big-p">Been sitting a while? Try the desk stretch.</p>
+      <div class="row btns"><button class="big primary" id="deskStretch">Desk stretch</button><button class="big white" data-go="home">Clock</button></div>
+    </div>
+  </section>
+
+  <!-- BREATHE -->
+  <section id="breathe" class="screen" hidden>
+    <div class="card main-card" id="breatheSetup"><div class="ps"></div><div class="pp"></div>
+      <h1>Breathe</h1>
+      <div class="row wrap" id="techChips"></div>
+      <div class="inner" id="techDesc"></div>
+      <div class="row"><span class="lbl">Length</span><span id="lenChips" class="row"></span></div>
+      <div class="row btns"><button class="big dark" id="brStart">Start</button><button class="big white" data-go="home">Clock</button></div>
+      <div class="note">Go gently. If you feel lightheaded, breathe normally.</div>
+    </div>
+    <div class="card main-card" id="breatheRun" hidden><div class="ps"></div><div class="pp"></div>
+      <div class="head-row"><h1 id="brName">Box breathing</h1><span class="note" id="brCounts"></span></div>
+      <div class="wind" id="wind"></div>
+      <div class="row between"><span class="lbl" id="brRound">Round 1</span><span class="lbl" id="brLeft">3:00 left</span></div>
+      <div class="row btns"><button class="big dark" id="brPause">Pause</button><button class="big white" id="brStop">Stop</button></div>
+    </div>
+  </section>
+
+  <!-- OUR CHICK -->
+  <section id="ourchick" class="screen" hidden>
+    <div class="card main-card" id="ocCard"><div class="ps"></div><div class="pp"></div>
+      <div class="oc-head"><div id="ocStage" class="oc-stage"></div><div><h1>Our chick</h1><div class="lbl" id="ocCaption"></div></div></div>
+      <div class="stats"><div><b id="ocDays">0</b><span>days stretched</span></div><div><b id="ocStreak">0</b><span>day streak</span></div><div><b id="ocBest">0</b><span>best streak</span></div></div>
+      <div class="lbl" id="ocNext"></div>
+      <div class="bar thin"><div id="ocBar"></div></div>
+      <div class="row between"><span class="lbl">Closet · <span id="ocCount"></span></span><span class="note">Tap to wear, tap again to take off</span></div>
+      <div class="closet" id="closet"></div>
+      <div class="row btns"><button class="big accent" data-go="stretch">Go stretch</button><button class="big white" data-go="home">Back to clock</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- Weather menu -->
+<div class="card popup" id="wxMenu" hidden><div class="ps"></div><div class="pp"></div>
+  <div class="lbl">Weather for today</div>
+  <div class="row wrap" id="wxChoices"></div>
+  <a class="link" href="https://forecast.weather.gov/MapClick.php?lat=41.80&lon=-87.98" target="_blank" rel="noopener">Forecast</a>
+</div>
+
+<!-- Settings sheet -->
+<div id="sheetWrap" hidden>
+  <div class="card sheet" id="sheet" role="dialog" aria-label="Settings"><div class="ps"></div><div class="pp"></div>
+    <div class="head-row"><h1>Settings</h1><button class="big primary small-btn" id="setDone">Done</button></div>
+    <div class="sheet-grid">
+      <div>
+        <div class="lbl">Background</div>
+        <div class="row wrap" id="bgChoices"></div>
+        <div class="row"><label class="lbl small" for="customColor">Custom color</label><input type="color" id="customColor" value="#FFF1C9"></div>
+        <div class="lbl">Weather</div>
+        <div class="row wrap" id="wxChoices2"></div>
+        <div class="row"><label class="lbl small" for="remindAt">Stretch reminder</label><input type="time" id="remindAt" value="10:00"></div>
+        <div class="row"><label class="toggle"><input type="checkbox" id="h24"> 24-hour clock</label><label class="toggle"><input type="checkbox" id="sound" checked> Beeps</label><button class="chip" id="testBeep">Test beep</button></div>
+      </div>
+      <div>
+        <div class="lbl">Font (every page and card)</div>
+        <div class="fonts" id="fontChoices"></div>
+      </div>
+    </div>
+    <div class="footer">© 2026 CluckYeah</div>
+  </div>
+</div>
+
+<!-- Opening -->
+<div id="opening" aria-label="Opening animation. Tap to skip.">
+  <div class="op-title"><div class="op-name">CluckYeah</div><div class="op-tag">stretch, study, breathe</div></div>
+  <div id="opChick"></div>
+</div>
+
+<script src="js/art.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

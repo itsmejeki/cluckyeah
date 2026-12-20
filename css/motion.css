@@ -1,0 +1,226 @@
+/* Chick and reward motion. Only parts move; nothing is redrawn. */
+/* ---- Layered chick motions (parts move, nothing is redrawn) ---- */
+.k .k-feet,.k .k-feet>*{transform-box:fill-box;transform-origin:50% 0}
+.k .k-shadow{transform-box:fill-box;transform-origin:50% 50%}
+.k .k-body{transform-box:fill-box;transform-origin:50% 100%}
+.k .k-tail-back,.k .k-tail-front{transform-box:fill-box;transform-origin:10% 90%}
+@keyframes k-wig{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes k-sway{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes k-wsw{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes k-blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes k-glance{0%,30%,72%,100%{transform:translateX(0)}36%,46%{transform:translateX(-3px)}54%,64%{transform:translateX(3px)}}
+@keyframes k-preenw{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(-38deg)}75%{transform:rotate(-28deg)}}
+@keyframes k-preenb{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(7deg)}}
+@keyframes k-squint{0%,58%,90%,100%{transform:scaleY(1)}64%,84%{transform:scaleY(.25)}}
+/* Home idle: wiggle, tuft sway, blink, glance */
+.k.idle .k-chick,.k.idle .k-rooster{animation:k-wig 1s cubic-bezier(.37,0,.63,1) infinite}
+.k.idle .k-tuft,.k.idle .k-comb{animation:k-sway 1s cubic-bezier(.37,0,.63,1) -.85s infinite}
+.k.idle .k-wing-left,.k.idle .k-wing-right{animation:k-wsw 1s cubic-bezier(.37,0,.63,1) -.1s infinite}
+.k.idle .k-eye-left,.k.idle .k-eye-right{animation:k-blink 4s ease-in-out infinite}
+.k.idle .k-eyes{animation:k-glance 7s ease-in-out infinite}
+/* Stretch: 2 jumping jacks, then a side bend each way (4.8 s). Feet stay planted. */
+@keyframes k-sjb{0%,25%,50%,100%{transform:translateY(0) scale(1.03,.97) rotate(0)}12.5%,37.5%{transform:translateY(0) scale(.96,1.05) rotate(0)}62.5%{transform:rotate(-10deg)}87.5%{transform:rotate(10deg)}75%{transform:rotate(0)}}
+@keyframes k-sjl{0%,25%,50%{transform:rotate(0)}12.5%,37.5%{transform:rotate(85deg)}62.5%{transform:rotate(10deg)}75%{transform:rotate(0)}87.5%{transform:rotate(95deg)}100%{transform:rotate(0)}}
+@keyframes k-sjr{0%,25%,50%{transform:rotate(0)}12.5%,37.5%{transform:rotate(-85deg)}62.5%{transform:rotate(-95deg)}75%{transform:rotate(0)}87.5%{transform:rotate(-10deg)}100%{transform:rotate(0)}}
+@keyframes k-sjf{0%,25%,50%,100%{transform:translateY(0)}12.5%,37.5%{transform:translateY(-3px) scaleY(.85)}}
+.k.stretch .k-chick{animation:k-sjb 4.8s ease-in-out infinite}
+.k.stretch .k-wing-left{animation:k-sjl 4.8s ease-in-out infinite}
+.k.stretch .k-wing-right{animation:k-sjr 4.8s ease-in-out infinite}
+.k.stretch .k-tuft{animation:k-sway .6s cubic-bezier(.37,0,.63,1) infinite}
+/* Study: slow nod, slow blink, a yawn every 9 s */
+@keyframes k-nod{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(3px) rotate(1.5deg)}70%{transform:translateY(2px) rotate(.6deg)}}
+@keyframes k-sblink{0%,60%,70%,100%{transform:scaleY(1)}65%{transform:scaleY(.1)}}
+@keyframes k-yawnE{0%,78%,96%,100%{transform:scaleY(1)}82%,92%{transform:scaleY(.2)}}
+@keyframes k-yawnO{0%,79%{opacity:0}80%,93%{opacity:1}94%,100%{opacity:0}}
+@keyframes k-yawnC{0%,79%{opacity:1}80%,93%{opacity:0}94%,100%{opacity:1}}
+@keyframes k-yawnB{0%,78%,96%,100%{transform:scale(1,1)}86%{transform:scale(.97,1.05)}}
+@keyframes k-write{0%,100%{transform:rotate(-4deg)}25%{transform:rotate(-14deg)}50%{transform:rotate(-6deg)}75%{transform:rotate(-16deg)}}
+@keyframes k-type{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+@keyframes k-typeL{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+@keyframes k-page{0%,60%,100%{transform:rotate(0)}72%{transform:rotate(-75deg)}82%{transform:rotate(-25deg)}}
+@keyframes k-lean{0%,100%{transform:translateY(0) rotate(0)}40%,70%{transform:translateY(4px) rotate(4deg)}}
+@keyframes k-peer{0%,30%,80%,100%{transform:scaleY(1)}40%,70%{transform:scaleY(.55)}}
+.k.study .k-chick{animation:k-nod 3s ease-in-out infinite}
+.k.study .k-eye-left,.k.study .k-eye-right{animation:k-yawnE 9s ease-in-out infinite}
+.k.study .k-beak-open{animation:k-yawnO 9s steps(1) infinite}
+.k.study .k-beak-closed{animation:k-yawnC 9s steps(1) infinite}
+.k.study.writing .k-wing-right{animation:k-write .9s ease-in-out infinite}
+.k.study.coding .k-wing-right{animation:k-type .35s ease-in-out infinite}
+.k.study.coding .k-wing-left{animation:k-typeL .35s ease-in-out -.17s infinite}
+.k.study.reading .k-wing-right{animation:k-page 4s ease-in-out infinite}
+.k.study.research .k-chick{animation:k-lean 4s ease-in-out infinite}
+.k.study.research .k-eye-left,.k.study.research .k-eye-right{animation:k-peer 4s ease-in-out infinite}
+/* Breathe: box breathing, 16 s. In 4 puff up, hold 4 eyes half shut, out 4 beak open, hold 4. */
+@keyframes k-bpuff{0%{transform:scale(1)}25%,50%{transform:scale(1.15)}75%,100%{transform:scale(1)}}
+@keyframes k-bopen{0%,50%{opacity:0}50.1%,75%{opacity:1}75.1%,100%{opacity:0}}
+@keyframes k-bclose{0%,50%{opacity:1}50.1%,75%{opacity:0}75.1%,100%{opacity:1}}
+@keyframes k-bhold{0%,24%,52%,76%{transform:scaleY(1)}27%,48%,79%,98%{transform:scaleY(.45)}100%{transform:scaleY(1)}}
+@keyframes k-bwings{0%{transform:rotate(0)}25%,50%{transform:rotate(18deg)}75%,100%{transform:rotate(0)}}
+@keyframes k-bwingsR{0%{transform:rotate(0)}25%,50%{transform:rotate(-18deg)}75%,100%{transform:rotate(0)}}
+.k.breathe .k-chick{animation:k-bpuff 16s ease-in-out infinite}
+.k.breathe .k-beak-open{animation:k-bopen 16s steps(1) infinite}
+.k.breathe .k-beak-closed{animation:k-bclose 16s steps(1) infinite}
+.k.breathe .k-eye-left,.k.breathe .k-eye-right{animation:k-bhold 16s ease-in-out infinite}
+.k.breathe .k-wing-left{animation:k-bwings 16s ease-in-out infinite}
+.k.breathe .k-wing-right{animation:k-bwingsR 16s ease-in-out infinite}
+/* Celebrate: two quick happy hops, wings flapping, beak open */
+@keyframes k-cb{0%,100%{transform:translateY(0) scale(1,1)}8%,50%{transform:translateY(0) scale(1.1,.9)}20%,62%{transform:translateY(-42px) scale(.96,1.06)}32%,74%{transform:translateY(0) scale(1.08,.92)}40%,84%{transform:translateY(0) scale(1,1)}}
+@keyframes k-cwl{0%,100%{transform:rotate(0)}10%,30%,52%,72%{transform:rotate(70deg)}20%,62%{transform:rotate(25deg)}40%,84%{transform:rotate(0)}}
+@keyframes k-cwr{0%,100%{transform:rotate(0)}10%,30%,52%,72%{transform:rotate(-70deg)}20%,62%{transform:rotate(-25deg)}40%,84%{transform:rotate(0)}}
+@keyframes k-csh{0%,8%,32%,50%,74%,100%{transform:scale(1);opacity:1}20%,62%{transform:scale(.6);opacity:.5}}
+.k.celebrate .k-chick{animation:k-cb 1.6s ease-in-out infinite}
+.k.celebrate .k-wing-left{animation:k-cwl 1.6s ease-in-out infinite}
+.k.celebrate .k-wing-right{animation:k-cwr 1.6s ease-in-out infinite}
+.k.celebrate .k-shadow{animation:k-csh 1.6s ease-in-out infinite}
+.k.celebrate .k-beak-open{opacity:1}.k.celebrate .k-beak-closed{opacity:0}
+/* Sleepy (after 8 PM): slow squish, eyes half shut, a yawn every 7 s */
+@keyframes k-slow{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.97)}}
+@keyframes k-droop{0%,100%{transform:scaleY(.4)}45%,55%{transform:scaleY(.12)}}
+.k.sleepy .k-chick{animation:k-slow 3s ease-in-out infinite}
+.k.sleepy .k-eye-left,.k.sleepy .k-eye-right{animation:k-droop 7s ease-in-out infinite}
+.k.sleepy .k-beak-open{animation:k-yawnO 7s steps(1) infinite}
+.k.sleepy .k-beak-closed{animation:k-yawnC 7s steps(1) infinite}
+.k.sleepy .k-tuft,.k.sleepy .k-comb{animation:k-sway 3s cubic-bezier(.37,0,.63,1) infinite}
+/* Wave (with the reminder bubble): one wing waves, body leans a little */
+@keyframes k-wave{0%,100%{transform:rotate(-55deg)}50%{transform:rotate(-90deg)}}
+@keyframes k-wlean{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(-5deg)}}
+.k.wave .k-wing-right{animation:k-wave .55s ease-in-out infinite}
+.k.wave .k-chick{animation:k-wlean 1.1s ease-in-out infinite}
+.k.wave .k-eye-left,.k.wave .k-eye-right{animation:k-blink 4s ease-in-out infinite}
+/* Preen (Our chick): leans in, lifts a wing, squints, then a proud chest puff */
+@keyframes k-proud{0%,20%,45%,55%,92%,100%{transform:rotate(0) scale(1,1)}28%,38%{transform:rotate(0) scale(1.08,1.06)}65%,85%{transform:rotate(-6deg) scale(1,1)}}
+.k.preen .k-chick{animation:k-proud 5s ease-in-out infinite}
+.k.preen .k-wing-left{animation:k-preenw 5s ease-in-out infinite}
+.k.preen .k-eye-left,.k.preen .k-eye-right{animation:k-squint 5s ease-in-out infinite}
+.k.preen .k-comb{animation:k-sway 1.4s cubic-bezier(.37,0,.63,1) infinite}
+/* Rooster crow: head up, beak open, tail fans, comb and wattle shake */
+@keyframes k-crow{0%,15%,75%,100%{transform:rotate(0) scale(1,1)}30%,60%{transform:rotate(-8deg) scale(1.03,1.05)}}
+@keyframes k-crowO{0%,28%{opacity:0}29%,62%{opacity:1}63%,100%{opacity:0}}
+@keyframes k-crowC{0%,28%{opacity:1}29%,62%{opacity:0}63%,100%{opacity:1}}
+@keyframes k-fanB{0%,20%,75%,100%{transform:rotate(0)}35%,60%{transform:rotate(-16deg)}}
+@keyframes k-fanF{0%,20%,75%,100%{transform:rotate(0)}35%,60%{transform:rotate(10deg)}}
+@keyframes k-shake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes k-cwing{0%,20%,75%,100%{transform:rotate(0)}35%,60%{transform:rotate(-40deg)}}
+@keyframes k-cwingL{0%,20%,75%,100%{transform:rotate(0)}35%,60%{transform:rotate(40deg)}}
+.k.crow .k-rooster{animation:k-crow 4s ease-in-out infinite}
+.k.crow .k-beak-open{animation:k-crowO 4s steps(1) infinite}
+.k.crow .k-beak-closed{animation:k-crowC 4s steps(1) infinite}
+.k.crow .k-tail-back{animation:k-fanB 4s ease-in-out infinite}
+.k.crow .k-tail-front{animation:k-fanF 4s ease-in-out infinite}
+.k.crow .k-comb{animation:k-shake .25s ease-in-out infinite}
+.k.crow .k-wattle{animation:k-shake .25s ease-in-out -.12s infinite}
+.k.crow .k-wing-right{animation:k-cwing 4s ease-in-out infinite}
+.k.crow .k-wing-left{animation:k-cwingL 4s ease-in-out infinite}
+/* Tap jump, looped with a pause for the gallery */
+.k.jumploop .k-chick{animation:k-jb 2s linear infinite}
+.k.jumploop .k-wing-left{animation:k-jwl 2s ease-in-out infinite}
+.k.jumploop .k-wing-right{animation:k-jwr 2s ease-in-out infinite}
+.k.jumploop .k-feet{animation:k-jft 2s ease-in-out infinite}
+.k.jumploop .k-beak-open{animation:k-jop 2s steps(1) infinite}
+.k.jumploop .k-beak-closed{animation:k-jcl 2s steps(1) infinite}
+.k.jumploop .k-shadow{animation:k-jsh 2s linear infinite}
+
+@keyframes k-jb{0%{transform:translateY(0) scale(1,1);animation-timing-function:cubic-bezier(.33,0,.67,1)}
+7.2%{transform:translateY(0) scale(1.1,.88);animation-timing-function:cubic-bezier(.2,.8,.4,1)}
+25.2%{transform:translateY(-70px) scale(.95,1.07);animation-timing-function:cubic-bezier(.6,0,.8,.4)}
+37.2%{transform:translateY(0) scale(1.12,.86);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
+45.6%{transform:translateY(-6px) scale(.96,1.05);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
+52.8%{transform:translateY(0) scale(1.03,.97);animation-timing-function:ease-out}
+60.0%,100%{transform:translateY(0) scale(1,1)}}
+@keyframes k-jwl{0%,7.2%,42.0%,100%{transform:rotate(0)}13.2%,24.0%{transform:rotate(65deg)}18.6%,30.0%{transform:rotate(20deg)}34.8%{transform:rotate(60deg)}}
+@keyframes k-jwr{0%,7.2%,42.0%,100%{transform:rotate(0)}13.2%,24.0%{transform:rotate(-65deg)}18.6%,30.0%{transform:rotate(-20deg)}34.8%{transform:rotate(-60deg)}}
+@keyframes k-jft{0%,8.4%,34.8%,100%{transform:translateY(0) scaleY(1)}16.8%,27.6%{transform:translateY(-3px) scaleY(.7)}}
+@keyframes k-jop{0%,9.6%{opacity:0}10.2%,42.0%{opacity:1}42.6%,100%{opacity:0}}
+@keyframes k-jcl{0%,9.6%{opacity:1}10.2%,42.0%{opacity:0}42.6%,100%{opacity:1}}
+@keyframes k-jsh{0%,7.2%,37.2%,100%{transform:scale(1);opacity:1}25.2%{transform:scale(.55);opacity:.45}}
+@media (prefers-reduced-motion: reduce){.k,.k *{animation:none!important}}
+
+/* egg stages: a gentle rock */
+.k .k-egg{animation:k-egg 2.4s cubic-bezier(.37,0,.63,1) infinite}
+@keyframes k-egg{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+/* one-shot tap jump (1.2 s of a 2 s run) */
+.k.jump .k-chick,.k.jump .k-rooster{animation:k-jb 2s linear 1}
+.k.jump .k-wing-left{animation:k-jwl 2s ease-in-out 1}
+.k.jump .k-wing-right{animation:k-jwr 2s ease-in-out 1}
+.k.jump .k-feet{animation:k-jft 2s ease-in-out 1}
+.k.jump .k-beak-open{animation:k-jop 2s steps(1) 1}
+.k.jump .k-beak-closed{animation:k-jcl 2s steps(1) 1}
+.k.jump .k-shadow{animation:k-jsh 2s linear 1}
+/* rooster idle crows */
+.k.idle .k-rooster{animation:k-crow 4s ease-in-out infinite}
+.k.idle .k-rooster .k-beak-open{animation:k-crowO 4s steps(1) infinite}
+.k.idle .k-rooster .k-beak-closed{animation:k-crowC 4s steps(1) infinite}
+.k.idle .k-rooster .k-tail-back{animation:k-fanB 4s ease-in-out infinite}
+.k.idle .k-rooster .k-tail-front{animation:k-fanF 4s ease-in-out infinite}
+.k.idle .k-rooster .k-comb{animation:k-shake .25s ease-in-out infinite}
+.k.idle .k-rooster .k-wattle{animation:k-shake .25s ease-in-out -.12s infinite}
+/* rooster versions of the screen motions */
+.k.stretch .k-rooster{animation:k-sjb 4.8s ease-in-out infinite}
+.k.study .k-rooster{animation:k-nod 3s ease-in-out infinite}
+.k.celebrate .k-rooster{animation:k-cb 1.6s ease-in-out infinite}
+.k.sleepy .k-rooster{animation:k-slow 3s ease-in-out infinite}
+.k.wave .k-rooster{animation:k-wlean 1.1s ease-in-out infinite}
+.k.breathe .k-rooster{animation:k-bpuff 16s ease-in-out infinite}
+/* breathing driven by the timer: phase classes, phase length in --pd */
+.k.bj .k-chick,.k.bj .k-rooster{animation:none;transition:transform var(--pd,4s) ease-in-out}
+.k.bj .k-wing-left,.k.bj .k-wing-right,.k.bj .k-eye-left,.k.bj .k-eye-right{animation:none;transition:transform var(--pd,4s) ease-in-out}
+.k.bj.p-in .k-chick,.k.bj.p-in .k-rooster,.k.bj.p-full .k-chick,.k.bj.p-full .k-rooster{transform:scale(1.15)}
+.k.bj.p-sip .k-chick,.k.bj.p-sip .k-rooster{transform:scale(1.22)}
+.k.bj.p-in .k-wing-left,.k.bj.p-full .k-wing-left,.k.bj.p-sip .k-wing-left{transform:rotate(18deg)}
+.k.bj.p-in .k-wing-right,.k.bj.p-full .k-wing-right,.k.bj.p-sip .k-wing-right{transform:rotate(-18deg)}
+.k.bj.p-full .k-eye-left,.k.bj.p-full .k-eye-right,.k.bj.p-empty .k-eye-left,.k.bj.p-empty .k-eye-right{transform:scaleY(.45)}
+.k.bj.p-out .k-beak-open{opacity:1}.k.bj.p-out .k-beak-closed{opacity:0}
+.k.bj.p-out .k-wing-left{animation:k-flapL .5s ease-in-out 3}
+.k.bj.p-out .k-wing-right{animation:k-flapR .5s ease-in-out 3}
+@keyframes k-flapL{0%,100%{transform:rotate(0)}50%{transform:rotate(45deg)}}
+@keyframes k-flapR{0%,100%{transform:rotate(0)}50%{transform:rotate(-45deg)}}
+
+/* ---- Reward motion ---- */
+.r,.r-tail,.r-tassel,.r-pom,.r-steam,.r-rays,.r-leaves{transform-box:fill-box}
+@keyframes r-sw{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+.r-party{transform-origin:50% 100%;animation:r-party 1s cubic-bezier(.37,0,.63,1) -.8s infinite}
+@keyframes r-party{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.r-crown{transform-origin:50% 100%;animation:r-crown 1s cubic-bezier(.37,0,.63,1) -.8s infinite}
+@keyframes r-crown{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.r-flower{transform-origin:50% 100%;animation:r-flower 1s cubic-bezier(.37,0,.63,1) -.75s infinite}
+@keyframes r-flower{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-1px) rotate(2deg)}}
+.r-bow{transform-origin:50% 50%;animation:r-bow .9s ease-in-out infinite}
+@keyframes r-bow{0%,100%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(1.08,.94) rotate(3deg)}}
+.r-beanie .r-pom{transform-origin:50% 100%;animation:r-pom 1s cubic-bezier(.37,0,.63,1) -.7s infinite}
+@keyframes r-pom{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.r-grad{transform-origin:50% 100%;animation:r-crown 1s cubic-bezier(.37,0,.63,1) -.8s infinite}
+.r-grad .r-tassel{transform-origin:0% 0%;animation:r-tassel 1s cubic-bezier(.37,0,.63,1) -.6s infinite}
+@keyframes r-tassel{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.r-beret{transform-origin:30% 100%;animation:r-crown 1.2s cubic-bezier(.37,0,.63,1) -.8s infinite}
+.r-glasses,.r-shades{transform-origin:50% 50%;animation:r-glass 1s cubic-bezier(.37,0,.63,1) -.8s infinite}
+@keyframes r-glass{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(.8px) rotate(1.5deg)}}
+.r-scarf .r-tail{transform-origin:50% 0%;animation:r-tail 1s cubic-bezier(.37,0,.63,1) -.7s infinite}
+@keyframes r-tail{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.r-bowtie{transform-origin:50% 50%;animation:r-bowtie 1s cubic-bezier(.37,0,.63,1) -.8s infinite}
+@keyframes r-bowtie{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.r-medal{transform-origin:50% 0%;animation:r-medal 1s cubic-bezier(.37,0,.63,1) -.7s infinite}
+@keyframes r-medal{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.r-heart{transform-origin:50% 50%;animation:r-beat 1.2s ease-in-out infinite}
+@keyframes r-beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.18)}28%{transform:scale(1.06)}}
+.r-star{transform-origin:50% 50%;animation:r-twinkle 1.6s ease-in-out infinite}
+@keyframes r-twinkle{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.12)}}
+.r-bean{transform-origin:50% 50%;animation:r-bowtie 1s cubic-bezier(.37,0,.63,1) -.8s infinite}
+.r-leaf{transform-origin:20% 80%;animation:r-tassel 1.3s cubic-bezier(.37,0,.63,1) -.5s infinite}
+.r-plant .r-leaves{transform-origin:50% 100%;animation:r-leaves 2.4s cubic-bezier(.37,0,.63,1) infinite}
+@keyframes r-leaves{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.r-cup{transform-origin:50% 100%;animation:r-cup 2s cubic-bezier(.37,0,.63,1) infinite}
+@keyframes r-cup{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.r-cup .r-steam{animation:r-steam 2s ease-out infinite}
+@keyframes r-steam{0%{transform:translateY(2px);opacity:0}30%{opacity:.9}100%{transform:translateY(-5px);opacity:0}}
+.r-balloon{transform-origin:21% 100%;animation:r-balloon 2.6s cubic-bezier(.37,0,.63,1) infinite}
+@keyframes r-balloon{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-2px)}}
+.r-rainbow{transform-origin:50% 100%;animation:r-rainbow 3s ease-in-out infinite}
+@keyframes r-rainbow{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.02)}}
+.r-sun{transform-origin:50% 50%;animation:r-pulse 2s ease-in-out infinite}
+@keyframes r-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.r-sun .r-rays{transform-origin:50% 50%;animation:r-spin 12s linear infinite}
+@keyframes r-spin{to{transform:rotate(360deg)}}
+/* When he hops, cheers or stretches, worn things swing faster and wider */
+.k.celebrate .r-party,.k.jumploop .r-party,.k.stretch .r-party,.k.celebrate .r-crown,.k.jumploop .r-crown,.k.stretch .r-crown,.k.celebrate .r-grad,.k.jumploop .r-grad,.k.stretch .r-grad,.k.celebrate .r-beret,.k.jumploop .r-beret,.k.stretch .r-beret,.k.celebrate .r-medal,.k.jumploop .r-medal,.k.stretch .r-medal,.k.celebrate .r-tail,.k.jumploop .r-tail,.k.stretch .r-tail,.k.celebrate .r-pom,.k.jumploop .r-pom,.k.stretch .r-pom,.k.celebrate .r-tassel,.k.jumploop .r-tassel,.k.stretch .r-tassel,.k.celebrate .r-bowtie,.k.jumploop .r-bowtie,.k.stretch .r-bowtie,.k.celebrate .r-flower,.k.jumploop .r-flower,.k.stretch .r-flower,.k.celebrate .r-bow,.k.jumploop .r-bow,.k.stretch .r-bow{animation-duration:.45s}
+.k.sleepy .r,.k.sleepy .r *{animation-duration:3s}
+@media (prefers-reduced-motion: reduce){.r,.r *{animation:none!important}}

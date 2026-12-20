@@ -1,0 +1,567 @@
+/* CluckYeah · stretch, study, breathe. Version 1 (Round 1). */
+(() => {
+'use strict';
+const A = window.ART, D = window.DATA;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const dayKey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + pad(s % 60); };
+
+/* ---------- Saved data ---------- */
+const KEY = 'cluckyeah.v1';
+const defaults = {
+  log: [], routine: D.defaultRoutine.map(([n, s]) => ({ n, s })), rest: 10,
+  wear: { head: null, face: null, neck: null, pin: null, bg: null },
+  wx: null, bg: 'photos', font: 'Gaegu', h24: false, sound: true, remindAt: '10:00',
+  studyKind: 'Study', studyBreak: 5, studyMins: 25, tech: 0, brLen: 3, ask: null
+};
+let S;
+try { S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, defaults); }
+S.wear = Object.assign({}, defaults.wear, S.wear);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- Streak math ---------- */
+const doneToday = () => S.log.includes(dayKey(new Date()));
+const totalDays = () => S.log.length;
+function streak() {
+  const set = new Set(S.log); const d = new Date();
+  if (!set.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0; while (set.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function bestStreak() {
+  const days = [...S.log].sort(); let best = 0, run = 0, prev = null;
+  for (const k of days) {
+    const t = new Date(k + 'T12:00:00');
+    run = prev && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1;
+    best = Math.max(best, run); prev = t;
+  }
+  return best;
+}
+function markToday(on) {
+  const k = dayKey(new Date());
+  const had = S.log.includes(k);
+  if (on && !had) S.log.push(k);
+  if (!on && had) S.log = S.log.filter(x => x !== k);
+  save(); refreshHome(); renderChick(true);
+}
+const stageFor = n => [...D.stages].reverse().find(s => n >= s.days);
+
+/* ---------- Screen size: one 1280x800 stage scaled to fit ---------- */
+function fit() {
+  const sc = Math.min(innerWidth / 1280, innerHeight / 800);
+  document.documentElement.style.setProperty('--scale', sc.toFixed(4));
+}
+addEventListener('resize', fit); fit();
+
+/* ---------- Sound ---------- */
+let ac = null;
+function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, dur, vol = .18, when = 0) {
+  if (!S.sound) return; const c = audio(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + when;
+  o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(c.destination);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.start(t); o.stop(t + dur + .05);
+}
+const beepShort = () => tone(880, .15);
+const beepLong = () => tone(660, .6);
+const softBeep = () => tone(520, .25, .1);
+const chime = () => { tone(784, .5, .16, 0); tone(988, .5, .16, .22); tone(1175, .9, .16, .44); };
+
+/* ---------- Keep the screen awake ---------- */
+let lock = null;
+async function wake() { try { if ('wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
+addEventListener('pointerdown', () => { audio(); wake(); }, { once: true });
+
+/* ---------- Background, weather and colors ---------- */
+const WX_ICON = {
+  sunny: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  rain: '<svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/></svg>',
+  storm: '<svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15z"/><path d="M12 14l-2 4h3l-2 4"/></svg>',
+  snow: '<svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 14z"/><path d="M8 18h.01M12 19h.01M16 18h.01M10 21h.01M14 21h.01"/></svg>',
+  night: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'
+};
+const WX_NAMES = { auto: 'Auto', sunny: 'Sunny', rain: 'Rain', storm: 'Storm', snow: 'Snow' };
+function manualWx() {
+  if (S.wx && S.wx.pick && Date.now() < S.wx.until) return S.wx.pick;
+  return 'auto';
+}
+function setWx(pick) {
+  if (pick === 'auto') S.wx = null;
+  else { const u = new Date(); if (u.getHours() >= 5) u.setDate(u.getDate() + 1); u.setHours(5, 0, 0, 0); S.wx = { pick, until: u.getTime() }; }
+  save(); applyTheme(); buildWxChoices();
+}
+let themeKey = '';
+function applyTheme() {
+  const now = new Date(), h = now.getHours(), m = now.getMonth();
+  const night = h >= 20 || h < 5, w = manualWx();
+  let photo, pal = 'day';
+  if (w === 'rain') photo = 'rainy';
+  else if (w === 'storm') photo = 'Stormy';
+  else if (w === 'snow') photo = 'winter';
+  else if (night) { photo = 'Evening'; pal = 'night'; }
+  else if (h >= 17) { photo = 'sunset'; pal = 'sunset'; }
+  else if (m >= 8 && m <= 10) { photo = 'Fall'; pal = 'sunset'; }
+  else photo = h < 12 ? 'Morning' : 'afternoon';
+  const plain = S.bg !== 'photos';
+  if (plain) pal = 'day';
+  const k = [photo, pal, S.bg, night].join('|');
+  const shown = w === 'auto' ? (night ? 'night' : 'sunny') : w;
+  $('#wxIcon').innerHTML = WX_ICON[shown]; $('#wxLabel').textContent = w === 'auto' ? (night ? 'Clear' : 'Sunny') : WX_NAMES[w];
+  $('#wxBtn').setAttribute('aria-label', 'Weather: ' + $('#wxLabel').textContent);
+  if (k === themeKey) return; themeKey = k;
+  const bgEl = $('#bg');
+  if (plain) { bgEl.style.backgroundImage = 'none'; bgEl.style.backgroundColor = S.bg; }
+  else { bgEl.style.backgroundColor = night ? '#221B55' : '#FFFDF7'; bgEl.style.backgroundImage = `url("assets/photos/${photo}.jpeg")`; }
+  $('#opening').style.backgroundImage = plain ? 'none' : `url("assets/photos/${photo}.jpeg")`;
+  $('#dim').classList.toggle('on', !plain && night && ['rainy', 'Stormy', 'winter'].includes(photo));
+  const P = { day: ['#0E3B2C', '#2F8A5F'], sunset: ['#5A1F2B', '#9C3355'], night: ['#221B55', '#4B3FA8'] }[pal];
+  const r = document.documentElement.style; r.setProperty('--ink', P[0]); r.setProperty('--accent', P[1]);
+  renderChick(true);
+}
+
+/* ---------- Font (one app-wide setting) ---------- */
+function applyFont() {
+  const r = document.documentElement.style;
+  r.setProperty('--font', `'${S.font}'`); r.setProperty('--fw', D.fontWeight[S.font] || 700);
+}
+
+/* ---------- The chick ---------- */
+let screen = 'home', chickMode = 'idle', overrideMode = null, overrideTimer = 0, lastChick = '';
+const SHADOW = '<ellipse class="k-shadow" cx="60" cy="121" rx="26" ry="4" fill="rgba(74,46,34,.18)"></ellipse>';
+function chickSVG(stageKey, mode, { wear = true, backdrop = false, label = 'The CluckYeah chick' } = {}) {
+  let inner = A.stages[stageKey];
+  let back = '', side = '', worn = '';
+  if (wear) {
+    for (const spot of ['head', 'face', 'neck', 'pin', 'bg']) {
+      const key = S.wear[spot]; if (!key) continue;
+      const r = A.rewards.find(x => x.key === key); if (!r || totalDays() < r.day) continue;
+      if (r.where === 'on' && !stageKey.startsWith('egg') && stageKey !== 'cracking') worn += `<g class="k-wear r r-${r.key}">${r.art}</g>`;
+      if (r.where === 'back' && backdrop) back += `<g class="k-prop r r-${r.key}">${r.art}</g>`;
+      if (r.where === 'side' && backdrop) side += `<g class="k-prop r r-${r.key}">${r.art}</g>`;
+    }
+  }
+  if (worn) { const i = inner.lastIndexOf('</g>'); inner = inner.slice(0, i) + worn + inner.slice(i); }
+  const shadow = stageKey === 'egg' || stageKey === 'cracking' ? '' : SHADOW;
+  return `<svg class="k ${mode}" role="img" aria-label="${esc(label)}" viewBox="4 12 112 112" overflow="visible">${back}${shadow}${inner}${side}</svg>`;
+}
+function modeFor() {
+  if (overrideMode) return overrideMode;
+  const h = new Date().getHours(), night = h >= 20 || h < 5;
+  const stage = stageFor(totalDays()).key;
+  if (screen === 'home') { if (askShowing) return 'wave'; return night ? 'sleepy' : 'idle'; }
+  if (screen === 'stretch') return 'stretch';
+  if (screen === 'study') return 'study ' + D.study.mode[S.studyKind];
+  if (screen === 'breathe') return brRun ? 'bj' : 'breathe';
+  if (screen === 'ourchick') return stage === 'rooster' ? 'idle' : 'preen';
+  return 'idle';
+}
+function renderChick(force) {
+  const stage = stageFor(totalDays()).key, mode = modeFor();
+  const backdrop = screen === 'home' || screen === 'ourchick';
+  const k = [stage, mode, JSON.stringify(S.wear), backdrop].join('|');
+  if (!force && k === lastChick) return; lastChick = k; chickMode = mode;
+  $('#chickBtn').innerHTML = chickSVG(stage, mode, { backdrop });
+}
+function celebrate(ms = 3200) {
+  clearTimeout(overrideTimer); overrideMode = 'celebrate'; renderChick();
+  overrideTimer = setTimeout(() => { overrideMode = null; renderChick(); }, ms);
+}
+$('#chickBtn').addEventListener('click', () => {
+  if (screen !== 'home' || overrideMode) return;
+  const st = stageFor(totalDays()).key; if (st === 'egg' || st === 'cracking') return;
+  overrideMode = 'jump'; renderChick();
+  overrideTimer = setTimeout(() => { overrideMode = null; renderChick(); }, 1250);
+});
+
+/* ---------- Speech bubble and puns ---------- */
+let askShowing = false, punTimer = 0;
+const bubble = (t, ask = false) => { $('#bubbleText').textContent = t; $('#bubble').classList.toggle('ask', ask); };
+function randomPun() { return D.puns[Math.floor(Math.random() * D.puns.length)]; }
+function punTick() {
+  if (askShowing || brRun) return;
+  if (screen === 'study' && !stRun) return;
+  bubble(randomPun());
+}
+setInterval(punTick, 180000);
+function checkAsk() {
+  const now = new Date(), k = dayKey(now);
+  if (!S.ask || S.ask.date !== k) { S.ask = { date: k, at: 9 * 60 + Math.floor(Math.random() * 600) }; save(); }
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const want = screen === 'home' && !doneToday() && mins >= S.ask.at && mins < 22 * 60;
+  if (want !== askShowing) {
+    askShowing = want;
+    if (want) bubble('Have you stretched today?', true); else bubble(randomPun());
+    renderChick();
+  }
+}
+
+/* ---------- Home ---------- */
+function refreshClock() {
+  const now = new Date();
+  let h = now.getHours(); const ampm = h >= 12 ? 'PM' : 'AM';
+  if (!S.h24) { h = h % 12 || 12; }
+  const hs = S.h24 ? pad(h) : String(h), digs = s => [...s].map(c => `<span class="d">${c}</span>`).join('');
+  $('#clock').innerHTML = digs(hs) + '<span class="c">:</span>' + digs(pad(now.getMinutes())) +
+    `<span class="c sec">:</span><span class="sec">${digs(pad(now.getSeconds()))}</span>` + (S.h24 ? '' : `<span class="ampm">${ampm}</span>`);
+  $('#dateText').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const sc = $('#srClock'); if (sc) sc.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: !S.h24 });
+}
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function refreshHome() {
+  const now = new Date(), set = new Set(S.log), start = new Date(now); start.setDate(now.getDate() - now.getDay());
+  let html = '', weekCount = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i); const k = dayKey(d);
+    const done = set.has(k), today = k === dayKey(now), future = d > now && !today;
+    if (done) weekCount++;
+    html += `<div class="day${done ? ' done' : ''}${today ? ' today' : ''}${future ? ' future' : ''}"><span>${d.toLocaleDateString('en-US', { weekday: 'short' })}</span><b>${d.getDate()}</b>${done ? CHECK : '<i></i>'}</div>`;
+  }
+  $('#week').innerHTML = html;
+  const month = S.log.filter(k => k.startsWith(dayKey(now).slice(0, 7))).length;
+  const daysSoFar = now.getDay() + 1;
+  $('#summary').textContent = `This week ${weekCount} of ${daysSoFar} days · ${month} day${month === 1 ? '' : 's'} this month`;
+  const chip = $('#stretchChip'), st = streak();
+  const [rh, rm] = (S.remindAt || '10:00').split(':').map(Number);
+  const due = now.getHours() * 60 + now.getMinutes() >= rh * 60 + rm;
+  if (doneToday()) { chip.innerHTML = CHECK + 'Stretched today'; chip.className = 'chip-btn done'; }
+  else { chip.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${due ? 'Time to stretch' : 'Stretch today'} · streak ${st}`; chip.className = 'chip-btn soft'; }
+  chip.querySelector('svg') && (chip.querySelector('svg').style.cssText = 'width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round');
+  chip.setAttribute('aria-pressed', doneToday() ? 'true' : 'false');
+}
+$('#stretchChip').addEventListener('click', () => { const was = doneToday(); markToday(!was); if (!was) celebrate(); checkAsk(); });
+$('#chickChip').addEventListener('click', () => go('ourchick'));
+
+/* ---------- Navigation ---------- */
+function go(name) {
+  if (name !== 'stretch') stopStretch(true);
+  if (name !== 'study') stopStudy(true);
+  if (name !== 'breathe') stopBreathe(true);
+  screen = name;
+  for (const s of ['home', 'stretch', 'study', 'breathe', 'ourchick']) $('#' + s).hidden = s !== name;
+  $('#desk').hidden = name !== 'study';
+  askShowing = false;
+  if (name === 'home') { refreshHome(); bubble(randomPun()); checkAsk(); }
+  if (name === 'stretch') { showStretch('setup'); bubble('Let’s wing it!'); }
+  if (name === 'study') { showStudy('setup'); }
+  if (name === 'breathe') { showBreathe('setup'); bubble('Ready when you are'); }
+  if (name === 'ourchick') { renderOurChick(); bubble('Egg-straordinary work today.'); }
+  renderChick();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+/* ---------- STRETCH ---------- */
+let srRun = null, preview = null;
+function showStretch(part) { $('#stretchSetup').hidden = part !== 'setup'; $('#stretchRun').hidden = part !== 'run'; $('#stretchDone').hidden = part !== 'done'; if (part === 'setup') renderRoutineBox(); }
+$('#dayChips').innerHTML = Object.keys(D.routines).map(n => `<button class="chip" data-day="${esc(n)}">${esc(n)}</button>`).join('');
+$('#dayChips').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b) return; preview = preview === b.dataset.day ? null : b.dataset.day; renderRoutineBox(); });
+const LENS = [15, 30, 45, 60, 75, 90, 105, 120], RESTS = [0, 5, 10, 15, 20, 25, 30];
+const secLabel = s => s < 60 ? s + 's' : (s % 60 ? (s / 60).toFixed(2).replace(/0$/, '').replace('.00', '') + ' min' : s / 60 + ' min');
+function renderRoutineBox() {
+  $$('#dayChips .chip').forEach(c => c.classList.toggle('on', c.dataset.day === preview));
+  const box = $('#routineBox');
+  if (preview) {
+    const list = D.routines[preview];
+    box.innerHTML = `<div class="row between"><span class="lbl">${esc(preview)}</span><span class="note">${list.length} stretches · about ${Math.round(list.reduce((a, [, s]) => a + s, 0) / 60)} min</span></div>` +
+      list.map(([n, s]) => { const h = D.how[n] || D.how.Stretch; return `<div class="pv-row"><b>${esc(n)} · ${s}s</b><br><em>${esc(h[0])}</em> <span>Feel it: ${esc(h[1])}</span></div>`; }).join('');
+    $('#pvActions').innerHTML = `<button class="chip on" id="pvStart">Start this</button><button class="chip" id="pvUse">Use as my routine</button><button class="chip" id="pvBack">My routine</button>`;
+    $('#pvStart').onclick = () => startStretch(list.map(([n, s]) => ({ n, s })), D.noRest.includes(preview) ? 0 : S.rest, true);
+    $('#pvUse').onclick = () => { S.routine = list.map(([n, s]) => ({ n, s })); if (D.noRest.includes(preview)) S.rest = 0; save(); preview = null; renderRoutineBox(); };
+    $('#pvBack').onclick = () => { preview = null; renderRoutineBox(); };
+    $('#startRoutine').hidden = true;
+    return;
+  }
+  $('#startRoutine').hidden = false; $('#pvActions').innerHTML = '';
+  const total = S.routine.reduce((a, r) => a + r.s, 0) + S.rest * Math.max(0, S.routine.length - 1);
+  box.innerHTML = `<div class="row between"><span class="lbl">My stretch routine</span><span class="note">${S.routine.length} stretches · about ${Math.max(1, Math.round(total / 60))} min</span></div>` +
+    S.routine.map((r, i) => `<div class="rt-row"><span class="nm"><input data-i="${i}" class="rt-name" value="${esc(r.n)}" aria-label="Stretch name"></span>
+      <select data-i="${i}" class="rt-len" aria-label="Length">${LENS.map(l => `<option value="${l}"${l === r.s ? ' selected' : ''}>${secLabel(l)}</option>`).join('')}</select>
+      <button class="x" data-del="${i}" aria-label="Delete ${esc(r.n)}">×</button></div>`).join('') +
+    `<div class="row"><button class="chip" id="addSt">+ Add stretch</button><span class="lbl small">Rest between</span>
+      <select class="rest-sel" id="restSel">${RESTS.map(v => `<option value="${v}"${v === S.rest ? ' selected' : ''}>${v ? v + ' s' : 'None'}</option>`).join('')}</select></div>`;
+  box.querySelectorAll('.rt-name').forEach(el => el.onchange = () => { S.routine[+el.dataset.i].n = el.value.trim() || 'Stretch'; save(); });
+  box.querySelectorAll('.rt-len').forEach(el => el.onchange = () => { S.routine[+el.dataset.i].s = +el.value; save(); renderRoutineBox(); });
+  box.querySelectorAll('[data-del]').forEach(el => el.onclick = () => { S.routine.splice(+el.dataset.del, 1); save(); renderRoutineBox(); });
+  $('#addSt').onclick = () => { S.routine.push({ n: 'Shoulder stretch', s: 30 }); save(); renderRoutineBox(); };
+  $('#restSel').onchange = e => { S.rest = +e.target.value; save(); renderRoutineBox(); };
+}
+$('#startRoutine').addEventListener('click', () => { if (S.routine.length) startStretch(S.routine, S.rest, true); });
+$$('[data-quick]').forEach(b => b.addEventListener('click', () => startStretch([{ n: 'Stretch', s: +b.dataset.quick }], 0, false)));
+
+function startStretch(list, rest, full) {
+  const steps = [];
+  list.forEach((r, i) => { steps.push({ n: r.n, s: r.s, rest: false, idx: i }); if (rest && i < list.length - 1) steps.push({ n: list[i + 1].n, s: rest, rest: true, idx: i + 1 }); });
+  srRun = { steps, i: -1, full, count: list.length, list, restLen: rest, end: 0, left: 0, paused: false, lastBeep: null, total: steps.reduce((a, s) => a + s.s, 0) };
+  showStretch('run'); nextStep();
+}
+function nextStep() {
+  const r = srRun; r.i++;
+  if (r.i >= r.steps.length) return finishStretch();
+  const st = r.steps[r.i]; r.left = st.s; r.end = Date.now() + st.s * 1000; r.lastBeep = null; r.paused = false;
+  $('#srPause').textContent = 'Pause';
+  if (r.i > 0) beepLong();
+  const h = D.how[st.n] || D.how.Stretch;
+  $('#srTitle').textContent = st.rest ? 'Rest' : (r.count > 1 ? `Stretch ${st.idx + 1} of ${r.count}` : 'Quick stretch');
+  $('#srName').textContent = st.rest ? 'Get ready: ' + st.n : st.n;
+  $('#srTip').textContent = h[0]; $('#srFeel').textContent = 'Where to feel it: ' + h[1];
+  $('#srCount').classList.toggle('rest', st.rest);
+  const nx = r.steps.slice(r.i + 1).find(s => !s.rest);
+  $('#srNext').textContent = nx ? `Next: ${nx.n} · ${secLabel(nx.s)}` : 'Last one!';
+  tickStretch();
+}
+function tickStretch() {
+  const r = srRun; if (!r) return;
+  const st = r.steps[r.i]; if (!st) return;
+  const left = r.paused ? r.left : (r.end - Date.now()) / 1000;
+  $('#srCount').textContent = mmss(left);
+  const doneSecs = r.steps.slice(0, r.i).reduce((a, s) => a + s.s, 0) + (st.s - Math.max(0, left));
+  $('#srBar').style.width = Math.min(100, doneSecs / r.total * 100) + '%';
+  const whole = Math.ceil(left);
+  if (!r.paused && whole <= 3 && whole >= 1 && r.lastBeep !== whole) { r.lastBeep = whole; beepShort(); }
+  if (!r.paused && left <= 0) nextStep();
+}
+$('#srPause').addEventListener('click', () => { const r = srRun; if (!r) return; if (r.paused) { r.end = Date.now() + r.left * 1000; r.paused = false; $('#srPause').textContent = 'Pause'; } else { r.left = (r.end - Date.now()) / 1000; r.paused = true; $('#srPause').textContent = 'Resume'; } });
+$('#srSkip').addEventListener('click', () => { if (srRun) nextStep(); });
+$('#srStop').addEventListener('click', () => { stopStretch(); showStretch('setup'); });
+function stopStretch() { srRun = null; }
+function finishStretch() {
+  const r = srRun; srRun = null; chime();
+  if (r.full) markToday(true);
+  const mins = Math.max(1, Math.round(r.total / 60));
+  $('#sdText').textContent = r.full ? `${r.count} stretches in about ${mins} min. Today is marked as stretched.` : `${mins} minute of stretching. Nice!`;
+  $('#sdMark').hidden = doneToday();
+  $('#sdAgain').onclick = () => startStretch(r.list, r.restLen, r.full);
+  showStretch('done'); bubble('Cluck yeah, keep going!'); celebrate();
+}
+$('#sdMark').addEventListener('click', () => { markToday(true); $('#sdMark').hidden = true; celebrate(); });
+
+/* ---------- STUDY ---------- */
+let stRun = null;
+function showStudy(part) {
+  $('#studySetup').hidden = part !== 'setup'; $('#studyRun').hidden = part !== 'run'; $('#studyDone').hidden = part !== 'done';
+  if (part === 'setup') { renderStudyChips(); bubble(D.study.bubble[S.studyKind]); }
+  renderDesk();
+}
+function renderDesk() { $('#desk').innerHTML = A.desk + (A.props[S.studyKind] || ''); }
+function renderStudyChips() {
+  $('#kindChips').innerHTML = D.study.kinds.map(k => `<button class="chip${k === S.studyKind ? ' on' : ''}" aria-pressed="${k === S.studyKind}" data-kind="${k}">${k}</button>`).join('');
+  $('#quickLens').innerHTML = [15, 30, 45, 60].map(m => `<button class="chip" data-len="${m}">${m}m</button>`).join('');
+  $('#breakChips').innerHTML = [0, 5, 10, 15].map(m => `<button class="chip${m === S.studyBreak ? ' on' : ''}" data-brk="${m}">${m ? m + ' min' : 'None'}</button>`).join('');
+  $('#mins').value = S.studyMins;
+  $('#studyStart').textContent = 'Start ' + S.studyKind.toLowerCase();
+}
+$('#kindChips').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (!b) return; S.studyKind = b.dataset.kind; save(); renderStudyChips(); renderDesk(); bubble(D.study.bubble[S.studyKind]); renderChick(); });
+$('#breakChips').addEventListener('click', e => { const b = e.target.closest('[data-brk]'); if (!b) return; S.studyBreak = +b.dataset.brk; save(); renderStudyChips(); });
+$('#quickLens').addEventListener('click', e => { const b = e.target.closest('[data-len]'); if (b) startStudy(+b.dataset.len); });
+$('#mins').addEventListener('change', e => { S.studyMins = Math.min(240, Math.max(1, Math.round(+e.target.value || 25))); e.target.value = S.studyMins; save(); });
+$('#studyStart').addEventListener('click', () => { S.studyMins = Math.min(240, Math.max(1, Math.round(+$('#mins').value || 25))); save(); startStudy(S.studyMins); });
+function startStudy(mins) {
+  const blocks = [{ kind: 'focus', s: mins * 60 }]; if (S.studyBreak) blocks.push({ kind: 'break', s: S.studyBreak * 60 });
+  stRun = { blocks, i: -1, mins, end: 0, left: 0, paused: false };
+  showStudy('run'); nextBlock(); bubble(randomPun());
+}
+function nextBlock() {
+  const r = stRun; r.i++;
+  if (r.i >= r.blocks.length) return finishStudy();
+  const b = r.blocks[r.i]; r.left = b.s; r.end = Date.now() + b.s * 1000; r.paused = false; $('#stPause').textContent = 'Pause';
+  if (r.i > 0) chime();
+  $('#stTitle').textContent = b.kind === 'focus' ? `${S.studyKind} · ${r.mins} min` : `Break · ${Math.round(b.s / 60)} min`;
+  $('#stSub').textContent = r.blocks.length > 1 ? `Block ${r.i + 1} of ${r.blocks.length}` : 'Focus';
+  if (b.kind === 'break') bubble('Nest time, take a break.');
+  tickStudy();
+}
+function tickStudy() {
+  const r = stRun; if (!r) return; const b = r.blocks[r.i]; if (!b) return;
+  const left = r.paused ? r.left : (r.end - Date.now()) / 1000;
+  $('#stCount').textContent = mmss(left);
+  $('#stBar').style.width = Math.min(100, (1 - Math.max(0, left) / b.s) * 100) + '%';
+  if (!r.paused && left <= 0) nextBlock();
+}
+$('#stPause').addEventListener('click', () => { const r = stRun; if (!r) return; if (r.paused) { r.end = Date.now() + r.left * 1000; r.paused = false; $('#stPause').textContent = 'Pause'; } else { r.left = (r.end - Date.now()) / 1000; r.paused = true; $('#stPause').textContent = 'Resume'; } });
+$('#stSkip').addEventListener('click', () => { if (stRun) nextBlock(); });
+$('#stStop').addEventListener('click', () => { stopStudy(); showStudy('setup'); });
+function stopStudy() { stRun = null; }
+function finishStudy() { stRun = null; chime(); showStudy('done'); bubble('Egg-cellent focus!'); celebrate(); }
+$('#deskStretch').addEventListener('click', () => { go('stretch'); const l = D.routines['Sat a lot']; startStretch(l.map(([n, s]) => ({ n, s })), S.rest, true); });
+
+/* ---------- BREATHE ---------- */
+let brRun = null;
+function showBreathe(part) {
+  $('#breatheSetup').hidden = part !== 'setup'; $('#breatheRun').hidden = part !== 'run';
+  if (part === 'setup') renderBreatheSetup();
+}
+function cycleLen(t) { return t.steps.reduce((a, [, s]) => a + s, 0); }
+function renderBreatheSetup() {
+  $('#techChips').innerHTML = D.techniques.map((t, i) => `<button class="chip${i === S.tech ? ' on dark' : ''}" data-tech="${i}" style="${i === S.tech ? 'background:#0E3B2C;color:#fff' : ''}">${t.short}</button>`).join('');
+  const t = D.techniques[S.tech], rounds = Math.max(1, Math.floor(S.brLen * 60 / cycleLen(t)));
+  $('#techDesc').innerHTML = `<b>${t.name}</b><div class="what">${t.what}</div><div class="tm">${t.counts} · ${rounds} rounds</div>`;
+  $('#lenChips').innerHTML = [1, 3, 5].map(m => `<button class="chip" data-len="${m}" style="${m === S.brLen ? 'background:#0E3B2C;color:#fff' : ''}">${m} min</button>`).join('');
+}
+$('#techChips').addEventListener('click', e => { const b = e.target.closest('[data-tech]'); if (!b) return; S.tech = +b.dataset.tech; save(); renderBreatheSetup(); });
+$('#lenChips').addEventListener('click', e => { const b = e.target.closest('[data-len]'); if (!b) return; S.brLen = +b.dataset.len; save(); renderBreatheSetup(); });
+$('#brStart').addEventListener('click', startBreathe);
+const CUE = { in: 'Breathe in', hold: 'Hold', out: 'Breathe out', sip: 'Sip in', rest: 'Rest' };
+function startBreathe() {
+  const t = D.techniques[S.tech], rounds = Math.max(1, Math.floor(S.brLen * 60 / cycleLen(t)));
+  brRun = { t, rounds, round: 1, step: -1, end: 0, left: 0, paused: false, total: rounds * cycleLen(t), started: Date.now(), elapsed: 0, lastWhole: null, full: false };
+  $('#brName').textContent = t.name; $('#brCounts').textContent = t.counts;
+  if (!$('#wind').firstChild) $('#wind').innerHTML = A.wind;
+  showBreathe('run'); renderChick(true); $('#brPause').textContent = 'Pause';
+  nextPhase();
+}
+function nextPhase() {
+  const r = brRun; r.step++;
+  if (r.step >= r.t.steps.length) { r.step = 0; r.round++; }
+  if (r.round > r.rounds) return finishBreathe();
+  const [kind, secs] = r.t.steps[r.step];
+  r.left = secs; r.end = Date.now() + secs * 1000; r.lastWhole = null; r.kind = kind; r.secs = secs;
+  softBeep();
+  if (kind === 'in' || kind === 'sip') r.full = true; if (kind === 'out') r.full = false;
+  const svg = $('#chickBtn svg');
+  if (svg) {
+    const cls = kind === 'in' ? 'p-in' : kind === 'sip' ? 'p-sip' : kind === 'out' ? 'p-out' : (r.full ? 'p-full' : 'p-empty');
+    svg.setAttribute('class', 'k bj ' + cls); svg.style.setProperty('--pd', secs + 's');
+  }
+  windPhase(kind, secs);
+  $('#brRound').textContent = `Round ${r.round} of ${r.rounds}`;
+  tickBreathe();
+}
+let windAnims = [];
+function windPhase(kind, secs) {
+  windAnims.forEach(a => a.cancel()); windAnims = [];
+  const w = $('#wind'); if (!w) return; const ms = secs * 1000;
+  const gusts = w.querySelectorAll('.gust,.dash'), clouds = w.querySelector('.wn-clouds');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { gusts.forEach(g => g.style.strokeDashoffset = '0'); return; }
+  if (kind === 'in' || kind === 'sip') {
+    gusts.forEach((g, i) => windAnims.push(g.animate([{ strokeDashoffset: -100, opacity: 1 }, { strokeDashoffset: 100, opacity: 1 }], { duration: ms, delay: i * 120, fill: 'forwards', easing: 'ease-in-out' })));
+    if (clouds) windAnims.push(clouds.animate([{ transform: 'translateX(8px) scale(1.04)' }, { transform: 'translateX(-10px) scale(.92)' }], { duration: ms, fill: 'forwards', easing: 'ease-in-out' }));
+  } else if (kind === 'out') {
+    gusts.forEach((g, i) => windAnims.push(g.animate([{ strokeDashoffset: 100, opacity: 1 }, { strokeDashoffset: -100, opacity: 1 }], { duration: ms, delay: i * 120, fill: 'forwards', easing: 'ease-in-out' })));
+    if (clouds) windAnims.push(clouds.animate([{ transform: 'translateX(-10px) scale(.92)' }, { transform: 'translateX(8px) scale(1.04)' }], { duration: ms, fill: 'forwards', easing: 'ease-in-out' }));
+  } else {
+    gusts.forEach(g => windAnims.push(g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: Math.min(800, ms), fill: 'forwards' })));
+  }
+}
+function tickBreathe() {
+  const r = brRun; if (!r) return;
+  const left = r.paused ? r.left : (r.end - Date.now()) / 1000;
+  const whole = Math.max(1, Math.ceil(left));
+  if (whole !== r.lastWhole) { r.lastWhole = whole; bubble(`${CUE[r.kind]} · ${whole}`); }
+  const done = r.t.steps.slice(0, r.step).reduce((a, [, s]) => a + s, 0) + (r.round - 1) * cycleLen(r.t) + (r.secs - Math.max(0, left));
+  $('#brLeft').textContent = mmss(r.total - done) + ' left';
+  if (!r.paused && left <= 0) nextPhase();
+}
+$('#brPause').addEventListener('click', () => {
+  const r = brRun; if (!r) return;
+  if (r.paused) { r.end = Date.now() + r.left * 1000; r.paused = false; $('#brPause').textContent = 'Pause'; windAnims.forEach(a => a.play()); }
+  else { r.left = (r.end - Date.now()) / 1000; r.paused = true; $('#brPause').textContent = 'Resume'; windAnims.forEach(a => a.pause()); bubble('Paused'); }
+});
+$('#brStop').addEventListener('click', () => { stopBreathe(); showBreathe('setup'); bubble('Ready when you are'); renderChick(true); });
+function stopBreathe() { brRun = null; windAnims.forEach(a => a.cancel()); windAnims = []; }
+function finishBreathe() { stopBreathe(); chime(); showBreathe('setup'); bubble('Nice work!'); celebrate(); }
+
+/* ---------- OUR CHICK ---------- */
+function renderOurChick() {
+  const n = totalDays(), st = stageFor(n), next = D.stages.find(s => s.days > n);
+  $('#ocStage').innerHTML = chickSVG(st.key, '', { wear: false, label: 'Growth stage: ' + st.name });
+  $('#ocCaption').textContent = st.key === 'rooster' ? `A proud rooster, ${n} days strong` : st.caption;
+  $('#ocDays').textContent = n; $('#ocStreak').textContent = streak(); $('#ocBest').textContent = bestStreak();
+  const nextItem = A.rewards.find(r => r.day > n);
+  let goal, from, to;
+  if (next) { goal = next.name; from = st.days; to = next.days; }
+  else if (nextItem) { goal = nextItem.name.toLowerCase(); to = nextItem.day; from = to - 5; }
+  if (goal) { $('#ocNext').textContent = `${to - n} more day${to - n === 1 ? '' : 's'} until: ${goal}`; $('#ocBar').style.width = Math.min(100, (n - from) / (to - from) * 100) + '%'; }
+  else { $('#ocNext').textContent = 'Everything unlocked. Cluck yeah!'; $('#ocBar').style.width = '100%'; }
+  const unlocked = A.rewards.filter(r => n >= r.day).length;
+  $('#ocCount').textContent = `${unlocked} of ${A.rewards.length} unlocked`;
+  $('#closet').innerHTML = A.rewards.map(r => {
+    const open = n >= r.day, on = S.wear[r.spot] === r.key, [x, y, w, h] = r.box, p = 3;
+    return `<button class="item${on ? ' on' : ''}${open ? '' : ' locked'}" data-item="${r.key}" aria-pressed="${on}" aria-label="${esc(r.name)}${open ? '' : ', unlocks on day ' + r.day}"${open ? '' : ' aria-disabled="true"'}>
+      <svg viewBox="${x - p} ${y - p} ${w + 2 * p} ${h + 2 * p}" aria-hidden="true">${r.art}</svg>${open ? '' : `<small>Day ${r.day}</small>`}</button>`;
+  }).join('');
+}
+$('#closet').addEventListener('click', e => {
+  const b = e.target.closest('[data-item]'); if (!b) return;
+  const r = A.rewards.find(x => x.key === b.dataset.item);
+  if (totalDays() < r.day) { bubble(`That one unlocks on day ${r.day}!`); return; }
+  S.wear[r.spot] = S.wear[r.spot] === r.key ? null : r.key; save();
+  if (S.wear[r.spot]) bubble(r.pun);
+  renderOurChick(); renderChick();
+});
+
+/* ---------- Weather menu ---------- */
+function wxButtons() { return ['auto', 'sunny', 'rain', 'storm', 'snow'].map(k => `<button class="chip${manualWx() === k ? ' on' : ''}" data-wx="${k}">${k === 'auto' ? 'By time of day' : WX_NAMES[k]}</button>`).join(''); }
+function buildWxChoices() { $('#wxChoices').innerHTML = wxButtons(); $('#wxChoices2').innerHTML = wxButtons(); }
+$('#wxBtn').addEventListener('click', e => {
+  e.stopPropagation(); const m = $('#wxMenu'); buildWxChoices();
+  if (!m.hidden) { m.hidden = true; return; }
+  const r = $('#wxBtn').getBoundingClientRect(); m.hidden = false;
+  m.style.top = (r.bottom + 10) + 'px'; m.style.left = Math.max(10, Math.min(innerWidth - m.offsetWidth - 10, r.right - m.offsetWidth)) + 'px';
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-wx]'); if (b) { setWx(b.dataset.wx); $('#wxMenu').hidden = true; return; }
+  if (!e.target.closest('#wxMenu')) $('#wxMenu').hidden = true;
+});
+
+/* ---------- Settings ---------- */
+function renderSettings() {
+  $('#bgChoices').innerHTML = `<button class="chip${S.bg === 'photos' ? ' on' : ''}" data-bg="photos">Photos</button>` +
+    D.plainColors.map(([n, c]) => `<button class="swatch${S.bg === c ? ' on' : ''}" data-bg="${c}" style="background:${c}" aria-label="${n}"></button>`).join('');
+  $('#fontChoices').innerHTML = D.fonts.map(f => `<button class="font-opt${S.font === f ? ' on' : ''}" data-font="${f}" style="font-family:'${f}';font-weight:${D.fontWeight[f]}"><b>${f}</b><span>2:47 · Cluck yeah!</span></button>`).join('');
+  buildWxChoices();
+  $('#h24').checked = S.h24; $('#sound').checked = S.sound; $('#remindAt').value = S.remindAt;
+}
+$('#setBtn').addEventListener('click', () => { renderSettings(); $('#sheetWrap').hidden = false; });
+$('#setDone').addEventListener('click', () => { $('#sheetWrap').hidden = true; });
+$('#sheetWrap').addEventListener('click', e => { if (e.target.id === 'sheetWrap') $('#sheetWrap').hidden = true; });
+$('#bgChoices').addEventListener('click', e => { const b = e.target.closest('[data-bg]'); if (!b) return; S.bg = b.dataset.bg; save(); themeKey = ''; applyTheme(); renderSettings(); });
+$('#customColor').addEventListener('input', e => { S.bg = e.target.value; save(); themeKey = ''; applyTheme(); renderSettings(); });
+$('#fontChoices').addEventListener('click', e => { const b = e.target.closest('[data-font]'); if (!b) return; S.font = b.dataset.font; save(); applyFont(); renderSettings(); });
+$('#h24').addEventListener('change', e => { S.h24 = e.target.checked; save(); refreshClock(); });
+$('#sound').addEventListener('change', e => { S.sound = e.target.checked; save(); });
+$('#remindAt').addEventListener('change', e => { S.remindAt = e.target.value || '10:00'; save(); refreshHome(); });
+$('#testBeep').addEventListener('click', () => { const was = S.sound; S.sound = true; chime(); S.sound = was; });
+
+/* ---------- Full screen ---------- */
+$('#fsBtn').addEventListener('click', () => {
+  const d = document;
+  if (!d.fullscreenElement) (d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen || (() => {})).call(d.documentElement);
+  else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+});
+
+/* ---------- Main tick ---------- */
+let lastMinute = -1;
+function tick() {
+  refreshClock();
+  const m = new Date().getMinutes();
+  if (m !== lastMinute) { lastMinute = m; applyTheme(); if (screen === 'home') { refreshHome(); checkAsk(); } renderChick(); }
+}
+setInterval(tick, 1000);
+setInterval(() => { tickStretch(); tickStudy(); tickBreathe(); }, 200);
+
+/* ---------- Opening: egg wobbles, cracks, the chick springs out ---------- */
+function opening() {
+  const op = $('#opening'), box = $('#opChick'), title = $('.op-title');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let done = false, timers = [];
+  const end = () => { if (done) return; done = true; timers.forEach(clearTimeout); op.classList.add('out'); setTimeout(() => op.remove(), 500); };
+  op.addEventListener('click', end);
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const egg = '<svg viewBox="4 12 112 112" overflow="visible" class="k">' + A.stages.egg + '</svg>';
+  const crack = '<svg viewBox="4 12 112 112" overflow="visible" class="k">' + A.stages.cracking + '</svg>';
+  if (reduce) { box.innerHTML = '<svg viewBox="4 12 112 112" overflow="visible" class="k">' + SHADOW + A.stages.tiny + '</svg>'; title.classList.add('show'); at(1500, end); return; }
+  box.innerHTML = egg; box.firstChild.style.transformOrigin = '50% 90%'; box.firstChild.classList.add('op-wobble');
+  at(1400, () => { box.innerHTML = crack; });
+  at(1800, () => { box.firstChild.classList.add('op-pop'); });
+  at(2300, () => { box.innerHTML = crack.replace('class="k"', 'class="k hide-top op-fade"') + '<svg viewBox="4 12 112 112" overflow="visible" class="k op-spring">' + SHADOW + A.stages.tiny + '</svg>'; });
+  at(3000, () => title.classList.add('show'));
+  at(4300, end);
+}
+
+/* ---------- Start ---------- */
+applyFont(); applyTheme(); refreshClock(); go('home'); opening();
+})();

@@ -67,8 +67,8 @@ Cluck yeah, keep going!
 |---|---|
 | App icon, 512 x 512 PNG | `app-icon-512.png` |
 | Feature graphic, 1024 x 500 | `feature-graphic-1024x500.png` |
-| Phone screenshots (2–8) | `screenshots/phone-1-home.png`, `phone-2-breathe.png`, `phone-3-our-chick.png` (1080 x 1920) |
-| 7-inch and 10-inch tablet screenshots | `screenshots/tablet-1-home.png` … `tablet-6-game.png` (1920 x 1200) |
+| Phone screenshots (2–8) | `screenshots/phone-1-stretch.png`, `phone-2-nudge.png`, `phone-3-breathe.png`, `phone-4-our-chick.png` (1080 x 1920) |
+| 7-inch and 10-inch tablet screenshots | `screenshots/tablet-1-stretch.png`, `tablet-2-stretch-cat-cow.png`, `tablet-3-nudge.png`, `tablet-4-breathe.png`, `tablet-5-study.png`, `tablet-6-our-chick.png`, `tablet-7-game.png` (1920 x 1200) |
 
 ## Still to do before submitting
 1. Make a Google Play developer account (one-time $25 fee).

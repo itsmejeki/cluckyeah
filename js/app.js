@@ -16,7 +16,7 @@ const defaults = {
   wear: { head: null, face: null, neck: null, pin: null, bg: null },
   wx: null, bg: 'photos', font: 'Gaegu', h24: false, sound: true, remindAt: '10:00',
   studyKind: 'Study', studyBreak: 5, studyMins: 25, tech: 0, brLen: 3, ask: null,
-  wxLoc: { name: 'Westmont, IL', lat: 41.80, lon: -87.98 }, lastWx: null, best: 0, saver: 'auto', nudges: true, nextNudge: 0, nudgeBag: []
+  wxLoc: { name: 'Westmont, IL', lat: 41.80, lon: -87.98 }, lastWx: null, best: 0, saver: 'auto', nudges: true, nextNudge: 0, nudgeBag: [], toured: false
 };
 let S;
 try { S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, defaults); }
@@ -284,7 +284,7 @@ function nextLine() {
   }
   const i = S.nudgeBag.shift(); save(); return D.nudges[i] || D.nudges[0];
 }
-const BUSY = () => srRun || stRun || brRun || game;
+const BUSY = () => srRun || stRun || brRun || game || !$('#tour').hidden || !$('#about').hidden;
 function checkNudge() {
   if (!S.nudges) return;
   if (!S.nextNudge) return planNudge();
@@ -394,7 +394,7 @@ function renderRoutineBox() {
   if (preview) {
     const list = D.routines[preview];
     box.innerHTML = `<div class="row between"><span class="lbl">${esc(preview)}</span><span class="note">${list.length} stretches · about ${Math.round(list.reduce((a, [, s]) => a + s, 0) / 60)} min</span></div>` +
-      list.map(([n, s]) => { const h = D.how[n] || D.how.Stretch; return `<div class="pv-row"><b>${esc(n)} · ${s}s</b><br><em>${esc(h[0])}</em> <span>Feel it: ${esc(h[1])}</span></div>`; }).join('');
+      list.map(([n, s]) => { const h = D.how[n] || D.how.Stretch, f = D.figure[n]; return `<div class="pv-row">${f ? `<img class="pv-fig" src="${f}" alt="">` : ''}<div><b>${esc(n)} · ${s}s</b><br><em>${esc(D.short[n] || h[0])}</em> <span>Feel it: ${esc(h[1])}</span></div></div>`; }).join('');
     $('#pvActions').innerHTML = `<button class="chip on" id="pvStart">Start this</button><button class="chip" id="pvUse">Use as my routine</button><button class="chip" id="pvBack">My routine</button>`;
     $('#pvStart').onclick = () => startStretch(list.map(([n, s]) => ({ n, s })), D.noRest.includes(preview) ? 0 : S.rest, true);
     $('#pvUse').onclick = () => { S.routine = list.map(([n, s]) => ({ n, s })); if (D.noRest.includes(preview)) S.rest = 0; save(); preview = null; renderRoutineBox(); };
@@ -405,7 +405,7 @@ function renderRoutineBox() {
   $('#startRoutine').hidden = false; $('#pvActions').innerHTML = '';
   const total = S.routine.reduce((a, r) => a + r.s, 0) + S.rest * Math.max(0, S.routine.length - 1);
   box.innerHTML = `<div class="row between"><span class="lbl">My stretch routine</span><span class="note">${S.routine.length} stretches · about ${Math.max(1, Math.round(total / 60))} min</span></div>` +
-    S.routine.map((r, i) => `<div class="rt-row"><span class="nm"><input data-i="${i}" class="rt-name" value="${esc(r.n)}" aria-label="Stretch name"></span>
+    S.routine.map((r, i) => `<div class="rt-row">${D.figure[r.n] ? `<img class="rt-fig" src="${D.figure[r.n]}" alt="">` : '<span class="rt-fig"></span>'}<span class="nm"><input data-i="${i}" class="rt-name" value="${esc(r.n)}" aria-label="Stretch name"></span>
       <select data-i="${i}" class="rt-len" aria-label="Length">${LENS.map(l => `<option value="${l}"${l === r.s ? ' selected' : ''}>${secLabel(l)}</option>`).join('')}</select>
       <button class="x" data-del="${i}" aria-label="Delete ${esc(r.n)}">×</button></div>`).join('') +
     `<div class="row"><button class="chip" id="addSt">+ Add stretch</button><span class="lbl small">Rest between</span>
@@ -434,12 +434,25 @@ function nextStep() {
   const h = D.how[st.n] || D.how.Stretch;
   $('#srTitle').textContent = st.rest ? 'Rest' : (r.count > 1 ? `Stretch ${st.idx + 1} of ${r.count}` : 'Quick stretch');
   $('#srName').textContent = st.rest ? 'Get ready: ' + st.n : st.n;
-  $('#srTip').textContent = h[0]; $('#srFeel').textContent = 'Where to feel it: ' + h[1];
+  const fig = D.figure[st.n];
+  $('#srFigBox').hidden = !fig; $('#srFigBox').classList.toggle('rest', st.rest);
+  if (fig) { $('#srFig').src = fig; $('#srFig').alt = st.n; }
+  howOpen = false; showTip(st);
   $('#srCount').classList.toggle('rest', st.rest);
   const nx = r.steps.slice(r.i + 1).find(s => !s.rest);
   $('#srNext').textContent = nx ? `Next: ${nx.n} · ${secLabel(nx.s)}` : 'Last one!';
+  const nf = nx && D.figure[nx.n]; $('#srNextFig').hidden = !nf; if (nf) $('#srNextFig').src = nf;
   renderChick(); tickStretch();
 }
+let howOpen = false;
+function showTip(st) {
+  const h = D.how[st.n] || D.how.Stretch;
+  $('#srTip').textContent = howOpen || !D.short[st.n] ? h[0] : D.short[st.n];
+  $('#srFeel').textContent = 'Feel it: ' + h[1].charAt(0).toLowerCase() + h[1].slice(1);
+  $('#srHow').hidden = !D.short[st.n];
+  $('#srHow').textContent = howOpen ? 'Less ▴' : 'How to ▾'; $('#srHow').setAttribute('aria-expanded', howOpen);
+}
+$('#srHow').addEventListener('click', () => { const r = srRun; if (!r) return; howOpen = !howOpen; showTip(r.steps[r.i]); });
 function tickStretch() {
   const r = srRun; if (!r) return;
   const st = r.steps[r.i]; if (!st) return;
@@ -773,6 +786,36 @@ $('#fsBtn').addEventListener('click', () => {
   else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
 });
 
+/* ---------- Welcome tour and About & help ---------- */
+const APP_VERSION = '1.1';
+$('#appVersion').textContent = 'version ' + APP_VERSION;
+const TOUR = [
+  { t: 'Meet your chick', x: 'He keeps you company at your desk. <b>Tap him</b> and he jumps!', m: 'wave' },
+  { t: 'Stretch, Study, Breathe', x: '<b>Stretch:</b> pick how your day feels for a ready routine, and he stretches with you. <b>Study:</b> a focus timer with breaks. <b>Breathe:</b> five calming techniques.', m: 'p-open' },
+  { t: 'He grows with you', x: 'Stretch once a day and he grows from an <b>egg</b> to a <b>chick</b> to a proud <b>rooster</b>. Every 5 stretch days unlocks a new outfit. A missed day never takes progress away.', m: 'celebrate' },
+  { t: 'Little nudges', x: 'Now and then he chirps a gentle reminder to <b>breathe</b> or <b>stretch</b>. Never at night. To close the app, tap <b>×</b> twice or press back twice.', m: 'nudge' }
+];
+let tourAt = 0;
+function showTour(i = 0) {
+  tourAt = i; const c = TOUR[i];
+  $('#tourStep').textContent = `${i + 1} of ${TOUR.length}`;
+  $('#tourTitle').textContent = c.t; $('#tourText').innerHTML = c.x;
+  $('#tourDots').innerHTML = TOUR.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
+  $('#tourBack').hidden = i === 0; $('#tourNext').textContent = i === TOUR.length - 1 ? 'Let’s go!' : 'Next';
+  const st = stageFor(totalDays()).key;
+  $('#tourChick').innerHTML = chickSVG(EGGS.includes(st) ? 'growing' : st, c.m, { label: 'The chick' });
+  $('#tour').hidden = false; endNudge(true);
+}
+function endTour() { $('#tour').hidden = true; if (!S.toured) { S.toured = true; save(); } }
+$('#tourNext').addEventListener('click', () => { if (tourAt < TOUR.length - 1) showTour(tourAt + 1); else endTour(); });
+$('#tourBack').addEventListener('click', () => { if (tourAt > 0) showTour(tourAt - 1); });
+$('#tourSkip').addEventListener('click', endTour);
+$('#tourBtn').addEventListener('click', () => { $('#sheetWrap').hidden = true; showTour(0); });
+$('#aboutBtn').addEventListener('click', () => { $('#sheetWrap').hidden = true; $('#about').hidden = false; });
+$('#aboutDone').addEventListener('click', () => { $('#about').hidden = true; });
+$('#aboutTour').addEventListener('click', () => { $('#about').hidden = true; showTour(0); });
+$('#about').addEventListener('click', e => { if (e.target.id === 'about') $('#about').hidden = true; });
+
 /* ---------- Close button and the phone's back button ---------- */
 // Only in the installed app (Google Play or home screen). In a browser tab, the tab's own X closes it.
 const installed = matchMedia('(display-mode: fullscreen), (display-mode: standalone), (display-mode: minimal-ui)').matches || document.referrer.startsWith('android-app://') || navigator.standalone === true;
@@ -796,6 +839,8 @@ if (installed) {
   addEventListener('popstate', () => {
     clearTimeout(refill);
     const again = () => history.pushState({ cy: 'top' }, '');
+    if (!$('#tour').hidden) { endTour(); return again(); }                             // close the tour
+    if (!$('#about').hidden) { $('#about').hidden = true; return again(); }           // close About
     if (!$('#sheetWrap').hidden) { $('#sheetWrap').hidden = true; return again(); }   // close Settings first
     if (game) { endGame(); return again(); }                                          // leave the game
     if (screen !== 'home') { go('home'); return again(); }                            // back to the clock
@@ -820,7 +865,7 @@ function opening() {
   const op = $('#opening'), box = $('#opChick'), title = $('.op-title');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let done = false, timers = [];
-  const end = () => { if (done) return; done = true; timers.forEach(clearTimeout); op.classList.add('out'); setTimeout(() => op.remove(), 500); };
+  const end = () => { if (done) return; done = true; timers.forEach(clearTimeout); op.classList.add('out'); setTimeout(() => { op.remove(); if (!S.toured) showTour(0); }, 500); };
   op.addEventListener('click', end);
   const at = (ms, fn) => timers.push(setTimeout(fn, ms));
   const egg = '<svg viewBox="4 12 112 112" overflow="visible" class="k">' + A.stages.egg + '</svg>';

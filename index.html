@@ -70,11 +70,14 @@
     <div class="card main-card" id="stretchRun" hidden><div class="ps"></div><div class="pp"></div>
       <div class="head-row"><h1 id="srTitle">Stretch 1 of 6</h1><span class="note" id="srClock"></span></div>
       <div class="run-mid">
-        <div class="count-box"><div class="sr-name" id="srName"></div><div class="countdown" id="srCount">0:30</div></div>
-        <div class="inner tip"><div id="srTip"></div><div class="feel" id="srFeel"></div></div>
+        <div class="fig-box" id="srFigBox"><img id="srFig" alt=""></div>
+        <div class="run-right">
+          <div class="count-box"><div class="sr-name" id="srName"></div><div class="countdown" id="srCount">0:30</div></div>
+          <div class="inner tip"><div id="srTip"></div><div class="tip-row"><span class="feel-chip" id="srFeel"></span><button class="howto" id="srHow" aria-expanded="false">How to ▾</button></div></div>
+        </div>
       </div>
       <div class="bar"><div id="srBar"></div></div>
-      <div class="next" id="srNext"></div>
+      <div class="next"><img class="next-fig" id="srNextFig" alt="" hidden><span id="srNext"></span></div>
       <div class="row btns"><button class="big white" id="srPause">Pause</button><button class="big white" id="srSkip">Skip</button><button class="big white" id="srStop">Stop</button></div>
     </div>
     <div class="card main-card" id="stretchDone" hidden><div class="ps"></div><div class="pp"></div>
@@ -189,7 +192,49 @@
         <div class="row wrap"><button class="chip" id="exportBtn">Export my progress</button><button class="chip" id="importBtn">Import progress</button><input type="file" id="importFile" accept="application/json,.json" hidden><span class="note" id="backupMsg"></span></div>
       </div>
     </div>
-    <div class="footer">© 2026 CluckYeah · <a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">Privacy policy</a></div>
+    <div class="row help-row"><button class="chip" id="tourBtn">How to use</button><button class="chip" id="aboutBtn">About &amp; help</button></div>
+    <div class="footer">© 2026 The Jeki Studio · <a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">Privacy policy</a></div>
+  </div>
+</div>
+
+<!-- Welcome tour (first open; Settings › How to use replays it) -->
+<div id="tour" class="overlay" hidden>
+  <div class="card tour-card" role="dialog" aria-label="How to use CluckYeah"><div class="ps"></div><div class="pp"></div>
+    <div class="tour-chick" id="tourChick"></div>
+    <div class="tour-body">
+      <div class="note" id="tourStep">1 of 4</div>
+      <h1 id="tourTitle"></h1>
+      <div class="tour-text" id="tourText"></div>
+      <div class="dots" id="tourDots"></div>
+      <div class="row tour-btns"><button class="chip" id="tourSkip">Skip</button><span style="flex:1"></span><button class="chip" id="tourBack">Back</button><button class="big primary small-btn" id="tourNext">Next</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- About & help -->
+<div id="about" class="overlay" hidden>
+  <div class="card about-card" role="dialog" aria-label="About and help"><div class="ps"></div><div class="pp"></div>
+    <div class="head-row"><h1>About &amp; help</h1><button class="big primary small-btn" id="aboutDone">Done</button></div>
+    <div class="about-grid">
+      <div>
+        <div class="lbl">How it works</div>
+        <ul class="about-list">
+          <li><b>He grows as you stretch.</b> Stretch once a day and he goes from an egg to a chick to a proud rooster.</li>
+          <li><b>New outfits.</b> One unlocks every 5 stretch days. Dress him up in Our chick.</li>
+          <li><b>No pressure.</b> A missed day never takes progress away.</li>
+          <li><b>Nudges.</b> Now and then he chirps a gentle reminder to breathe or stretch. Never between 9 PM and 8 AM, and never during a session. Turn them off in Settings.</li>
+          <li><b>Closing.</b> Tap × twice, or press back twice on the clock.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="lbl">Help</div>
+        <div class="row wrap"><button class="chip" id="aboutTour">Show the welcome tour</button></div>
+        <div class="row wrap"><a class="chip" href="mailto:thejekistudio@gmail.com?subject=CluckYeah%20feedback">Send feedback</a><a class="chip" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
+        <div class="note">Feedback goes to thejekistudio@gmail.com.</div>
+        <div class="lbl">About</div>
+        <div class="about-small">CluckYeah <span id="appVersion"></span><br>© 2026 The Jeki Studio. CluckYeah and the chick are original characters.<br>Your progress stays on this device. Only the weather check goes online.</div>
+      </div>
+    </div>
   </div>
 </div>
 

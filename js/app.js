@@ -821,10 +821,15 @@ $('#about').addEventListener('click', e => { if (e.target.id === 'about') $('#ab
 const installed = matchMedia('(display-mode: fullscreen), (display-mode: standalone), (display-mode: minimal-ui)').matches || document.referrer.startsWith('android-app://') || navigator.standalone === true;
 let toastTimer = 0;
 function toast(t, ms = 2000) { $('#toastText').textContent = t; $('#toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('#toast').hidden = true; }, ms); }
+const isAndroid = /Android/i.test(navigator.userAgent);
 function exitApp() {
+  // Installed on a computer: the app's own window can close itself
   try { window.close(); } catch (e) {}
-  // Android app: stepping back past the first page closes it
-  setTimeout(() => { history.go(-(history.state && history.state.cy === 'top' ? 2 : 1)); }, 120);
+  // On Android a web page can't close its app, so go to the home screen instead (same as pressing Home)
+  if (isAndroid) setTimeout(() => {
+    if (document.visibilityState === 'visible')
+      location.href = 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;launchFlags=0x10000000;end';
+  }, 150);
 }
 let closeArmed = 0;
 $('#closeBtn').addEventListener('click', () => {

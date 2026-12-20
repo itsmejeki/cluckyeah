@@ -833,11 +833,7 @@ function exitApp() {
   // Still here? Say how to close, instead of asking again
   setTimeout(() => { if (document.visibilityState === 'visible') toast(isAndroid ? 'Press back twice, or swipe up, to close' : 'Close this window to exit', 3500); }, 700);
 }
-let closeArmed = 0;
-$('#closeBtn').addEventListener('click', () => {
-  if (Date.now() - closeArmed < 2500) { closeArmed = 0; $('#toast').hidden = true; return exitApp(); }
-  closeArmed = Date.now(); toast('Tap × again to close');
-});
+$('#closeBtn').addEventListener('click', exitApp);   // one tap, no confirm
 if (installed) {
   $('#closeBtn').hidden = false;
   // A spare history step so the back button lands here instead of leaving the app

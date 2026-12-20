@@ -75,7 +75,8 @@ window.DATA = {
 
   stages: [
     { days: 0, key: 'egg', name: 'an egg', caption: 'An egg, waiting for your first stretch' },
-    { days: 1, key: 'cracking', name: 'cracking', caption: 'Cracking! Keep going' },
+    { days: 1, key: 'crack1', name: 'a first crack', caption: 'A first crack! Keep going' },
+    { days: 2, key: 'about', name: 'about to hatch', caption: 'About to hatch! One more day' },
     { days: 3, key: 'tiny', name: 'a tiny chick', caption: 'A tiny chick hatched' },
     { days: 7, key: 'growing', name: 'a growing chick', caption: 'A growing chick' },
     { days: 14, key: 'young', name: 'a young chicken', caption: 'A young chicken with a little comb' },

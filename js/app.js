@@ -132,6 +132,8 @@ function applyFont() {
 
 /* ---------- The chick ---------- */
 let screen = 'home', chickMode = 'idle', overrideMode = null, overrideTimer = 0, lastChick = '';
+const EGGS = ['egg', 'crack1', 'about', 'cracking'];
+const EGG_MODE = { egg: 'egg0', crack1: 'egg1', about: 'egg2', cracking: 'egg2' };
 const SHADOW = '<ellipse class="k-shadow" cx="60" cy="121" rx="26" ry="4" fill="rgba(74,46,34,.18)"></ellipse>';
 function chickSVG(stageKey, mode, { wear = true, backdrop = false, label = 'The CluckYeah chick' } = {}) {
   let inner = A.stages[stageKey];
@@ -140,19 +142,20 @@ function chickSVG(stageKey, mode, { wear = true, backdrop = false, label = 'The 
     for (const spot of ['head', 'face', 'neck', 'pin', 'bg']) {
       const key = S.wear[spot]; if (!key) continue;
       const r = A.rewards.find(x => x.key === key); if (!r || totalDays() < r.day) continue;
-      if (r.where === 'on' && !stageKey.startsWith('egg') && stageKey !== 'cracking') worn += `<g class="k-wear r r-${r.key}">${r.art}</g>`;
+      if (r.where === 'on' && !EGGS.includes(stageKey)) worn += `<g class="k-wear r r-${r.key}">${r.art}</g>`;
       if (r.where === 'back' && backdrop) back += `<g class="k-prop r r-${r.key}">${r.art}</g>`;
       if (r.where === 'side' && backdrop) side += `<g class="k-prop r r-${r.key}">${r.art}</g>`;
     }
   }
   if (worn) { const i = inner.lastIndexOf('</g>'); inner = inner.slice(0, i) + worn + inner.slice(i); }
-  const shadow = stageKey === 'egg' || stageKey === 'cracking' ? '' : SHADOW;
+  const shadow = EGGS.includes(stageKey) ? '' : SHADOW;
   return `<svg class="k ${mode}" role="img" aria-label="${esc(label)}" viewBox="4 12 112 112" overflow="visible">${back}${shadow}${inner}${side}</svg>`;
 }
 function modeFor() {
   if (overrideMode) return overrideMode;
   const h = new Date().getHours(), night = h >= 20 || h < 5;
   const stage = stageFor(totalDays()).key;
+  if (EGGS.includes(stage)) return EGG_MODE[stage];
   if (screen === 'home') { if (askShowing) return 'wave'; return night ? 'sleepy' : 'idle'; }
   if (screen === 'stretch') return 'stretch';
   if (screen === 'study') return 'study ' + D.study.mode[S.studyKind];
@@ -173,7 +176,7 @@ function celebrate(ms = 3200) {
 }
 $('#chickBtn').addEventListener('click', () => {
   if (screen !== 'home' || overrideMode) return;
-  const st = stageFor(totalDays()).key; if (st === 'egg' || st === 'cracking') return;
+  const st = stageFor(totalDays()).key; if (EGGS.includes(st)) return;
   overrideMode = 'jump'; renderChick();
   overrideTimer = setTimeout(() => { overrideMode = null; renderChick(); }, 1250);
 });
@@ -237,7 +240,7 @@ function refreshHome() {
 function growNote() {
   const n = totalDays(), plural = k => k + ' more stretch day' + (k === 1 ? '' : 's');
   if (n === 0) return 'Stretch today and your egg starts to crack';
-  if (n < 3) return plural(3 - n) + ' until he hatches';
+  if (n < 3) return plural(3 - n) + ' until he hatches' + (n === 2 ? '!' : '');
   if (n < 7) return plural(7 - n) + ' until he grows bigger';
   if (n < 14) return plural(14 - n) + ' until he’s a young chicken';
   if (n < 21) return plural(21 - n) + ' until he’s a proud rooster';
@@ -478,7 +481,7 @@ function finishBreathe() { stopBreathe(); chime(); showBreathe('setup'); bubble(
 /* ---------- OUR CHICK ---------- */
 function renderOurChick() {
   const n = totalDays(), st = stageFor(n), next = D.stages.find(s => s.days > n);
-  $('#ocStage').innerHTML = chickSVG(st.key, '', { wear: false, label: 'Growth stage: ' + st.name });
+  $('#ocStage').innerHTML = chickSVG(st.key, EGG_MODE[st.key] || '', { wear: false, label: 'Growth stage: ' + st.name });
   $('#ocCaption').textContent = st.key === 'rooster' ? `A proud rooster, ${n} days strong` : st.caption;
   $('#ocDays').textContent = n; $('#ocStreak').textContent = streak(); $('#ocBest').textContent = bestStreak();
   const nextItem = A.rewards.find(r => r.day > n);

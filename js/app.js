@@ -738,6 +738,7 @@ function opening() {
 }
 
 /* ---------- Start ---------- */
-applyFont(); applyTheme(); refreshClock(); go('home'); opening(); fetchWeather(); updatePower();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+applyFont(); applyTheme(); refreshClock();
+{ const g = new URLSearchParams(location.search).get('go'); go(['stretch', 'study', 'breathe'].includes(g) ? g : 'home'); }
+opening(); fetchWeather(); updatePower();
 })();

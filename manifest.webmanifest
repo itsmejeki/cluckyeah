@@ -31,5 +31,94 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "id": "/cluckyeah/",
+  "categories": [
+    "health",
+    "fitness",
+    "productivity",
+    "lifestyle"
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "screenshots": [
+    {
+      "src": "store/screenshots/tablet-1-home.png",
+      "sizes": "1920x1200",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Home: a big desk clock with the chick and your week of stretches"
+    },
+    {
+      "src": "store/screenshots/tablet-2-stretch.png",
+      "sizes": "1920x1200",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Stretch routines with how-to tips"
+    },
+    {
+      "src": "store/screenshots/tablet-4-breathe.png",
+      "sizes": "1920x1200",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Breathing guide with wind"
+    },
+    {
+      "src": "store/screenshots/tablet-5-our-chick.png",
+      "sizes": "1920x1200",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Our chick: growth and closet"
+    },
+    {
+      "src": "store/screenshots/phone-1-home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Home on a phone"
+    },
+    {
+      "src": "store/screenshots/phone-2-breathe.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Breathe on a phone"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Stretch",
+      "url": "./?go=stretch",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Study",
+      "url": "./?go=study",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Breathe",
+      "url": "./?go=breathe",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

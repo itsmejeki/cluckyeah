@@ -16,16 +16,52 @@ const defaults = {
   wear: { head: null, face: null, neck: null, pin: null, bg: null },
   wx: null, bg: 'photos', font: 'Gaegu', h24: false, sound: true, remindAt: '10:00',
   studyKind: 'Study', studyBreak: 5, studyMins: 25, tech: 0, brLen: 3, ask: null,
-  wxLoc: { name: 'Westmont, IL', lat: 41.80, lon: -87.98 }, lastWx: null, best: 0, saver: 'auto', nudges: true, nextNudge: 0, nudgeBag: [], toured: false
+  wxLoc: { name: 'Westmont, IL', lat: 41.80, lon: -87.98 }, lastWx: null, best: 0, saver: 'auto', nudges: true, nextNudge: 0, nudgeBag: [], toured: false,
+  studyDone: 0, breatheDone: 0, season: {}, badges: [], seenUnlocks: -1, closetTab: 'head'
 };
 let S;
 try { S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, defaults); }
-S.wear = Object.assign({}, defaults.wear, S.wear);
+S.wear = Object.assign({}, defaults.wear, S.wear); S.season = S.season || {}; S.badges = S.badges || [];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 /* ---------- Streak math ---------- */
 const doneToday = () => S.log.includes(dayKey(new Date()));
 const totalDays = () => S.log.length;
+
+/* ---------- Rewards: faster start, study and breathing count too, seasonal items, badges ---------- */
+// Outfits unlock on day 1, 3 and 5, then every 5 "reward days" (10, 15 ... 100).
+A.rewards.forEach((r, i) => { r.day = i < 3 ? [1, 3, 5][i] : 5 * (i - 1); });
+const SEA = window.SEASONS || [];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const ITEMS = A.rewards.concat(SEA);
+// Every stretch day counts 1; every 3 study sessions or 5 breathing sessions also count 1.
+const credits = () => totalDays() + Math.floor((S.studyDone || 0) / 3) + Math.floor((S.breatheDone || 0) / 5);
+const isOpen = r => r.month ? !!S.season[r.key] : credits() >= r.day;
+const monthKey = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1);
+const monthDays = () => S.log.filter(k => k.startsWith(monthKey())).length;
+const SEASON_NEED = 3;
+const BADGES = [
+  ['first', 'First stretch', '1', () => totalDays() >= 1],
+  ['s7', '7-day streak', '7', () => bestStreak() >= 7],
+  ['s30', '30-day streak', '30', () => bestStreak() >= 30],
+  ['d50', '50 stretch days', '50', () => totalDays() >= 50],
+  ['d100', '100 stretch days', '100', () => totalDays() >= 100],
+  ['study', '10 study sessions', 'S', () => (S.studyDone || 0) >= 10],
+  ['calm', '10 breathing sessions', 'B', () => (S.breatheDone || 0) >= 10],
+  ['season', 'First seasonal item', '❄', () => Object.keys(S.season).length > 0]
+];
+// Check for anything newly earned and celebrate it once.
+function checkRewards(quiet) {
+  const news = [];
+  if (monthDays() >= SEASON_NEED) SEA.filter(r => r.month === new Date().getMonth() + 1 && !S.season[r.key]).forEach(r => { S.season[r.key] = new Date().getFullYear(); news.push(r.name); });
+  const open = A.rewards.filter(r => credits() >= r.day).length;
+  if (S.seenUnlocks < 0) S.seenUnlocks = open;              // first run after the update: no flood of old unlocks
+  if (open > S.seenUnlocks) { A.rewards.filter(r => credits() >= r.day).slice(S.seenUnlocks).forEach(r => news.push(r.name)); S.seenUnlocks = open; }
+  BADGES.forEach(([k, name, , ok]) => { if (!S.badges.includes(k) && ok()) { S.badges.push(k); news.push('badge: ' + name); } });
+  save();
+  if (news.length && !quiet) { toast('New! ' + news.slice(0, 2).join(' · ') + (news.length > 2 ? ' +' + (news.length - 2) : ''), 3800); }
+  return news;
+}
 function streak() {
   const set = new Set(S.log); const d = new Date();
   if (!set.has(dayKey(d))) d.setDate(d.getDate() - 1);
@@ -46,7 +82,7 @@ function markToday(on) {
   const had = S.log.includes(k);
   if (on && !had) S.log.push(k);
   if (!on && had) S.log = S.log.filter(x => x !== k);
-  save(); refreshHome(); renderChick(true);
+  save(); checkRewards(); refreshHome(); renderChick(true);
 }
 const stageFor = n => [...D.stages].reverse().find(s => n >= s.days);
 
@@ -216,7 +252,7 @@ function chickSVG(stageKey, mode, { wear = true, backdrop = false, label = 'The 
   if (wear) {
     for (const spot of ['head', 'face', 'neck', 'pin', 'bg']) {
       const key = S.wear[spot]; if (!key) continue;
-      const r = A.rewards.find(x => x.key === key); if (!r || totalDays() < r.day) continue;
+      const r = ITEMS.find(x => x.key === key); if (!r || !isOpen(r)) continue;
       if (r.where === 'on' && !EGGS.includes(stageKey)) worn += `<g class="k-wear r r-${r.key}">${r.art}</g>`;
       if (r.where === 'back' && backdrop) back += `<g class="k-prop r r-${r.key}">${r.art}</g>`;
       if (r.where === 'side' && backdrop) side += `<g class="k-prop r r-${r.key}">${r.art}</g>`;
@@ -372,8 +408,8 @@ function growNote() {
   if (n < 7) return plural(7 - n) + ' until he grows bigger';
   if (n < 14) return plural(14 - n) + ' until he’s a young chicken';
   if (n < 21) return plural(21 - n) + ' until he’s a proud rooster';
-  const next = A.rewards.find(r => r.day > n);
-  return next ? plural(next.day - n) + ' until: ' + next.name : 'Every reward unlocked. Cluck yeah!';
+  const c = credits(), next = A.rewards.find(r => r.day > c);
+  return next ? plural(next.day - c) + ' → ' + next.name : 'Every outfit unlocked. Cluck yeah!';
 }
 $('#stretchChip').addEventListener('click', () => { const was = doneToday(); markToday(!was); if (!was) celebrate(); checkAsk(); });
 $('#chickChip').addEventListener('click', () => go('ourchick'));
@@ -542,7 +578,7 @@ $('#stPause').addEventListener('click', () => { const r = stRun; if (!r) return;
 $('#stSkip').addEventListener('click', () => { if (stRun) nextBlock(); });
 $('#stStop').addEventListener('click', () => { stopStudy(); showStudy('setup'); });
 function stopStudy() { stRun = null; }
-function finishStudy() { stRun = null; chime(); pushNudge(); showStudy('done'); bubble('Egg-cellent focus!'); celebrate(); }
+function finishStudy() { S.studyDone = (S.studyDone || 0) + 1; save(); checkRewards(); stRun = null; chime(); pushNudge(); showStudy('done'); bubble('Egg-cellent focus!'); celebrate(); }
 $('#deskStretch').addEventListener('click', () => { go('stretch'); const l = D.routines['Sat a lot']; startStretch(l.map(([n, s]) => ({ n, s })), S.rest, true); });
 
 /* ---------- BREATHE ---------- */
@@ -619,7 +655,7 @@ $('#brPause').addEventListener('click', () => {
 });
 $('#brStop').addEventListener('click', () => { stopBreathe(); showBreathe('setup'); bubble('Ready when you are'); renderChick(true); });
 function stopBreathe() { brRun = null; windAnims.forEach(a => a.cancel()); windAnims = []; }
-function finishBreathe() { stopBreathe(); chime(); pushNudge(); showBreathe('setup'); bubble('Nice work!'); celebrate(); }
+function finishBreathe() { S.breatheDone = (S.breatheDone || 0) + 1; save(); checkRewards(); stopBreathe(); chime(); pushNudge(); showBreathe('setup'); bubble('Nice work!'); celebrate(); }
 
 /* ---------- PECK THE SEEDS (break game) ---------- */
 let game = null;
@@ -700,28 +736,71 @@ function renderOurChick() {
   $('#ocStage').innerHTML = chickSVG(st.key, EGG_MODE[st.key] || '', { wear: false, label: 'Growth stage: ' + st.name });
   $('#ocCaption').textContent = st.key === 'rooster' ? `A proud rooster, ${n} days strong` : st.caption;
   $('#ocDays').textContent = n; $('#ocStreak').textContent = streak(); $('#ocBest').textContent = bestStreak();
-  const nextItem = A.rewards.find(r => r.day > n);
-  let goal, from, to;
-  if (next) { goal = next.name; from = st.days; to = next.days; }
-  else if (nextItem) { goal = nextItem.name.toLowerCase(); to = nextItem.day; from = to - 5; }
-  if (goal) { $('#ocNext').textContent = `${to - n} more day${to - n === 1 ? '' : 's'} until: ${goal}`; $('#ocBar').style.width = Math.min(100, (n - from) / (to - from) * 100) + '%'; }
-  else { $('#ocNext').textContent = 'Everything unlocked. Cluck yeah!'; $('#ocBar').style.width = '100%'; }
-  const unlocked = A.rewards.filter(r => n >= r.day).length;
-  $('#ocCount').textContent = `${unlocked} of ${A.rewards.length} unlocked`;
-  $('#closet').innerHTML = A.rewards.map(r => {
-    const open = n >= r.day, on = S.wear[r.spot] === r.key, [x, y, w, h] = r.box, p = 3;
-    return `<button class="item${on ? ' on' : ''}${open ? '' : ' locked'}" data-item="${r.key}" aria-pressed="${on}" aria-label="${esc(r.name)}${open ? '' : ', unlocks on day ' + r.day}"${open ? '' : ' aria-disabled="true"'}>
-      <svg viewBox="${x - p} ${y - p} ${w + 2 * p} ${h + 2 * p}" aria-hidden="true">${r.art}</svg>${open ? '' : `<small>Day ${r.day}</small>`}</button>`;
+  if (next) { $('#ocNext').hidden = false; $('#ocBar').parentNode.hidden = false; $('#ocNext').textContent = `${next.days - n} more stretch day${next.days - n === 1 ? '' : 's'} until he’s ${next.name}`; $('#ocBar').style.width = Math.min(100, (n - st.days) / (next.days - st.days) * 100) + '%'; }
+  else { $('#ocNext').hidden = true; $('#ocBar').parentNode.hidden = true; }
+  const c = credits(), nxt = A.rewards.find(r => r.day > c), prev = [...A.rewards].reverse().find(r => r.day <= c);
+  const icon = r => { const [x, y, w, h] = r.box, p = 3; return `<svg viewBox="${x - p} ${y - p} ${w + 2 * p} ${h + 2 * p}" aria-hidden="true">${r.art}</svg>`; };
+  if (nxt) {
+    const from = prev ? prev.day : 0, need = nxt.day - c, steps = nxt.day - from;
+    $('#ocOutfit').innerHTML = `<div class="no-icon">${icon(nxt)}</div><div class="no-text"><b>Next: ${esc(nxt.name)}</b><span>${need} more stretch day${need === 1 ? '' : 's'}</span>
+      <div class="no-dots">${Array.from({ length: steps }, (_, i) => `<i class="${i < c - from ? 'on' : ''}"></i>`).join('')}</div><small>3 study sessions or 5 breathing sessions also count as a day.</small></div>`;
+  } else $('#ocOutfit').innerHTML = `<div class="no-text"><b>Every outfit unlocked!</b><span>Seasonal items still come each month.</span></div>`;
+  const worn = Object.entries(S.wear).map(([spot, key]) => key && ITEMS.find(r => r.key === key)).filter(r => r && isOpen(r));
+  $('#ocWearing').innerHTML = worn.length ? worn.map(r => `<button class="wchip" data-off="${r.spot}" aria-label="Take off ${esc(r.name)}">${icon(r)}${esc(r.name)} <b aria-hidden="true">×</b></button>`).join('') : '<span class="note">Nothing yet. Pick something below!</span>';
+  const mo = new Date().getMonth() + 1, tabs = [['head', 'Head'], ['face', 'Face'], ['neck', 'Neck'], ['pin', 'Pins'], ['bg', 'Extras'], ['season', '❄ ' + MONTHS[mo - 1]]];
+  const tab = tabs.some(t => t[0] === S.closetTab) ? S.closetTab : 'head';
+  $('#ocTabs').innerHTML = tabs.map(([k, t]) => `<button class="chip${k === tab ? ' on' : ''}${k === 'season' ? ' sea' : ''}" role="tab" aria-selected="${k === tab}" data-tab="${k}">${t}</button>`).join('');
+  const unlocked = A.rewards.filter(r => c >= r.day).length + Object.keys(S.season).length;
+  $('#ocCount').textContent = `${unlocked} of ${ITEMS.length}`;
+  let list = tab === 'season' ? SEA.slice().sort((a, b) => ((a.month - mo + 12) % 12) - ((b.month - mo + 12) % 12)) : A.rewards.filter(r => r.spot === tab);
+  $('#ocSeason').hidden = tab !== 'season';
+  if (tab === 'season') $('#ocSeason').innerHTML = `<b>${MONTHS[mo - 1]} special:</b> stretch ${SEASON_NEED} days this month · ${Math.min(monthDays(), SEASON_NEED)} of ${SEASON_NEED}${monthDays() >= SEASON_NEED ? ' ✓' : ''}. Earned items are yours to keep.`;
+  $('#closet').classList.toggle('sea-grid', tab === 'season');
+  $('#closet').innerHTML = list.map(r => {
+    const open = isOpen(r), on = S.wear[r.spot] === r.key, now = r.month === mo;
+    const tag = open ? '' : r.month ? (now ? `${Math.max(0, SEASON_NEED - monthDays())} more` : MONTHS[r.month - 1]) : `${r.day - c} more`;
+    return `<button class="item${on ? ' on' : ''}${open ? '' : ' locked'}${r.month ? ' sea' : ''}" data-item="${r.key}" aria-pressed="${on}" aria-label="${esc(r.name)}${open ? '' : r.month ? ', earn it in ' + MONTHS[r.month - 1] : ', ' + (r.day - c) + ' more stretch days'}"${open ? '' : ' aria-disabled="true"'}>${icon(r)}${tag ? `<small>${tag}</small>` : ''}</button>`;
   }).join('');
+  $('#ocBadges').innerHTML = BADGES.map(([k, name, mark]) => `<span class="badge${S.badges.includes(k) ? ' on' : ''}" title="${esc(name)}" aria-label="${esc(name)}${S.badges.includes(k) ? ', earned' : ', not yet'}">${mark}</span>`).join('');
 }
+$('#ocTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; S.closetTab = b.dataset.tab; save(); renderOurChick(); });
+$('#ocWearing').addEventListener('click', e => { const b = e.target.closest('[data-off]'); if (!b) return; S.wear[b.dataset.off] = null; save(); renderOurChick(); renderChick(); });
 $('#closet').addEventListener('click', e => {
   const b = e.target.closest('[data-item]'); if (!b) return;
-  const r = A.rewards.find(x => x.key === b.dataset.item);
-  if (totalDays() < r.day) { bubble(`That one unlocks on day ${r.day}!`); return; }
+  const r = ITEMS.find(x => x.key === b.dataset.item);
+  if (!isOpen(r)) { bubble(r.month ? (r.month === new Date().getMonth() + 1 ? `Stretch ${SEASON_NEED} days this month to earn it!` : `That one comes back in ${MONTHS[r.month - 1]}!`) : `${r.day - credits()} more stretch days for that one!`); return; }
   S.wear[r.spot] = S.wear[r.spot] === r.key ? null : r.key; save();
   if (S.wear[r.spot]) bubble(r.pun);
   renderOurChick(); renderChick();
 });
+
+/* ---------- Share card: a picture of your chick in his outfit ---------- */
+async function shareChick() {
+  const n = totalDays(), st = stageFor(n), W = 1080, H = 1350;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  g.fillStyle = '#F6F4EE'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(143,180,227,.45)'; g.lineWidth = 3; for (let y = 60; y < H; y += 54) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.strokeStyle = '#E9A3A3'; g.beginPath(); g.moveTo(90, 0); g.lineTo(90, H); g.stroke();
+  try { await document.fonts.load('700 80px Fredoka'); await document.fonts.load('600 40px Nunito'); } catch (e) {}
+  g.save(); g.translate(W / 2, 270); g.rotate(-0.02); g.fillStyle = '#FFFFFF'; g.shadowColor = 'rgba(30,34,48,.15)'; g.shadowBlur = 24; g.shadowOffsetY = 10; g.fillRect(-400, 0, 800, 800); g.restore();
+  g.save(); g.translate(W / 2, 262); g.rotate(-0.03); g.fillStyle = 'rgba(245,214,94,.95)'; g.fillRect(-120, -26, 240, 52); g.restore();
+  const svg = chickSVG(st.key, 'idle', { backdrop: true }).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" ').replace('viewBox="4 12 112 112"', 'viewBox="-28 4 176 140"');
+  const img = new Image(); img.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  await new Promise(r => { img.onload = r; img.onerror = r; });
+  try { g.drawImage(img, W / 2 - 450, 290, 900, 760); } catch (e) {}
+  g.fillStyle = '#1E2230'; g.textAlign = 'center'; g.font = '700 84px Fredoka, Nunito, sans-serif'; g.fillText('Meet my chick!', W / 2, 180);
+  g.font = '600 46px Nunito, sans-serif'; g.fillText(`${n} stretch day${n === 1 ? '' : 's'} · ${streak()}-day streak`, W / 2, 1150);
+  g.fillStyle = '#D33A40'; g.font = '700 48px Fredoka, Nunito, sans-serif'; g.fillText('CluckYeah · stretch, study, breathe', W / 2, 1240);
+  g.fillStyle = '#5A5E6B'; g.font = '600 34px Nunito, sans-serif'; g.fillText('itsmejeki.github.io/cluckyeah', W / 2, 1295);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) return;
+  const file = new File([blob], 'my-cluckyeah-chick.png', { type: 'image/png' });
+  const text = 'Meet my CluckYeah chick! Stretch, study, breathe: https://itsmejeki.github.io/cluckyeah/';
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'My CluckYeah chick', text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); toast('Picture saved to your downloads', 2600);
+}
+$('#shareChick').addEventListener('click', shareChick);
+
+checkRewards(true);
 
 /* ---------- Weather menu ---------- */
 function wxButtons() { return ['auto', 'sunny', 'rain', 'storm', 'snow'].map(k => `<button class="chip${manualWx() === k ? ' on' : ''}" data-wx="${k}">${WX_NAMES[k]}</button>`).join(''); }
@@ -808,8 +887,8 @@ $('#appVersion').textContent = 'version ' + APP_VERSION;
 const TOUR = [
   { t: 'Meet your chick', x: 'He keeps you company at your desk. <b>Tap him</b> and he jumps!', m: 'wave' },
   { t: 'Stretch, Study, Breathe', x: '<b>Stretch:</b> pick how your day feels for a ready routine, and he stretches with you. <b>Study:</b> a focus timer with breaks. <b>Breathe:</b> five calming techniques.', m: 'p-open' },
-  { t: 'He grows with you', x: 'Stretch once a day and he grows from an <b>egg</b> to a <b>chick</b> to a proud <b>rooster</b>. Every 5 stretch days unlocks a new outfit. A missed day never takes progress away.', m: 'celebrate' },
-  { t: 'Little nudges', x: 'Now and then he chirps a gentle reminder to <b>breathe</b> or <b>stretch</b>. Never at night. To close the app, tap <b>×</b> twice or press back twice.', m: 'nudge' }
+  { t: 'He grows with you', x: 'Stretch once a day and he grows from an <b>egg</b> to a <b>chick</b> to a proud <b>rooster</b>. New outfits come on day 1, 3 and 5, then every 5 stretch days, and study and breathing sessions help too. A missed day never takes progress away.', m: 'celebrate' },
+  { t: 'Little nudges', x: 'Now and then he chirps a gentle reminder to <b>breathe</b> or <b>stretch</b>. Never at night. To close the app, tap <b>×</b> or press back twice.', m: 'nudge' }
 ];
 let tourAt = 0;
 function showTour(i = 0) {

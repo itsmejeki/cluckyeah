@@ -151,9 +151,13 @@
       <div class="stats"><div><b id="ocDays">0</b><span>days stretched</span></div><div><b id="ocStreak">0</b><span>day streak</span></div><div><b id="ocBest">0</b><span>best streak</span></div></div>
       <div class="lbl" id="ocNext"></div>
       <div class="bar thin"><div id="ocBar"></div></div>
-      <div class="row between"><span class="lbl">Closet · <span id="ocCount"></span></span><span class="note">Tap to wear, tap again to take off</span></div>
+      <div class="next-outfit" id="ocOutfit"></div>
+      <div class="wear-row"><span class="lbl">Wearing</span><div class="wearing" id="ocWearing"></div></div>
+      <div class="row between"><div class="oc-tabs" id="ocTabs" role="tablist" aria-label="Closet"></div><span class="note" id="ocCount"></span></div>
+      <div class="oc-season" id="ocSeason" hidden></div>
       <div class="closet" id="closet"></div>
-      <div class="row btns"><button class="big accent" data-go="stretch">Go stretch</button><button class="big white" data-go="home">Back to clock</button></div>
+      <div class="badges" id="ocBadges" aria-label="Badges"></div>
+      <div class="row btns"><button class="big accent" data-go="stretch">Go stretch</button><button class="big white" id="shareChick">Share</button><button class="big white" data-go="home">Clock</button></div>
     </div>
   </section>
 </div>
@@ -220,10 +224,10 @@
         <div class="lbl">How it works</div>
         <ul class="about-list">
           <li><b>He grows as you stretch.</b> Stretch once a day and he goes from an egg to a chick to a proud rooster.</li>
-          <li><b>New outfits.</b> One unlocks every 5 stretch days. Dress him up in Our chick.</li>
+          <li><b>New outfits.</b> On day 1, 3 and 5, then every 5 stretch days (3 study or 5 breathing sessions count as a day too). Mix and match in Our chick, and stretch 3 days in a month to earn that month’s seasonal item.</li>
           <li><b>No pressure.</b> A missed day never takes progress away.</li>
           <li><b>Nudges.</b> Now and then he chirps a gentle reminder to breathe or stretch. Never between 9 PM and 8 AM, and never during a session. Turn them off in Settings.</li>
-          <li><b>Closing.</b> Tap × twice, or press back twice on the clock.</li>
+          <li><b>Closing.</b> Tap ×, or press back twice on the clock.</li>
         </ul>
       </div>
       <div>
@@ -245,6 +249,7 @@
 </div>
 
 <script src="js/art.js"></script>
+<script src="js/seasons.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -607,7 +607,7 @@ function renderBreatheSetup() {
   $('#techChips').innerHTML = D.techniques.map((t, i) => `<button class="chip${i === S.tech ? ' on' : ''}" data-tech="${i}">${t.short}</button>`).join('');
   const t = D.techniques[S.tech], rounds = Math.max(1, Math.floor(S.brLen * 60 / cycleLen(t)));
   $('#techDesc').innerHTML = `<b>${t.name}</b><div class="what">${t.what}</div><div class="tm">${t.counts} · ${rounds} rounds</div>`;
-  $('#lenChips').innerHTML = [1, 3, 5].map(m => `<button class="chip" data-len="${m}" style="${m === S.brLen ? 'background:#0E3B2C;color:#fff' : ''}">${m} min</button>`).join('');
+  $('#lenChips').innerHTML = [1, 3, 5].map(m => `<button class="chip${m === S.brLen ? ' on' : ''}" data-len="${m}">${m} min</button>`).join('');
 }
 $('#techChips').addEventListener('click', e => { const b = e.target.closest('[data-tech]'); if (!b) return; S.tech = +b.dataset.tech; save(); renderBreatheSetup(); });
 $('#lenChips').addEventListener('click', e => { const b = e.target.closest('[data-len]'); if (!b) return; S.brLen = +b.dataset.len; save(); renderBreatheSetup(); });

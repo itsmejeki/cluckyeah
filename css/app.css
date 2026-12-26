@@ -519,3 +519,77 @@ body.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubbl
 body.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble .tail{left:-30px;bottom:auto;top:50%;transform:translateY(-50%) rotate(90deg)}
 body.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card{top:calc(430px + var(--uix));transform:none}
 body.portrait[data-screen=study] #desk{left:50px;top:calc(260px + var(--uix));transform:scale(.62);transform-origin:0 0}
+
+/* ===== Fixes from the S24 and tablet screenshots (Dec 26) ===== */
+/* Phone top bar: smaller brand so it never runs into the buttons */
+body.portrait .brand{font-size:27px;gap:8px}
+body.portrait .brand img{width:46px;height:46px}
+body.portrait .top-right{gap:10px}
+/* Tall phones, other screens: bubble on top, chick on his note under it, the card at the bottom */
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble{left:150px;top:calc(140px + var(--uix));width:500px;font-size:32px}
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble .tail{left:50%;margin-left:-20px;top:auto;bottom:-26px;transform:none}
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun) #sticky{left:200px;top:calc(300px + var(--uix));width:400px;height:calc(360px + var(--ex) * .2);transform:rotate(-1.5deg)}
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun) #sticky::before{width:150px;margin-left:-75px;height:34px;top:-17px}
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun) #chickBtn{left:235px;top:calc(330px + var(--uix) + var(--ex) * .06);transform:scale(.95);transform-origin:50% 0}
+body.tall[data-screen=study] #desk{left:240px;top:calc(550px + var(--uix) + var(--ex) * .06);transform:scale(.95);transform-origin:50% 0}
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card{top:auto;bottom:110px;transform:none;max-height:calc(var(--sh) - 820px - var(--uix))}
+body.tall[data-screen=ourchick] #ocCard{bottom:60px;max-height:none}
+body.tall:not([data-screen=home]) #sioPromo{top:auto;bottom:36px}
+/* Tablet Home: bigger desk clock, note clear of the top buttons */
+body:not(.portrait) #home .date-tape{top:132px}
+body:not(.portrait) #home .clock{top:168px;font-size:268px}
+body:not(.portrait) #home .wx-line{top:452px}
+body:not(.portrait) #home .row.center{top:510px}
+body:not(.portrait) #home .grow{top:574px}
+body:not(.portrait) #home .modes{top:632px}
+body:not(.portrait)[data-screen=home] #sticky{top:176px;height:400px}
+body:not(.portrait)[data-screen=home] .bubble{top:198px}
+body:not(.portrait)[data-screen=home] #chickBtn{top:318px}
+body:not(.portrait) #home .summary{top:612px}
+/* Phone Home: bigger clock too */
+body.portrait #home .clock{font-size:250px;left:56px}
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun)[data-screen=study] .main-card,body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun)[data-screen=breathe] .main-card{bottom:290px}
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun)[data-screen=stretch] .main-card{bottom:70px;top:calc(720px + var(--uix) + var(--ex) * .12);max-height:none;display:flex;flex-direction:column}
+body.tall[data-screen=stretch]:not(.srrun) #routineBox{flex:1 1 auto;max-height:none;overflow:auto}
+body.tall:not([data-screen=home]) #sioPromo{bottom:60px}
+body:not(.portrait) #home .clock{top:160px;font-size:300px}
+body:not(.portrait) #home .clock .sec{font-size:.6em}
+body:not(.portrait) #home .wx-line{top:440px}
+/* Phone Home: desk-clock-sized clock, bigger chick note filling the middle */
+body.portrait #home .clock{font-size:280px;left:50px;top:calc(196px + var(--uix))}
+body.portrait #home .wx-line{top:calc(452px + var(--uix))}
+body.portrait #home .row.center{top:calc(522px + var(--uix))}
+body.portrait #home .week{top:calc(600px + var(--uix))}
+body.tall.portrait[data-screen=home] #sticky{left:100px;top:calc(760px + var(--uix) + var(--ex) * .06);width:600px;height:calc(560px + var(--ex) * .32)}
+body.tall.portrait[data-screen=home] .bubble{left:150px;top:calc(810px + var(--uix) + var(--ex) * .06);width:500px}
+body.tall.portrait[data-screen=home] #chickBtn{left:235px;top:calc(930px + var(--uix) + var(--ex) * .16);transform:scale(1.05);transform-origin:50% 0}
+/* Tablet Home: close the gap under the clock */
+body:not(.portrait) #home .date-tape{top:140px}
+body:not(.portrait) #home .clock{top:178px}
+body:not(.portrait) #home .wx-line{top:392px}
+body:not(.portrait) #home .row.center{top:462px}
+body:not(.portrait) #home .grow{top:530px}
+body.portrait #home .clock{font-size:320px;left:44px;top:calc(186px + var(--uix))}
+body.portrait #home .clock .ampm{font-size:54px;margin-top:40px}
+body.portrait #home .wx-line{top:calc(500px + var(--uix))}
+body.portrait #home .row.center{top:calc(570px + var(--uix))}
+body.portrait #home .week{top:calc(648px + var(--uix))}
+body.tall.portrait[data-screen=home] #sticky{top:calc(800px + var(--uix) + var(--ex) * .03);height:calc(var(--ex) * .97 - 330px - var(--uix))}
+body.tall.portrait[data-screen=home] .bubble{top:calc(850px + var(--uix) + var(--ex) * .03)}
+body.tall.portrait[data-screen=home] #chickBtn{top:calc(980px + var(--uix) + var(--ex) * .1)}
+/* Home clock digits follow the clock's own size (they were stuck at 116px) */
+#home .clock .d,#home .clock .c{font-size:1em}
+#home .clock .sec .d,#home .clock .sec .c{font-size:1em}
+body:not(.portrait) #home .clock{font-size:160px;top:186px}
+body:not(.portrait) #home .clock .ampm{font-size:46px;margin-top:22px}
+body:not(.portrait) #home .wx-line{top:372px}
+body:not(.portrait) #home .row.center{top:446px}
+body:not(.portrait) #home .grow{top:516px}
+body.portrait #home .clock{font-size:164px;left:44px;top:calc(204px + var(--uix))}
+body.portrait #home .clock .ampm{font-size:50px;margin-top:24px}
+body.portrait #home .wx-line{top:calc(420px + var(--uix))}
+body.portrait #home .row.center{top:calc(492px + var(--uix))}
+body.portrait #home .week{top:calc(572px + var(--uix))}
+body.tall.portrait[data-screen=home] #sticky{top:calc(730px + var(--uix) + var(--ex) * .03);height:calc(var(--ex) * .97 + 140px - var(--uix))}
+body.tall.portrait[data-screen=home] .bubble{top:calc(780px + var(--uix) + var(--ex) * .03)}
+body.tall.portrait[data-screen=home] #chickBtn{top:calc(910px + var(--uix) + var(--ex) * .14)}

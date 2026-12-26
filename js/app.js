@@ -89,6 +89,15 @@ function chirp() {
     o.start(t); o.stop(t + .14);
   });
 }
+/* One quick peep when you tap him. Pitch varies a little so it never sounds the same twice; from inside the egg it's soft and muffled. */
+function peep(muffled) {
+  if (!S.sound) return; const c = audio(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime, f = (muffled ? 1100 : 2400) * (0.92 + Math.random() * 0.16);
+  o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.45, t + .05); o.frequency.exponentialRampToValueAtTime(f * 1.1, t + .11);
+  o.connect(g); g.connect(c.destination);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(muffled ? .035 : .1, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .13);
+  o.start(t); o.stop(t + .15);
+}
 const chime = () => { tone(784, .5, .16, 0); tone(988, .5, .16, .22); tone(1175, .9, .16, .44); };
 
 /* ---------- Keep the screen awake ---------- */
@@ -242,8 +251,8 @@ function celebrate(ms = 3200) {
 }
 $('#chickBtn').addEventListener('click', () => {
   if (screen !== 'home' || overrideMode) return;
-  const st = stageFor(totalDays()).key; if (EGGS.includes(st)) return;
-  overrideMode = 'jump'; renderChick();
+  const st = stageFor(totalDays()).key; if (EGGS.includes(st)) { peep(true); return; }
+  peep(); overrideMode = 'jump'; renderChick();
   overrideTimer = setTimeout(() => { overrideMode = null; renderChick(); }, 1250);
 });
 

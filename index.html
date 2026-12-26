@@ -22,11 +22,11 @@
 <div id="stage">
   <!-- Top bar -->
   <div class="topbar">
-    <div class="card pill-date"><div class="ps"></div><div class="pp"></div><span id="dateText">Today</span></div>
+    <div class="brand"><img src="assets/chick/chick-7-growing.svg" alt=""><span>CluckYeah</span></div>
     <div class="top-right">
       <button class="card iconbtn wide" id="wxBtn" aria-haspopup="true"><div class="ps"></div><div class="pp"></div><span class="ico" id="wxIcon"></span><span id="wxLabel">Sunny</span></button>
       <button class="card iconbtn" id="fsBtn" aria-label="Full screen"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-      <button class="card iconbtn" id="setBtn" aria-label="Settings"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1-2-.7-1.1 0-2.5 1.4-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
+      <button class="card iconbtn" id="themeBtn" aria-label="Theme colors" aria-haspopup="true"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1-2-.7-1.1 0-2.5 1.4-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></button><button class="card iconbtn" id="setBtn" aria-label="Settings"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
       <button class="card iconbtn" id="closeBtn" aria-label="Close CluckYeah" hidden><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
@@ -44,7 +44,9 @@
   <!-- HOME -->
   <section id="home" class="screen">
     <div class="card main-card clock-card"><div class="ps"></div><div class="pp"></div>
+      <div class="date-tape" id="dateText">Today</div>
       <div class="clock" id="clock" aria-live="off"></div>
+      <button class="wx-line" id="wxLine" aria-haspopup="true"></button>
       <div class="week" id="week"></div>
       <div class="summary" id="summary"></div>
       <div class="row center">
@@ -80,6 +82,7 @@
         </div>
       </div>
       <div class="bar"><div id="srBar"></div></div>
+      <div class="sr-dots" id="srDots" aria-hidden="true"></div>
       <div class="next"><img class="next-fig" id="srNextFig" alt="" hidden><span id="srNext"></span></div>
       <div class="row btns"><button class="big white" id="srPause">Pause</button><button class="big white" id="srSkip">Skip</button><button class="big white" id="srStop">Stop</button></div>
     </div>
@@ -125,7 +128,7 @@
       <div class="row wrap" id="techChips"></div>
       <div class="inner" id="techDesc"></div>
       <div class="row"><span class="lbl">Length</span><span id="lenChips" class="row"></span></div>
-      <div class="row btns"><button class="big dark" id="brStart">Start</button><button class="big white" data-go="home">Clock</button></div>
+      <div class="row btns"><button class="big primary" id="brStart">Start</button><button class="big white" data-go="home">Clock</button></div>
       <div class="note">Go gently. If you feel lightheaded, breathe normally.</div>
     </div>
     <div class="card main-card" id="breatheRun" hidden><div class="ps"></div><div class="pp"></div>
@@ -163,6 +166,13 @@
       <div class="row btns"><button class="big accent" data-go="stretch">Go stretch</button><button class="big white" id="shareChick">Share</button><button class="big white" data-go="home">Clock</button></div>
     </div>
   </section>
+</div>
+
+<!-- Theme menu -->
+<div class="card popup" id="themeMenu" hidden><div class="ps"></div><div class="pp"></div>
+  <div class="lbl">Theme</div>
+  <div class="themes" id="themeChoices2"></div>
+  <label class="toggle"><input type="checkbox" id="themeAuto2"> Match my phone</label>
 </div>
 
 <!-- Weather menu -->

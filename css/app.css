@@ -71,7 +71,7 @@ h1{margin:0;font-size:44px;line-height:1}
 .chip-btn.done{background:var(--accent);color:var(--accent-ink)}
 .big{border-radius:999px;height:58px;font-size:26px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 3px 0 rgba(138,99,66,.35);transition:transform .15s}
 .big.primary,.big.accent{background:var(--accent);color:var(--accent-ink)}
-.big.dark{background:#0E3B2C;color:#fff}
+.big.dark{background:var(--ink);color:var(--paper)}
 .big.white{background:#FFFDF7}
 .big:disabled{opacity:.5}
 .small-btn{height:46px;padding:0 26px;font-size:22px;flex:0 0 auto!important}
@@ -417,3 +417,105 @@ body.tall[data-screen=study] #sioPromo,body.tall[data-screen=breathe] #sioPromo{
 .tswatch i::before{content:"";position:absolute;left:8px;top:7px;width:36px;height:10px;background:var(--t2);transform:rotate(-4deg)}
 .tswatch i::after{content:"";position:absolute;left:8px;bottom:8px;width:24px;height:14px;border-radius:7px;background:var(--t3)}
 .tswatch.on i{border:3.5px solid var(--coral);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--coral)}
+
+/* ===== Layout from the design board mockups (Dec 26) ===== */
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--fd);font-weight:700;font-size:34px;color:var(--ink);letter-spacing:-.5px}
+.brand img{width:58px;height:58px}
+#wxBtn{display:none}
+#themeMenu{position:fixed;z-index:30;padding:16px 18px;display:flex;flex-direction:column;gap:10px;width:auto}
+#themeMenu[hidden]{display:none}
+.date-tape{font-family:var(--fd);font-weight:700;letter-spacing:.5px;background:var(--mint);color:var(--ink);transform:rotate(-2deg);display:inline-block}
+.wx-line{background:none;border:0;padding:0;font:600 30px 'Nunito',sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+.wx-line .hl{background:var(--note);padding:2px 12px;display:inline-flex;align-items:center;gap:8px}
+.wx-line svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2}
+.sr-dots{display:flex;gap:10px}.sr-dots:empty{display:none}
+.sr-dots i{width:46px;height:12px;border-radius:6px;border:2.5px solid var(--ink);background:var(--card)}
+.sr-dots i.done{background:var(--ink)}.sr-dots i.now{background:var(--coral);border-color:var(--coral)}
+.countdown .sec{color:var(--coral)}
+
+/* Tablet (landscape) Home: big clock on the paper, chick on his sticky note to the right */
+body:not(.portrait) #home .clock-card{left:0;top:0;width:1280px;height:800px;transform:none;padding:0;max-height:none;display:block;gap:0}
+#home .clock-card>.pp,#home .clock-card>.ps{display:none}
+#home .clock-card::before{display:none}
+body:not(.portrait) #home .date-tape{position:absolute;left:98px;top:150px;font-size:22px;padding:8px 28px}
+body:not(.portrait) #home .clock{position:absolute;left:84px;top:196px;font-size:220px;letter-spacing:-6px;justify-content:flex-start}
+#home .clock .sec{font-size:.56em;letter-spacing:-2px}
+#home .clock .ampm{font-size:44px;background:var(--pink);padding:4px 18px;transform:rotate(3deg);align-self:flex-start;margin:28px 0 0 14px;letter-spacing:0}
+body:not(.portrait) #home .wx-line{position:absolute;left:92px;top:420px}
+body:not(.portrait) #home .row.center{position:absolute;left:92px;top:486px;justify-content:flex-start}
+body:not(.portrait) #home .week{display:none}
+body:not(.portrait) #home .grow{position:absolute;left:92px;top:556px;justify-content:flex-start;font-size:24px}
+body:not(.portrait) #home .summary{position:absolute;left:1000px;top:640px;font-size:22px;transform:rotate(-3deg);width:240px;text-align:left}
+body:not(.portrait) #home .modes{left:84px;top:620px;width:880px;gap:22px}
+body:not(.portrait) #home .mode{height:96px;font-size:36px;flex:1}
+body:not(.portrait)[data-screen=home] #sticky{left:785px;top:138px;width:445px;height:429px;transform:rotate(1.5deg)}
+body:not(.portrait)[data-screen=home] #chickBtn{left:890px;top:297px;transform:scale(.76);transform-origin:0 0}
+body:not(.portrait)[data-screen=home] .bubble{left:861px;top:168px;width:300px;font-size:25px}
+
+/* Stretch running (tablet): big figure card left, name, feel, big timer and dots on the paper, small chick */
+body.srrun #stretchRun{left:0;top:0;width:1280px;height:800px;transform:none;padding:0;max-height:none;display:block}
+body.srrun #stretchRun>.pp,body.srrun #stretchRun>.ps{display:none}
+body.srrun #stretchRun::before{display:none}
+body.srrun #stretchRun .head-row{position:absolute;left:580px;top:134px}
+body.srrun #srTitle{font-size:22px;background:var(--mint);padding:8px 26px;transform:rotate(-2deg);text-transform:uppercase;letter-spacing:.5px}
+body.srrun #srClock{display:none}
+body.srrun #srFigBox{position:absolute;left:90px;top:136px;width:430px;height:560px;background:var(--card);border:0;border-radius:4px;box-shadow:0 8px 18px rgba(30,34,48,.14);transform:rotate(-1.2deg);padding:24px}
+body.srrun #srFigBox::before{content:"";position:absolute;left:50%;top:-16px;width:160px;height:32px;margin-left:-80px;background:var(--pink);transform:rotate(2deg)}
+body.srrun .run-right .count-box{background:none;padding:0}
+body.srrun #srName{position:absolute;left:576px;top:184px;font-size:68px;background:var(--pink);padding:0 14px;max-width:620px;line-height:1.08}
+body.srrun .run-right .tip{position:absolute;left:580px;top:292px;width:600px;background:none;padding:0}
+body.srrun #srTip{font-size:20px;color:var(--muted);margin-top:6px;order:2}
+body.srrun .run-right .tip{display:flex;flex-direction:column}
+body.srrun .feel-chip{font-size:24px}
+body.srrun #srCount{position:absolute;left:580px;top:388px;font-size:150px;letter-spacing:-4px}
+body.srrun #stretchRun .bar{display:none}
+body.srrun #srDots{position:absolute;left:582px;top:566px}
+body.srrun #stretchRun .btns{position:absolute;left:580px;top:604px;width:620px;gap:16px}
+body.srrun #srPause{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+body.srrun #stretchRun .big{height:84px;font-size:30px}
+body.srrun #stretchRun .next{position:absolute;left:1060px;top:136px;width:170px;background:var(--card);border:2px solid var(--edge);padding:10px;transform:rotate(3deg);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;text-align:center}
+body.srrun #srNextFig{width:130px;height:90px}
+body.srrun #sticky,body.srrun .bubble{display:none}
+body.srrun:not(.portrait) #chickBtn{left:1080px;top:470px;transform:scale(.42);transform-origin:0 0}
+
+/* Phone portrait: Home like the phone mockup */
+body.portrait[data-screen=home] #home .clock-card{left:0;top:0;width:800px;height:var(--sh);transform:none;padding:0;max-height:none;display:block}
+body.portrait #home .date-tape{position:absolute;left:78px;top:calc(150px + var(--uix));font-size:30px;padding:10px 30px}
+body.portrait #home .clock{position:absolute;left:62px;top:calc(206px + var(--uix));font-size:220px;letter-spacing:-6px;justify-content:flex-start}
+body.portrait #home .clock .ampm{font-size:50px}
+body.portrait #home .wx-line{position:absolute;left:78px;top:calc(440px + var(--uix));font-size:36px}
+body.portrait #home .row.center{position:absolute;left:78px;top:calc(512px + var(--uix));justify-content:flex-start}
+body.portrait #home .week{position:absolute;left:78px;right:78px;top:calc(592px + var(--uix))}
+body.portrait #home .summary,body.portrait #home .grow{display:none}
+body.portrait[data-screen=home] #sticky{left:130px;top:calc(720px + var(--uix) + var(--ex) * .3);width:540px;height:560px;transform:rotate(-1.5deg)}
+body.portrait[data-screen=home] .bubble{left:165px;top:calc(760px + var(--uix) + var(--ex) * .3);width:470px;font-size:34px}
+body.portrait[data-screen=home] #chickBtn{left:235px;top:calc(910px + var(--uix) + var(--ex) * .3)}
+
+/* Phone portrait: Stretch running like the phone mockup (figure card on top, info card below) */
+body.srrun.portrait #stretchRun{width:800px;height:var(--sh)}
+body.srrun.portrait #stretchRun>.pp{display:block;left:70px;top:calc(800px + var(--uix));width:660px;height:auto;bottom:auto;min-height:700px;background:var(--card);box-shadow:0 8px 18px rgba(30,34,48,.14);border-radius:4px;right:auto}
+body.srrun.portrait #srFigBox{left:70px;top:calc(150px + var(--uix));width:660px;height:600px;transform:none}
+body.srrun.portrait #stretchRun .head-row{left:110px;top:calc(830px + var(--uix))}
+body.srrun.portrait #srName{left:104px;top:calc(890px + var(--uix));font-size:62px;max-width:600px}
+body.srrun.portrait .run-right .tip{left:110px;top:calc(980px + var(--uix));width:590px}
+body.srrun.portrait #srCount{left:104px;top:calc(1060px + var(--uix));font-size:180px}
+body.srrun.portrait #srDots{left:110px;top:calc(1260px + var(--uix))}
+body.srrun.portrait #srDots i{width:84px}
+body.srrun.portrait #stretchRun .btns{left:104px;top:calc(1300px + var(--uix));width:592px}
+body.srrun.portrait #stretchRun .next{left:auto;right:96px;top:calc(830px + var(--uix));width:160px;transform:rotate(3deg)}
+body.srrun.portrait #srNextFig{width:120px;height:80px}
+body.srrun.portrait #chickBtn{display:none}
+body:not(.portrait) .iconbtn{width:64px;height:64px}
+body:not(.portrait) #home .summary{left:1010px;top:596px}
+body.srrun:not(.portrait) #chickBtn{left:1100px;top:330px}
+body.portrait[data-screen=home] #sticky{top:calc(690px + var(--uix) + var(--ex) * .12);height:calc(460px + var(--ex) * .12)}
+body.portrait[data-screen=home] .bubble{top:calc(724px + var(--uix) + var(--ex) * .12)}
+body.portrait[data-screen=home] #chickBtn{top:calc(830px + var(--uix) + var(--ex) * .14);transform:scale(.9);transform-origin:50% 0}
+/* Phone portrait, other screens: small chick on a little note top-left, bubble to his right, card below (phone mockups) */
+body.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) #chickBtn{left:46px;top:calc(124px + var(--uix));transform:scale(.62);transform-origin:0 0}
+body.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) #sticky{left:40px;top:calc(130px + var(--uix));width:250px;height:232px;transform:rotate(-2deg)}
+body.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) #sticky::before{width:110px;margin-left:-55px;height:28px;top:-14px}
+body.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble{left:318px;top:calc(150px + var(--uix));width:430px;font-size:30px}
+body.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble .tail{left:-30px;bottom:auto;top:50%;transform:translateY(-50%) rotate(90deg)}
+body.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card{top:calc(430px + var(--uix));transform:none}
+body.portrait[data-screen=study] #desk{left:50px;top:calc(260px + var(--uix));transform:scale(.62);transform-origin:0 0}

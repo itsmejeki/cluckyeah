@@ -234,6 +234,7 @@ function applyTheme() {
   }
   if (manual === 'auto' && S.lastWx && Date.now() - S.lastWx.at < 3 * 3600e3) label += ' · ' + S.lastWx.temp + '°';
   $('#wxIcon').innerHTML = WX_ICON[shown]; $('#wxLabel').textContent = label;
+  $('#wxLine').innerHTML = `<span class="hl">${WX_ICON[shown]} ${esc(label)} · ${esc(((S.wxLoc || {}).name || '').split(',')[0])}</span>`;
   $('#wxBtn').setAttribute('aria-label', 'Weather: ' + $('#wxLabel').textContent);
   if (k === themeKey) return; themeKey = k;
   // Notebook style: paper only. The paper tints a little at sunset and at night.
@@ -387,7 +388,7 @@ function refreshClock() {
   const hs = S.h24 ? pad(h) : String(h), digs = s => [...s].map(c => `<span class="d">${c}</span>`).join('');
   $('#clock').innerHTML = digs(hs) + '<span class="c">:</span>' + digs(pad(now.getMinutes())) +
     `<span class="c sec">:</span><span class="sec">${digs(pad(now.getSeconds()))}</span>` + (S.h24 ? '' : `<span class="ampm">${ampm}</span>`);
-  $('#dateText').textContent = now.toLocaleDateString('en-US', document.body.classList.contains('portrait') ? { weekday: 'short', month: 'short', day: 'numeric' } : { weekday: 'long', month: 'long', day: 'numeric' });
+  $('#dateText').textContent = now.toLocaleDateString('en-US', document.body.classList.contains('portrait') ? { weekday: 'short', month: 'short', day: 'numeric' } : { weekday: 'long', month: 'short', day: 'numeric' }).replace(',', ' ·').toUpperCase();
   const sc = $('#srClock'); if (sc) sc.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: !S.h24 });
 }
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -431,7 +432,7 @@ function go(name) {
   if (name !== 'stretch') stopStretch(true);
   if (name !== 'study') stopStudy(true);
   if (name !== 'breathe') stopBreathe(true);
-  screen = name; document.body.dataset.screen = name;
+  screen = name; document.body.dataset.screen = name; if (name !== 'stretch') document.body.classList.remove('srrun');
   if (name === 'study' || name === 'breathe') $('#sioLine').textContent = SIO_LINES[Math.floor(Math.random() * SIO_LINES.length)];
   if (game) endGame(true);
   for (const s of ['home', 'stretch', 'study', 'breathe', 'ourchick', 'game']) $('#' + s).hidden = s !== name;
@@ -448,7 +449,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-go]'
 
 /* ---------- STRETCH ---------- */
 let srRun = null, preview = null;
-function showStretch(part) { $('#stretchSetup').hidden = part !== 'setup'; $('#stretchRun').hidden = part !== 'run'; $('#stretchDone').hidden = part !== 'done'; if (part === 'setup') renderRoutineBox(); }
+function showStretch(part) { document.body.classList.toggle('srrun', part === 'run'); $('#stretchSetup').hidden = part !== 'setup'; $('#stretchRun').hidden = part !== 'run'; $('#stretchDone').hidden = part !== 'done'; if (part === 'setup') renderRoutineBox(); }
 $('#dayChips').innerHTML = Object.keys(D.routines).map(n => `<button class="chip" data-day="${esc(n)}">${esc(n)}</button>`).join('');
 $('#dayChips').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b) return; preview = preview === b.dataset.day ? null : b.dataset.day; renderRoutineBox(); });
 const LENS = [15, 30, 45, 60, 75, 90, 105, 120], RESTS = [0, 5, 10, 15, 20, 25, 30];
@@ -504,6 +505,7 @@ function nextStep() {
   if (fig) { $('#srFig').src = fig; $('#srFig').alt = st.n; }
   howOpen = false; showTip(st);
   $('#srCount').classList.toggle('rest', st.rest);
+  $('#srDots').innerHTML = r.count > 1 ? Array.from({ length: r.count }, (_, k) => `<i class="${k < st.idx ? 'done' : k === st.idx ? 'now' : ''}"></i>`).join('') : '';
   const nx = r.steps.slice(r.i + 1).find(s => !s.rest);
   $('#srNext').textContent = nx ? `Next: ${nx.n} · ${secLabel(nx.s)}` : 'Last one!';
   const nf = nx && D.figure[nx.n]; $('#srNextFig').hidden = !nf; if (nf) $('#srNextFig').src = nf;
@@ -522,7 +524,7 @@ function tickStretch() {
   const r = srRun; if (!r) return;
   const st = r.steps[r.i]; if (!st) return;
   const left = r.paused ? r.left : (r.end - Date.now()) / 1000;
-  $('#srCount').textContent = mmss(left);
+  { const t = mmss(left).split(':'); $('#srCount').innerHTML = t[0] + '<span class="sec">:' + t[1] + '</span>'; }
   const doneSecs = r.steps.slice(0, r.i).reduce((a, s) => a + s.s, 0) + (st.s - Math.max(0, left));
   $('#srBar').style.width = Math.min(100, doneSecs / r.total * 100) + '%';
   const whole = Math.ceil(left);
@@ -602,7 +604,7 @@ function showBreathe(part) {
 }
 function cycleLen(t) { return t.steps.reduce((a, [, s]) => a + s, 0); }
 function renderBreatheSetup() {
-  $('#techChips').innerHTML = D.techniques.map((t, i) => `<button class="chip${i === S.tech ? ' on dark' : ''}" data-tech="${i}" style="${i === S.tech ? 'background:#0E3B2C;color:#fff' : ''}">${t.short}</button>`).join('');
+  $('#techChips').innerHTML = D.techniques.map((t, i) => `<button class="chip${i === S.tech ? ' on' : ''}" data-tech="${i}">${t.short}</button>`).join('');
   const t = D.techniques[S.tech], rounds = Math.max(1, Math.floor(S.brLen * 60 / cycleLen(t)));
   $('#techDesc').innerHTML = `<b>${t.name}</b><div class="what">${t.what}</div><div class="tm">${t.counts} · ${rounds} rounds</div>`;
   $('#lenChips').innerHTML = [1, 3, 5].map(m => `<button class="chip" data-len="${m}" style="${m === S.brLen ? 'background:#0E3B2C;color:#fff' : ''}">${m} min</button>`).join('');
@@ -818,12 +820,17 @@ checkRewards(true);
 /* ---------- Weather menu ---------- */
 function wxButtons() { return ['auto', 'sunny', 'rain', 'storm', 'snow'].map(k => `<button class="chip${manualWx() === k ? ' on' : ''}" data-wx="${k}">${WX_NAMES[k]}</button>`).join(''); }
 function buildWxChoices() { $('#wxChoices').innerHTML = wxButtons(); $('#wxChoices2').innerHTML = wxButtons(); }
-$('#wxBtn').addEventListener('click', e => {
-  e.stopPropagation(); const m = $('#wxMenu'); buildWxChoices();
-  if (!m.hidden) { m.hidden = true; return; }
-  const r = $('#wxBtn').getBoundingClientRect(); m.hidden = false;
-  m.style.top = (r.bottom + 10) + 'px'; m.style.left = Math.max(10, Math.min(innerWidth - m.offsetWidth - 10, r.right - m.offsetWidth)) + 'px';
-});
+function popAt(m, el, alignLeft) {
+  const r = el.getBoundingClientRect(); m.hidden = false;
+  m.style.top = (r.bottom + 10) + 'px';
+  m.style.left = Math.max(10, Math.min(innerWidth - m.offsetWidth - 10, alignLeft ? r.left : r.right - m.offsetWidth)) + 'px';
+}
+function openWx(e) { e.stopPropagation(); const m = $('#wxMenu'); buildWxChoices(); $('#themeMenu').hidden = true; if (!m.hidden) { m.hidden = true; return; } popAt(m, e.currentTarget, e.currentTarget.id === 'wxLine'); }
+$('#wxBtn').addEventListener('click', openWx); $('#wxLine').addEventListener('click', openWx);
+$('#themeBtn').addEventListener('click', e => { e.stopPropagation(); const m = $('#themeMenu'); $('#wxMenu').hidden = true; if (!m.hidden) { m.hidden = true; return; } renderThemePickers(); popAt(m, e.currentTarget); });
+document.addEventListener('click', e => { if (!e.target.closest('#themeMenu') && !e.target.closest('#themeBtn')) $('#themeMenu').hidden = true; });
+$('#themeChoices2').addEventListener('click', e => { const b = e.target.closest('[data-theme-pick]'); if (!b) return; pickTheme(b.dataset.themePick); });
+$('#themeAuto2').addEventListener('change', e => { S.themeAuto = e.target.checked; save(); applyColors(); renderThemePickers(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-wx]'); if (b) { setWx(b.dataset.wx); $('#wxMenu').hidden = true; return; }
   if (!e.target.closest('#wxMenu')) $('#wxMenu').hidden = true;
@@ -831,8 +838,7 @@ document.addEventListener('click', e => {
 
 /* ---------- Settings ---------- */
 function renderSettings() {
-  $('#themeChoices').innerHTML = THEMES.map(([k, n, p, t2, t3]) => `<button class="tswatch${(S.theme || 'honey') === k ? ' on' : ''}" data-theme-pick="${k}" aria-pressed="${(S.theme || 'honey') === k}"><i style="background:${p};--t2:${t2};--t3:${t3}"></i>${n}</button>`).join('');
-  $('#themeAuto').checked = S.themeAuto !== false;
+  renderThemePickers();
   $('#bgChoices').innerHTML = `<button class="chip${S.bg === 'photos' ? ' on' : ''}" data-bg="photos">Photos</button>` +
     D.plainColors.map(([n, c]) => `<button class="swatch${S.bg === c ? ' on' : ''}" data-bg="${c}" style="background:${c}" aria-label="${n}"></button>`).join('');
   $('#fontChoices').innerHTML = D.fonts.map(f => `<button class="font-opt${S.font === f ? ' on' : ''}" data-font="${f}" style="font-family:'${f}';font-weight:${D.fontWeight[f]}"><b>${f}</b><span>2:47 · Cluck yeah!</span></button>`).join('');
@@ -921,8 +927,14 @@ $('#tourNext').addEventListener('click', () => { if (tourAt < TOUR.length - 1) s
 $('#tourBack').addEventListener('click', () => { if (tourAt > 0) showTour(tourAt - 1); });
 $('#tourSkip').addEventListener('click', endTour);
 $('#tourBtn').addEventListener('click', () => { $('#sheetWrap').hidden = true; showTour(0); });
-$('#themeChoices').addEventListener('click', e => { const b = e.target.closest('[data-theme-pick]'); if (!b) return; S.theme = b.dataset.themePick; save(); applyColors(); renderSettings(); if (S.themeAuto !== false && darkMQ.matches && S.theme !== 'midnight') toast('Your phone is in dark mode, so Midnight shows. Turn off “Match my phone” to use this one.', 4200); });
-$('#themeAuto').addEventListener('change', e => { S.themeAuto = e.target.checked; save(); applyColors(); });
+function renderThemePickers() {
+  const html = THEMES.map(([k, n, p, t2, t3]) => `<button class="tswatch${(S.theme || 'honey') === k ? ' on' : ''}" data-theme-pick="${k}" aria-pressed="${(S.theme || 'honey') === k}"><i style="background:${p};--t2:${t2};--t3:${t3}"></i>${n}</button>`).join('');
+  $('#themeChoices').innerHTML = html; $('#themeChoices2').innerHTML = html;
+  $('#themeAuto').checked = $('#themeAuto2').checked = S.themeAuto !== false;
+}
+function pickTheme(k) { S.theme = k; save(); applyColors(); renderThemePickers(); if (S.themeAuto !== false && darkMQ.matches && k !== 'midnight') toast('Your phone is in dark mode, so Midnight shows. Turn off “Match my phone” to use this one.', 4200); }
+$('#themeChoices').addEventListener('click', e => { const b = e.target.closest('[data-theme-pick]'); if (!b) return; pickTheme(b.dataset.themePick); });
+$('#themeAuto').addEventListener('change', e => { S.themeAuto = e.target.checked; save(); applyColors(); renderThemePickers(); });
 $('#aboutBtn').addEventListener('click', () => { $('#sheetWrap').hidden = true; $('#about').hidden = false; });
 $('#aboutDone').addEventListener('click', () => { $('#about').hidden = true; });
 $('#aboutTour').addEventListener('click', () => { $('#about').hidden = true; showTour(0); });

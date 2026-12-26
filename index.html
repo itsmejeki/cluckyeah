@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/app.css">
 <script>if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload();});}</script>
 </head>
-<body>
+<body data-screen="home">
 <div id="bg" aria-hidden="true"></div>
 <div id="dim" aria-hidden="true"></div>
 
@@ -35,8 +35,11 @@
   <div class="card bubble" id="bubble" aria-live="polite"><div class="ps"></div><div class="pp"></div><span id="bubbleText">Cluck yeah, keep going!</span>
     <div class="acts" id="bubbleActs" hidden><button class="pill go" id="nuGo">Breathe now</button><button class="pill" id="nuLater">Later</button></div>
     <svg class="tail" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 2 C14 8 18 18 16 28 C24 18 30 10 36 2Z"/></svg></div>
+  <div id="sticky" aria-hidden="true"></div>
   <button id="chickBtn" aria-label="Tap the chick to make him jump"></button>
   <div id="desk" hidden></div>
+
+  <a id="sioPromo" href="https://brewscool.com" target="_blank" rel="noopener"><span class="sio-bub"><span id="sioLine">Coffee break? Log it in Brew’s Cool!</span><br><b>Get Brew’s Cool</b></span><img src="assets/siopao.svg" alt="Siopao from Brew’s Cool"></a>
 
   <!-- HOME -->
   <section id="home" class="screen">
@@ -189,6 +192,9 @@
       <div>
         <div class="lbl" hidden>Font (every page and card)</div>
         <div class="fonts" id="fontChoices" hidden></div>
+        <div class="lbl">Theme</div>
+        <div class="themes" id="themeChoices"></div>
+        <div class="row"><label class="toggle"><input type="checkbox" id="themeAuto"> Match my phone (Midnight when it’s in dark mode)</label></div>
         <div class="lbl">Battery saver</div>
         <div class="row wrap" id="saverChoices"></div>
         <div class="note">Stops the chick’s motion and lets the screen sleep.</div>
@@ -235,6 +241,7 @@
         <div class="row wrap"><button class="chip" id="aboutTour">Show the welcome tour</button></div>
         <div class="row wrap"><a class="chip" href="mailto:thejekistudio@gmail.com?subject=CluckYeah%20feedback">Send feedback</a><a class="chip" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
         <div class="note">Feedback goes to thejekistudio@gmail.com.</div>
+        <a class="about-sio" href="https://brewscool.com" target="_blank" rel="noopener"><img src="assets/siopao.svg" alt="Siopao"><span><b>More from The Jeki Studio</b><br>Brew’s Cool, your coffee journal with Siopao. brewscool.com</span></a>
         <div class="lbl">About</div>
         <div class="about-small">CluckYeah <span id="appVersion"></span><br>© 2026 The Jeki Studio. CluckYeah and the chick are original characters.<br>Your progress stays on this device. Only the weather check goes online.</div>
       </div>

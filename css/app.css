@@ -268,17 +268,26 @@ body.portrait .about-grid{grid-template-columns:1fr}
 .next-fig{width:84px;height:52px}
 .next-fig{width:70px;height:62px}
 
+
+/* Themes (same names and colors as Brew's Cool). Honey = CluckYeah's original notebook colors. */
+:root,html[data-theme=honey]{--paper:#F6F4EE;--card:#FFFFFF;--bub:#FFFDF6;--ink:#1E2230;--muted:#5A5E6B;--coral:#D33A40;--onc:#FFFFFF;--note:#FCF0B8;--crema:#F5D65E;--mint:#A8DCCB;--pink:#F2A7A0;--sky:#8FB4E3;--line:rgba(143,180,227,.38);--edge:#E2DED4;--edge2:#D9D5CB;--track:#ECE8DE;--margin:#E9A3A3}
+html[data-theme=pastel]{--paper:#F7F4FA;--card:#FFFFFF;--bub:#FFFFFF;--ink:#2F2740;--muted:#5D5470;--coral:#F3AFC2;--onc:#2F2740;--note:#F1ECFB;--crema:#D5C8F0;--mint:#CFEADD;--pink:#F8D5E3;--sky:#CFE3F6;--line:#E7E1EF;--edge:#E7E1EF;--edge2:#DCD3E8;--track:#E9E3F2;--margin:#F3AFC2}
+html[data-theme=cinnamon]{--paper:#F4EADC;--card:#FFF9EF;--bub:#FFF9EF;--ink:#33201A;--muted:#62493B;--coral:#D67A58;--onc:#FFFFFF;--note:#F6E5CD;--crema:#DDA377;--mint:#D5D2AE;--pink:#E6C0B4;--sky:#E5D6BA;--line:#E9DAC5;--edge:#E2D3BE;--edge2:#D8C6AE;--track:#E9DAC5;--margin:#D67A58}
+html[data-theme=midnight]{--paper:#2C2522;--card:#3A312D;--bub:#3A312D;--ink:#F2E7D9;--muted:#D3C3B4;--coral:#AE5640;--onc:#FFFFFF;--note:#4D4131;--crema:#875F30;--mint:#375E58;--pink:#6B4557;--sky:#3A5A6D;--line:#574A43;--edge:#574A43;--edge2:#5B4F48;--track:#4A3F3A;--margin:#AE5640}
+html[data-theme=midnight] body{color:var(--ink)}
+html[data-theme=midnight] .chick-shadow{opacity:.5}
+:root{--accent:var(--coral);--accent-ink:var(--onc)}
 /* ================= Notebook style (Round 5) — matches itsmejeki.com =================
-   Paper #F6F4EE · ink #1E2230 · coral #D33A40 · sticky #FCF0B8 · tape #F5D65E · mint #A8DCCB · pink #F2A7A0 · blue #8FB4E3
+   Paper var(--paper) · ink var(--ink) · coral var(--coral) · sticky var(--note) · tape var(--crema) · mint var(--mint) · pink var(--pink) · blue var(--sky)
    Fredoka for headings and numbers, Nunito for body. The old sky design lives on the archive/sky-design-v1 branch. */
-:root{--ink:#1E2230;--accent:#D33A40;--accent-ink:#fff;--soft:#FCF0B8;--fd:'Fredoka','Nunito',sans-serif;--sw:1280px;--sh:800px;--ex:0px;--exw:0px;--ui:1;--uix:0px}
-html,body{background:#F6F4EE}
+:root{--ink:var(--ink);--accent:var(--coral);--accent-ink:var(--card);--soft:var(--note);--fd:'Fredoka','Nunito',sans-serif;--sw:1280px;--sh:800px;--ex:0px;--exw:0px;--ui:1;--uix:0px}
+html,body{background:var(--paper)}
 body{font-family:'Nunito',system-ui,sans-serif;font-weight:600}
-#bg{background:#F6F4EE;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(143,180,227,.38) 31px 33px)}
-#bg::before{content:"";position:absolute;top:0;bottom:0;left:max(18px,3.4vw);width:2px;background:#E9A3A3}
-body.paper-sunset #bg{background-color:#F8EEE2}
-body.paper-night #bg{background-color:#E7E5EF}
-#opening{background:#F6F4EE}
+#bg{background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 33px)}
+#bg::before{content:"";position:absolute;top:0;bottom:0;left:max(18px,3.4vw);width:2px;background:var(--margin)}
+html[data-theme=honey] body.paper-sunset #bg{background-color:#F8EEE2}
+html[data-theme=honey] body.paper-night #bg{background-color:#E7E5EF}
+#opening{background:var(--paper)}
 h1,.clock,.countdown,.sr-name,.mode,.big,.chip-btn,.pill-date,.op-name,.stats b,.lbl,.summary,.bubble,.tour-body h1,.day b,#wxLabel,.toast,.font-opt b{font-family:var(--fd)}
 h1,.clock,.countdown,.op-name,.stats b{font-weight:700}
 .mode,.big,.chip-btn,.lbl,.bubble,.pill-date,#wxLabel,.summary{font-weight:600}
@@ -286,55 +295,55 @@ h1,.clock,.countdown,.op-name,.stats b{font-weight:700}
 
 /* Cards: white paper with a strip of washi tape */
 .card>.ps{display:none}
-.card>.pp{background:#fff;border-radius:8px;box-shadow:0 6px 16px rgba(30,34,48,.12)}
-.main-card::before{content:"";position:absolute;top:-15px;left:50%;width:150px;height:30px;margin-left:-75px;background:#F5D65E;opacity:.92;transform:rotate(-2deg);z-index:1}
-#stretch .main-card::before{background:#F2A7A0;transform:rotate(2deg)}
-#study .main-card::before{background:#A8DCCB}
-#breathe .main-card::before{background:#8FB4E3;transform:rotate(1.5deg)}
-#chick .main-card::before,#ourchick .main-card::before{background:#F2A7A0}
-.overlay .card>.pp{background:#fff}
+.card>.pp{background:var(--card);border-radius:8px;box-shadow:0 6px 16px rgba(30,34,48,.12)}
+.main-card::before{content:"";position:absolute;top:-15px;left:50%;width:150px;height:30px;margin-left:-75px;background:var(--crema);opacity:.92;transform:rotate(-2deg);z-index:1}
+#stretch .main-card::before{background:var(--pink);transform:rotate(2deg)}
+#study .main-card::before{background:var(--mint)}
+#breathe .main-card::before{background:var(--sky);transform:rotate(1.5deg)}
+#chick .main-card::before,#ourchick .main-card::before{background:var(--pink)}
+.overlay .card>.pp{background:var(--card)}
 
 /* Speech bubble: outlined with an offset shadow */
-.bubble>.pp{background:#FFFDF6;border:3px solid #1E2230;border-radius:26px;box-shadow:6px 7px 0 rgba(30,34,48,.18)}
-.bubble.ask>.pp{background:#FCF0B8}
+.bubble>.pp{background:var(--bub);border:3px solid var(--ink);border-radius:26px;box-shadow:6px 7px 0 rgba(30,34,48,.18)}
+.bubble.ask>.pp{background:var(--note)}
 .bubble .tail{bottom:-24px}
-.bubble .tail path{fill:#FFFDF6;stroke:#1E2230;stroke-width:3;stroke-linejoin:round}
-.bubble.ask .tail path{fill:#FCF0B8}
+.bubble .tail path{fill:var(--bub);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.bubble.ask .tail path{fill:var(--note)}
 
 /* Top bar: mint tape date, outlined square buttons, dark close */
-.pill-date>.pp{background:#A8DCCB;border-radius:2px;box-shadow:none;transform:rotate(-2deg)}
-.iconbtn>.pp{background:#fff;border:3px solid #1E2230;border-radius:16px;box-shadow:none}
-#closeBtn>.pp{background:#1E2230}#closeBtn{color:#fff}
+.pill-date>.pp{background:var(--mint);border-radius:2px;box-shadow:none;transform:rotate(-2deg)}
+.iconbtn>.pp{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:none}
+#closeBtn>.pp{background:var(--ink)}#closeBtn{color:var(--card)}
 .topbar{right:auto;width:calc((var(--sw) - 56px) / var(--ui));transform:scale(var(--ui));transform-origin:0 0}
 
 /* Buttons: outlined pills, the main one is coral */
 .mode,.big,.chip-btn,.chip,.bubble .pill,.font-opt,.x,.swatch{box-shadow:none}
-.mode,.big,.chip-btn{background:#fff;border:3px solid #1E2230;border-radius:20px}
-.mode.primary,.big.primary,.big.accent,.chip-btn.done{background:#D33A40;border-color:#D33A40;color:#fff}
-.big.dark{background:#1E2230;border-color:#1E2230}
-.big.white{background:#fff}
-.chip-btn.soft{background:#FCF0B8}
-.chip,.bubble .pill{background:#fff;border:2.5px solid #1E2230}
-.chip.on,.bubble .pill.go{background:#D33A40;border-color:#D33A40;color:#fff}
-.x{border:2.5px solid #1E2230}
-.font-opt{border:2.5px solid #D9D5CB}
+.mode,.big,.chip-btn{background:var(--card);border:3px solid var(--ink);border-radius:20px}
+.mode.primary,.big.primary,.big.accent,.chip-btn.done{background:var(--coral);border-color:var(--coral);color:var(--onc)}
+.big.dark{background:var(--ink);border-color:var(--ink)}
+.big.white{background:var(--card)}
+.chip-btn.soft{background:var(--note)}
+.chip,.bubble .pill{background:var(--card);border:2.5px solid var(--ink)}
+.chip.on,.bubble .pill.go{background:var(--coral);border-color:var(--coral);color:var(--onc)}
+.x{border:2.5px solid var(--ink)}
+.font-opt{border:2.5px solid var(--edge2)}
 
 /* Insides */
-.clock .sec,.grow,.howto,#techDesc .what,.plus{color:#D33A40}
-.day{background:#fff;border:2.5px solid #D9D5CB;border-radius:12px}
-.day.done{background:#D33A40;border-color:#D33A40;color:#fff}
-.day.today{border-color:#1E2230}
-.inner,.stats>div{background:#F6F4EE;border-radius:12px}
-.count-box{background:#FCF0B8;border-radius:10px}
-.fig-box{background:#fff;border:2px solid #E2DED4;border-radius:10px}
-.feel-chip{background:#FCF0B8;border-radius:3px}
-.item{background:#fff;border:2.5px solid #E2DED4;border-radius:10px}
-.item.on{border-color:#D33A40}
-.bar{background:#ECE8DE}
-.dots i{background:#D9D5CB}
-.pv-row{border-bottom:1.5px dashed #D9D5CB}
-.rt-row select,.rt-row input,.rest-sel,input[type=time],input[type=color],#locCity,input#mins{border:2px solid #1E2230;background:#fff;border-radius:10px}
-.toast>.pp{background:#1E2230}.toast{color:#fff}
+.clock .sec,.grow,.howto,#techDesc .what,.plus{color:var(--coral)}
+.day{background:var(--card);border:2.5px solid var(--edge2);border-radius:12px}
+.day.done{background:var(--coral);border-color:var(--coral);color:var(--onc)}
+.day.today{border-color:var(--ink)}
+.inner,.stats>div{background:var(--paper);border-radius:12px}
+.count-box{background:var(--note);border-radius:10px}
+.fig-box{background:var(--card);border:2px solid var(--edge);border-radius:10px}
+.feel-chip{background:var(--note);border-radius:3px}
+.item{background:var(--card);border:2.5px solid var(--edge);border-radius:10px}
+.item.on{border-color:var(--coral)}
+.bar{background:var(--track)}
+.dots i{background:var(--edge2)}
+.pv-row{border-bottom:1.5px dashed var(--edge2)}
+.rt-row select,.rt-row input,.rest-sel,input[type=time],input[type=color],#locCity,input#mins{border:2px solid var(--ink);background:var(--card);border-radius:10px}
+.toast>.pp{background:var(--ink)}.toast{color:var(--card)}
 #sheetWrap,.overlay{background:rgba(30,34,48,.3)}
 
 /* Phone landscape: the stage is wider than 1280, so the content sits in the middle */
@@ -359,26 +368,52 @@ body.portrait #desk{top:calc(450px + var(--uix) + var(--ex) * .3)}
 
 /* Rewards v2: next outfit, wearing, closet tabs, seasonal, badges */
 #ocCard{gap:8px}
-.next-outfit{display:flex;gap:12px;align-items:center;background:#FCF0B8;border-radius:12px;padding:10px 14px}
-.no-icon{width:58px;height:58px;flex:none;background:#fff;border:2.5px solid #1E2230;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.next-outfit{display:flex;gap:12px;align-items:center;background:var(--note);border-radius:12px;padding:10px 14px}
+.no-icon{width:58px;height:58px;flex:none;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center}
 .no-icon svg{width:44px;height:44px;overflow:visible}
 .no-text{flex:1;display:flex;flex-direction:column;gap:2px}.no-text b{font-family:var(--fd);font-size:22px}.no-text span{font-weight:700;font-size:17px}
-.no-text small{font-size:13px;color:#5A5E6B;font-weight:600}
-.no-dots{display:flex;gap:4px;margin:4px 0 2px}.no-dots i{flex:1;height:9px;border-radius:5px;background:#E8DFC0}.no-dots i.on{background:var(--accent)}
+.no-text small{font-size:13px;color:var(--muted);font-weight:600}
+.no-dots{display:flex;gap:4px;margin:4px 0 2px}.no-dots i{flex:1;height:9px;border-radius:5px;background:var(--track)}.no-dots i.on{background:var(--accent)}
 .wear-row{display:flex;align-items:center;gap:10px}.wearing{display:flex;flex-wrap:wrap;gap:6px;flex:1}
-.wchip{display:inline-flex;align-items:center;gap:4px;border:2.5px solid #1E2230;border-radius:999px;background:#fff;padding:2px 10px 2px 4px;font-family:var(--fd);font-weight:600;font-size:16px;color:#1E2230}
+.wchip{display:inline-flex;align-items:center;gap:4px;border:2.5px solid var(--ink);border-radius:999px;background:var(--card);padding:2px 10px 2px 4px;font-family:var(--fd);font-weight:600;font-size:16px;color:var(--ink)}
 .wchip svg{width:26px;height:22px;overflow:visible}.wchip b{font-size:14px}
 .oc-tabs{display:flex;gap:6px;flex-wrap:wrap}.oc-tabs .chip{font-size:16px;padding:4px 12px}
-.oc-tabs .chip.sea{background:#E9F3FF;border-color:#5B8FC9;color:#2F5E94}.oc-tabs .chip.sea.on{background:#5B8FC9;border-color:#5B8FC9;color:#fff}
+.oc-tabs .chip.sea{background:#E9F3FF;border-color:#5B8FC9;color:#2F5E94}.oc-tabs .chip.sea.on{background:#5B8FC9;border-color:#5B8FC9;color:var(--card)}
 .oc-season{background:#EAF2FC;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:600}
 .closet{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
-.item svg{height:38px}.item small{font-size:12px;font-weight:700;color:#1E2230}
+.item svg{height:38px}.item small{font-size:12px;font-weight:700;color:var(--ink)}
 .item.sea{border-color:#BFD6EF}.item.sea.locked{opacity:.55}
 .badges{display:flex;gap:8px;justify-content:space-between}
 .badge{width:42px;height:42px;border-radius:50%;border:2.5px dashed #C9C2B2;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;font-size:15px;color:#B7AFA0}
-.badge.on{border:2.5px solid #1E2230;background:#F5D65E;color:#1E2230}
+.badge.on{border:2.5px solid var(--ink);background:var(--crema);color:var(--ink)}
 body.portrait .closet{grid-template-columns:repeat(6,minmax(0,1fr))}
 body.portrait #ocCard{max-height:none}
 #ocCard>*{flex-shrink:0}
 .closet.sea-grid{grid-template-columns:repeat(14,minmax(0,1fr));gap:5px}.closet.sea-grid .item svg{height:26px}.closet.sea-grid .item small{font-size:10px}
 body.portrait .closet.sea-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+
+/* Sticky note behind the chick (from the design board) */
+#sticky{position:absolute;left:110px;top:316px;width:364px;height:384px;background:var(--note);box-shadow:0 8px 18px rgba(30,34,48,.14);transform:rotate(-1.6deg);z-index:1;pointer-events:none}
+#sticky::before{content:"";position:absolute;left:50%;top:-18px;width:150px;height:36px;margin-left:-75px;background:var(--crema);opacity:.95;transform:rotate(3deg)}
+body[data-screen=game] #sticky{display:none}
+body.portrait #sticky{left:218px;top:calc(212px + var(--uix) + var(--ex) * .3)}
+/* Phone and tall tablet portrait Home: clock on top, chick on his note in the middle, buttons at the bottom */
+body.portrait[data-screen=home] #home .clock-card{top:calc(128px + var(--uix));transform:none}
+body.portrait[data-screen=home] .bubble{top:calc(620px + var(--uix) + var(--ex) * .32)}
+body.portrait[data-screen=home] #chickBtn{top:calc(720px + var(--uix) + var(--ex) * .32)}
+body.portrait[data-screen=home] #sticky{top:calc(600px + var(--uix) + var(--ex) * .32)}
+/* Siopao says hi for Brew's Cool where there's room */
+#sioPromo{display:none;position:absolute;right:40px;top:calc(var(--sh) - 200px);align-items:flex-end;gap:6px;z-index:2;text-decoration:none;color:var(--ink)}
+body.tall[data-screen=study] #sioPromo,body.tall[data-screen=breathe] #sioPromo{display:flex}
+#sioPromo img{width:170px;height:auto}
+.sio-bub{background:var(--bub);border:3px solid var(--ink);border-radius:24px;box-shadow:6px 7px 0 rgba(30,34,48,.18);padding:12px 18px;font-family:var(--fd);font-weight:600;font-size:24px;line-height:1.25;max-width:380px;margin-bottom:60px}
+.sio-bub b{display:inline-block;margin-top:8px;background:var(--coral);color:var(--onc);border-radius:999px;padding:4px 16px;font-size:20px}
+.about-sio{display:flex;gap:14px;align-items:center;background:var(--note);border-radius:14px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.about-sio img{width:74px;height:auto;flex:none}.about-sio span{font-weight:600}.about-sio b{font-family:var(--fd)}
+/* Theme swatches in Settings */
+.themes{display:flex;gap:10px;flex-wrap:wrap}
+.tswatch{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;font-family:var(--fd);font-weight:600;font-size:17px;color:var(--ink)}
+.tswatch i{width:70px;height:52px;border-radius:12px;border:2.5px solid var(--ink);position:relative;overflow:hidden;display:block}
+.tswatch i::before{content:"";position:absolute;left:8px;top:7px;width:36px;height:10px;background:var(--t2);transform:rotate(-4deg)}
+.tswatch i::after{content:"";position:absolute;left:8px;bottom:8px;width:24px;height:14px;border-radius:7px;background:var(--t3)}
+.tswatch.on i{border:3.5px solid var(--coral);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--coral)}

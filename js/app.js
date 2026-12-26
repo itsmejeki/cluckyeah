@@ -12,6 +12,7 @@ const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + '
 /* ---------- Saved data ---------- */
 const KEY = 'cluckyeah.v1';
 const defaults = {
+  theme: 'honey', themeAuto: true,
   log: [], routine: D.defaultRoutine.map(([n, s]) => ({ n, s })), rest: 10,
   wear: { head: null, face: null, neck: null, pin: null, bg: null },
   wx: null, bg: 'photos', font: 'Gaegu', h24: false, sound: true, remindAt: '10:00',
@@ -98,6 +99,7 @@ function fit() {
   const ui = Math.max(1, Math.min(portrait ? 1.6 : 1.8, 46 / (52 * sc)));   // top buttons stay at least ~46px on small screens
   r.setProperty('--scale', sc.toFixed(4)); r.setProperty('--sw', W + 'px'); r.setProperty('--sh', H + 'px');
   r.setProperty('--ex', (portrait ? H - 1280 : 0) + 'px'); r.setProperty('--exw', (portrait ? 0 : (W - 1280) / 2) + 'px');
+  document.body.classList.toggle('tall', portrait && H >= 1600);
   r.setProperty('--ui', ui.toFixed(3)); r.setProperty('--uix', Math.round((ui - 1) * 74) + 'px');
 }
 addEventListener('resize', fit); fit();
@@ -199,6 +201,16 @@ function setWx(pick) {
   save(); applyTheme(); buildWxChoices();
 }
 let themeKey = '';
+/* Color themes, same as Brew's Cool: Honey (our original), Pastel, Cinnamon, Midnight; "Match my phone" uses Midnight in dark mode. */
+const THEMES = [['honey', 'Honey', '#F6F4EE', '#F5D65E', '#D33A40'], ['pastel', 'Pastel', '#F7F4FA', '#D5C8F0', '#F3AFC2'], ['cinnamon', 'Cinnamon', '#F4EADC', '#DDA377', '#D67A58'], ['midnight', 'Midnight', '#2C2522', '#875F30', '#AE5640']];
+const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+function applyColors() {
+  const t = (S.themeAuto !== false && darkMQ.matches) ? 'midnight' : (S.theme || 'honey');
+  document.documentElement.dataset.theme = t;
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEMES.find(x => x[0] === t)[2]);
+}
+if (darkMQ.addEventListener) darkMQ.addEventListener('change', applyColors);
+const SIO_LINES = ['Coffee break? Log it in Brew’s Cool!', 'Psst! I’m Siopao from Brew’s Cool.', 'Study fuel! Fill your coffee passport.', 'After this, a nice cup?', 'Taste it. Log it. Collect it.'];
 function applyTheme() {
   const now = new Date(), h = now.getHours(), m = now.getMonth();
   const night = h >= 20 || h < 5, manual = manualWx(), live = liveKind();
@@ -230,7 +242,7 @@ function applyTheme() {
   $('#dim').classList.remove('on');
   document.body.classList.toggle('paper-sunset', !night && h >= 17);
   document.body.classList.toggle('paper-night', night);
-  const r = document.documentElement.style; r.setProperty('--ink', '#1E2230'); r.setProperty('--accent', '#D33A40');
+  applyColors();
   renderChick(true);
 }
 
@@ -419,7 +431,8 @@ function go(name) {
   if (name !== 'stretch') stopStretch(true);
   if (name !== 'study') stopStudy(true);
   if (name !== 'breathe') stopBreathe(true);
-  screen = name;
+  screen = name; document.body.dataset.screen = name;
+  if (name === 'study' || name === 'breathe') $('#sioLine').textContent = SIO_LINES[Math.floor(Math.random() * SIO_LINES.length)];
   if (game) endGame(true);
   for (const s of ['home', 'stretch', 'study', 'breathe', 'ourchick', 'game']) $('#' + s).hidden = s !== name;
   $('#desk').hidden = name !== 'study';
@@ -818,6 +831,8 @@ document.addEventListener('click', e => {
 
 /* ---------- Settings ---------- */
 function renderSettings() {
+  $('#themeChoices').innerHTML = THEMES.map(([k, n, p, t2, t3]) => `<button class="tswatch${(S.theme || 'honey') === k ? ' on' : ''}" data-theme-pick="${k}" aria-pressed="${(S.theme || 'honey') === k}"><i style="background:${p};--t2:${t2};--t3:${t3}"></i>${n}</button>`).join('');
+  $('#themeAuto').checked = S.themeAuto !== false;
   $('#bgChoices').innerHTML = `<button class="chip${S.bg === 'photos' ? ' on' : ''}" data-bg="photos">Photos</button>` +
     D.plainColors.map(([n, c]) => `<button class="swatch${S.bg === c ? ' on' : ''}" data-bg="${c}" style="background:${c}" aria-label="${n}"></button>`).join('');
   $('#fontChoices').innerHTML = D.fonts.map(f => `<button class="font-opt${S.font === f ? ' on' : ''}" data-font="${f}" style="font-family:'${f}';font-weight:${D.fontWeight[f]}"><b>${f}</b><span>2:47 · Cluck yeah!</span></button>`).join('');
@@ -906,6 +921,8 @@ $('#tourNext').addEventListener('click', () => { if (tourAt < TOUR.length - 1) s
 $('#tourBack').addEventListener('click', () => { if (tourAt > 0) showTour(tourAt - 1); });
 $('#tourSkip').addEventListener('click', endTour);
 $('#tourBtn').addEventListener('click', () => { $('#sheetWrap').hidden = true; showTour(0); });
+$('#themeChoices').addEventListener('click', e => { const b = e.target.closest('[data-theme-pick]'); if (!b) return; S.theme = b.dataset.themePick; save(); applyColors(); renderSettings(); if (S.themeAuto !== false && darkMQ.matches && S.theme !== 'midnight') toast('Your phone is in dark mode, so Midnight shows. Turn off “Match my phone” to use this one.', 4200); });
+$('#themeAuto').addEventListener('change', e => { S.themeAuto = e.target.checked; save(); applyColors(); });
 $('#aboutBtn').addEventListener('click', () => { $('#sheetWrap').hidden = true; $('#about').hidden = false; });
 $('#aboutDone').addEventListener('click', () => { $('#about').hidden = true; });
 $('#aboutTour').addEventListener('click', () => { $('#about').hidden = true; showTour(0); });

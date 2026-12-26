@@ -4,9 +4,8 @@
   "description": "A desk clock with a chick who helps you stretch, study and breathe.",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "display_override": [
-    "fullscreen",
     "standalone"
   ],
   "orientation": "any",

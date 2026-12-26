@@ -52,10 +52,17 @@ const stageFor = n => [...D.stages].reverse().find(s => n >= s.days);
 
 /* ---------- Screen size: one 1280x800 stage scaled to fit ---------- */
 function fit() {
-  const portrait = innerHeight > innerWidth;
+  const portrait = innerHeight > innerWidth, r = document.documentElement.style;
   document.body.classList.toggle('portrait', portrait);
-  const sc = portrait ? Math.min(innerWidth / 800, innerHeight / 1280) : Math.min(innerWidth / 1280, innerHeight / 800);
-  document.documentElement.style.setProperty('--scale', sc.toFixed(4));
+  // The stage stretches to the screen's shape, so tall phones and wide phones have no empty bands.
+  let W = 1280, H = 800;
+  if (portrait) { W = 800; H = Math.max(1280, Math.min(2000, Math.round(800 * innerHeight / innerWidth))); }
+  else W = Math.max(1280, Math.min(2200, Math.round(800 * innerWidth / innerHeight)));
+  const sc = Math.min(innerWidth / W, innerHeight / H);
+  const ui = Math.max(1, Math.min(portrait ? 1.6 : 1.8, 46 / (52 * sc)));   // top buttons stay at least ~46px on small screens
+  r.setProperty('--scale', sc.toFixed(4)); r.setProperty('--sw', W + 'px'); r.setProperty('--sh', H + 'px');
+  r.setProperty('--ex', (portrait ? H - 1280 : 0) + 'px'); r.setProperty('--exw', (portrait ? 0 : (W - 1280) / 2) + 'px');
+  r.setProperty('--ui', ui.toFixed(3)); r.setProperty('--uix', Math.round((ui - 1) * 74) + 'px');
 }
 addEventListener('resize', fit); fit();
 
@@ -172,20 +179,20 @@ function applyTheme() {
   $('#wxIcon').innerHTML = WX_ICON[shown]; $('#wxLabel').textContent = label;
   $('#wxBtn').setAttribute('aria-label', 'Weather: ' + $('#wxLabel').textContent);
   if (k === themeKey) return; themeKey = k;
-  const bgEl = $('#bg');
-  if (plain) { bgEl.style.backgroundImage = 'none'; bgEl.style.backgroundColor = S.bg; }
-  else { bgEl.style.backgroundColor = night ? '#221B55' : '#FFFDF7'; bgEl.style.backgroundImage = `url("assets/photos/${photo}.jpeg")`; }
-  const op = $('#opening'); if (op) op.style.backgroundImage = plain ? 'none' : `url("assets/photos/${photo}.jpeg")`;
-  $('#dim').classList.toggle('on', !plain && night && ['rainy', 'Stormy', 'winter'].includes(photo));
-  const P = { day: ['#0E3B2C', '#2F8A5F'], sunset: ['#5A1F2B', '#9C3355'], night: ['#221B55', '#4B3FA8'] }[pal];
-  const r = document.documentElement.style; r.setProperty('--ink', P[0]); r.setProperty('--accent', P[1]);
+  // Notebook style: paper only. The paper tints a little at sunset and at night.
+  const bgEl = $('#bg'); bgEl.style.backgroundImage = ''; bgEl.style.backgroundColor = '';
+  const op = $('#opening'); if (op) op.style.backgroundImage = 'none';
+  $('#dim').classList.remove('on');
+  document.body.classList.toggle('paper-sunset', !night && h >= 17);
+  document.body.classList.toggle('paper-night', night);
+  const r = document.documentElement.style; r.setProperty('--ink', '#1E2230'); r.setProperty('--accent', '#D33A40');
   renderChick(true);
 }
 
 /* ---------- Font (one app-wide setting) ---------- */
 function applyFont() {
   const r = document.documentElement.style;
-  r.setProperty('--font', `'${S.font}'`); r.setProperty('--fw', D.fontWeight[S.font] || 700);
+  r.setProperty('--font', "'Nunito'"); r.setProperty('--fw', 600);   // notebook style: Fredoka headings, Nunito body
 }
 
 /* ---------- The chick ---------- */
@@ -323,7 +330,7 @@ function refreshClock() {
   const hs = S.h24 ? pad(h) : String(h), digs = s => [...s].map(c => `<span class="d">${c}</span>`).join('');
   $('#clock').innerHTML = digs(hs) + '<span class="c">:</span>' + digs(pad(now.getMinutes())) +
     `<span class="c sec">:</span><span class="sec">${digs(pad(now.getSeconds()))}</span>` + (S.h24 ? '' : `<span class="ampm">${ampm}</span>`);
-  $('#dateText').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  $('#dateText').textContent = now.toLocaleDateString('en-US', document.body.classList.contains('portrait') ? { weekday: 'short', month: 'short', day: 'numeric' } : { weekday: 'long', month: 'long', day: 'numeric' });
   const sc = $('#srClock'); if (sc) sc.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: !S.h24 });
 }
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';

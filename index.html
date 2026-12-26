@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF1C9">
+<meta name="theme-color" content="#F6F4EE">
 <title>CluckYeah · stretch, study, breathe</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -172,9 +172,9 @@
     <div class="head-row"><h1>Settings</h1><button class="big primary small-btn" id="setDone">Done</button></div>
     <div class="sheet-grid">
       <div>
-        <div class="lbl">Background</div>
-        <div class="row wrap" id="bgChoices"></div>
-        <div class="row"><label class="lbl small" for="customColor">Custom color</label><input type="color" id="customColor" value="#FFF1C9"></div>
+        <div class="lbl" hidden>Background</div>
+        <div class="row wrap" id="bgChoices" hidden></div>
+        <div class="row" hidden><label class="lbl small" for="customColor">Custom color</label><input type="color" id="customColor" value="#FFF1C9"></div>
         <div class="lbl">Weather</div>
         <div class="row wrap" id="wxChoices2"></div>
         <div class="row wrap"><span class="lbl small">Weather location:</span><b id="locName">Westmont, IL</b><button class="chip" id="locHere">Use this tablet’s location</button></div>
@@ -183,8 +183,8 @@
         <div class="row"><label class="toggle"><input type="checkbox" id="h24"> 24-hour clock</label><label class="toggle"><input type="checkbox" id="sound" checked> Beeps</label><label class="toggle"><input type="checkbox" id="nudgeOn" checked> Chick nudges</label><button class="chip" id="testBeep">Test beep</button></div>
       </div>
       <div>
-        <div class="lbl">Font (every page and card)</div>
-        <div class="fonts" id="fontChoices"></div>
+        <div class="lbl" hidden>Font (every page and card)</div>
+        <div class="fonts" id="fontChoices" hidden></div>
         <div class="lbl">Battery saver</div>
         <div class="row wrap" id="saverChoices"></div>
         <div class="note">Stops the chick’s motion and lets the screen sleep.</div>

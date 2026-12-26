@@ -267,3 +267,92 @@ body.portrait .about-grid{grid-template-columns:1fr}
 .overlay .card>.pp{background:rgba(255,253,247,.97)}
 .next-fig{width:84px;height:52px}
 .next-fig{width:70px;height:62px}
+
+/* ================= Notebook style (Round 5) — matches itsmejeki.com =================
+   Paper #F6F4EE · ink #1E2230 · coral #D33A40 · sticky #FCF0B8 · tape #F5D65E · mint #A8DCCB · pink #F2A7A0 · blue #8FB4E3
+   Fredoka for headings and numbers, Nunito for body. The old sky design lives on the archive/sky-design-v1 branch. */
+:root{--ink:#1E2230;--accent:#D33A40;--accent-ink:#fff;--soft:#FCF0B8;--fd:'Fredoka','Nunito',sans-serif;--sw:1280px;--sh:800px;--ex:0px;--exw:0px;--ui:1;--uix:0px}
+html,body{background:#F6F4EE}
+body{font-family:'Nunito',system-ui,sans-serif;font-weight:600}
+#bg{background:#F6F4EE;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(143,180,227,.38) 31px 33px)}
+#bg::before{content:"";position:absolute;top:0;bottom:0;left:max(18px,3.4vw);width:2px;background:#E9A3A3}
+body.paper-sunset #bg{background-color:#F8EEE2}
+body.paper-night #bg{background-color:#E7E5EF}
+#opening{background:#F6F4EE}
+h1,.clock,.countdown,.sr-name,.mode,.big,.chip-btn,.pill-date,.op-name,.stats b,.lbl,.summary,.bubble,.tour-body h1,.day b,#wxLabel,.toast,.font-opt b{font-family:var(--fd)}
+h1,.clock,.countdown,.op-name,.stats b{font-weight:700}
+.mode,.big,.chip-btn,.lbl,.bubble,.pill-date,#wxLabel,.summary{font-weight:600}
+.note,.tip,.tour-text,.about-list,.about-small,.pv-row em{font-weight:500}
+
+/* Cards: white paper with a strip of washi tape */
+.card>.ps{display:none}
+.card>.pp{background:#fff;border-radius:8px;box-shadow:0 6px 16px rgba(30,34,48,.12)}
+.main-card::before{content:"";position:absolute;top:-15px;left:50%;width:150px;height:30px;margin-left:-75px;background:#F5D65E;opacity:.92;transform:rotate(-2deg);z-index:1}
+#stretch .main-card::before{background:#F2A7A0;transform:rotate(2deg)}
+#study .main-card::before{background:#A8DCCB}
+#breathe .main-card::before{background:#8FB4E3;transform:rotate(1.5deg)}
+#chick .main-card::before,#ourchick .main-card::before{background:#F2A7A0}
+.overlay .card>.pp{background:#fff}
+
+/* Speech bubble: outlined with an offset shadow */
+.bubble>.pp{background:#FFFDF6;border:3px solid #1E2230;border-radius:26px;box-shadow:6px 7px 0 rgba(30,34,48,.18)}
+.bubble.ask>.pp{background:#FCF0B8}
+.bubble .tail{bottom:-24px}
+.bubble .tail path{fill:#FFFDF6;stroke:#1E2230;stroke-width:3;stroke-linejoin:round}
+.bubble.ask .tail path{fill:#FCF0B8}
+
+/* Top bar: mint tape date, outlined square buttons, dark close */
+.pill-date>.pp{background:#A8DCCB;border-radius:2px;box-shadow:none;transform:rotate(-2deg)}
+.iconbtn>.pp{background:#fff;border:3px solid #1E2230;border-radius:16px;box-shadow:none}
+#closeBtn>.pp{background:#1E2230}#closeBtn{color:#fff}
+.topbar{right:auto;width:calc((var(--sw) - 56px) / var(--ui));transform:scale(var(--ui));transform-origin:0 0}
+
+/* Buttons: outlined pills, the main one is coral */
+.mode,.big,.chip-btn,.chip,.bubble .pill,.font-opt,.x,.swatch{box-shadow:none}
+.mode,.big,.chip-btn{background:#fff;border:3px solid #1E2230;border-radius:20px}
+.mode.primary,.big.primary,.big.accent,.chip-btn.done{background:#D33A40;border-color:#D33A40;color:#fff}
+.big.dark{background:#1E2230;border-color:#1E2230}
+.big.white{background:#fff}
+.chip-btn.soft{background:#FCF0B8}
+.chip,.bubble .pill{background:#fff;border:2.5px solid #1E2230}
+.chip.on,.bubble .pill.go{background:#D33A40;border-color:#D33A40;color:#fff}
+.x{border:2.5px solid #1E2230}
+.font-opt{border:2.5px solid #D9D5CB}
+
+/* Insides */
+.clock .sec,.grow,.howto,#techDesc .what,.plus{color:#D33A40}
+.day{background:#fff;border:2.5px solid #D9D5CB;border-radius:12px}
+.day.done{background:#D33A40;border-color:#D33A40;color:#fff}
+.day.today{border-color:#1E2230}
+.inner,.stats>div{background:#F6F4EE;border-radius:12px}
+.count-box{background:#FCF0B8;border-radius:10px}
+.fig-box{background:#fff;border:2px solid #E2DED4;border-radius:10px}
+.feel-chip{background:#FCF0B8;border-radius:3px}
+.item{background:#fff;border:2.5px solid #E2DED4;border-radius:10px}
+.item.on{border-color:#D33A40}
+.bar{background:#ECE8DE}
+.dots i{background:#D9D5CB}
+.pv-row{border-bottom:1.5px dashed #D9D5CB}
+.rt-row select,.rt-row input,.rest-sel,input[type=time],input[type=color],#locCity,input#mins{border:2px solid #1E2230;background:#fff;border-radius:10px}
+.toast>.pp{background:#1E2230}.toast{color:#fff}
+#sheetWrap,.overlay{background:rgba(30,34,48,.3)}
+
+/* Phone landscape: the stage is wider than 1280, so the content sits in the middle */
+#stage{width:var(--sw);height:var(--sh)}
+#stage>:not(.topbar){translate:var(--exw) 0}
+/* Phone portrait: the stage is taller than 1280, so the extra room is shared out */
+body.portrait #stage{width:var(--sw);height:var(--sh)}
+body.portrait .bubble{top:calc(130px + var(--uix) + var(--ex) * .22)}
+body.portrait #chickBtn{top:calc(230px + var(--uix) + var(--ex) * .22)}
+body.portrait #desk{top:calc(450px + var(--uix) + var(--ex) * .22)}
+body.portrait .main-card{top:calc(910px + var(--ex) * .55)}
+body.portrait #home .clock-card{top:calc(820px + var(--ex) * .5)}
+body.portrait .modes{top:calc(1150px + var(--ex) * .86)}
+.pill-date{white-space:nowrap}
+body.portrait .modes{top:calc(1150px + var(--ex) * .62);left:90px;width:620px}
+body.portrait .mode{height:84px;font-size:34px}
+body.portrait .mode svg{width:34px;height:34px}
+body.portrait .main-card{top:calc(910px + var(--ex) * .62)}
+body.portrait .bubble{top:calc(130px + var(--uix) + var(--ex) * .3)}
+body.portrait #chickBtn{top:calc(230px + var(--uix) + var(--ex) * .3)}
+body.portrait #desk{top:calc(450px + var(--uix) + var(--ex) * .3)}

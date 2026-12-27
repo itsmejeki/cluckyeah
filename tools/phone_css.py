@@ -24,20 +24,30 @@ a(f"{P} #topMenu button:active{{background:var(--note)}}")
 H = P + "[data-screen=home]"
 a(f"{P} #home .week,{P} #home .row.center,{P} #home .grow,{P} #home .summary{{display:none}}")
 a(f"{P} #home .date-tape{{left:{m(39)};top:{m(113)};font-size:{m(17)};padding:{m(7)} {m(16)};height:auto}}")
-a(f"{P} #home .clock{{left:{m(52)};top:{m(140)};font-size:{m(124)};letter-spacing:{m(-3)};align-items:flex-end}}")
+a(f"{P} #home .clock{{left:{m(52)};top:{m(140)};font-size:{m(124)};letter-spacing:{m(-3)};align-items:flex-end;background:var(--paper);padding:0 {m(6)};line-height:.92;border-radius:{m(6)}}}")
 a(f"{P} #home .clock.long{{font-size:{m(110)};top:{m(152)};left:{m(34)}}}")
 a(f"{P} #home .clock.long .sec,{P} #home .clock.long .c.sec{{font-size:.38em}}")
 a(f"{P} #home .clock .sec{{font-size:.46em}}")
 a(f"{P} #home .clock .c.sec{{font-size:.46em}}")
 a(f"{P} #home .clock .ampm{{position:absolute;right:{m(6)};top:{m(18)};margin:0;font-size:{m(26)};padding:{m(1)} {m(10)}}}")
-a(f"{P} #home .wx-line{{left:{m(57)};top:{m(276)};font-size:{m(20)};padding:{m(1)} {m(10)}}}")
+a(f"{P} #home .wx-line{{left:{m(57)};top:{m(254)};font-size:{m(20)};padding:{m(1)} {m(10)}}}")
 # Home note, bubble and chick share the room left between the weather line and the buttons (works for any phone height)
-a(f"{H} #sticky{{left:{m(62)};top:{md(358,.25)};width:{m(298)};height:{md(307,.5)};transform:rotate(-1.5deg)}}")
+# Home note, bubble and chick share the room between the weather line and the buttons (any phone height)
+a(f"{H} #sticky{{left:{m(58)};top:{md(318,.25)};width:{m(306)};height:{md(352,.5)};transform:rotate(-1.5deg)}}")
 a(f"{H} #sticky::before{{width:{m(121)};height:{m(34)};top:{m(-13)};margin-left:{m(-60)}}}")
-a(f"{H} .bubble{{left:{m(84)};top:{md(377,.25)};width:{m(254)};min-height:{m(80)};font-size:{m(20)};padding:{m(10)} {m(16)};border-radius:{m(18)}}}")
-a(f"{H} .bubble .tail{{left:50%;margin-left:{m(-10)};top:auto;bottom:{m(-14)};width:{m(22)};height:{m(16)};transform:none}}")
-# chick: 180 mock tall on the board, scaled with the note; kept centered on the note
-a(f"{H} #chickBtn{{left:calc({206*f:.1f}px - (180 + var(--d) * .5) * {f/2:.4f}px);top:{md(470,.25)};transform-origin:0 0;transform:scale(calc((180 + var(--d) * .5) * {f/330:.5f}))}}")
+a(f"{H} .bubble{{left:{m(84)};top:{md(338,.25)};width:{m(254)};min-height:{m(80)};font-size:{m(20)};line-height:1.25;padding:{m(12)} {m(18)}}}")
+# chick box (fits the rooster too) scales with the note, kept centered on it
+a(f"{H} #chickBtn{{left:calc({211*f:.1f}px - (205 + var(--d) * .5) * {f/2:.4f}px);top:{md(448,.25)};transform-origin:0 0;transform:scale(calc((205 + var(--d) * .5) * {f/330:.5f}))}}")
+# Speech bubble drawn like the board: thick outline, round corners, offset shadow, solid triangle tail
+a(f"{P} .bubble>.pp{{border-width:{m(3)};border-radius:{m(26)};box-shadow:{m(3)} {m(4)} 0 rgba(30,34,48,.18)}}")
+a(f"{P} .bubble .tail{{display:none}}")
+a(f"{P} .bubble::before,{P} .bubble::after{{content:'';position:absolute;z-index:1;clip-path:polygon(0 0,100% 0,50% 100%)}}")
+a(f"{P} .bubble::before{{left:calc(50% - {m(13)});top:100%;width:{m(26)};height:{m(19)};background:var(--ink)}}")
+a(f"{P} .bubble::after{{left:calc(50% - {m(12)});top:calc(100% - {m(3)});width:{m(24)};height:{m(17.5)};background:var(--bub)}}")
+a(f"{O} .bubble::before,{O} .bubble::after{{clip-path:polygon(100% 0,100% 100%,0 50%)}}")
+a(f"{O} .bubble::before{{left:{m(-19)};top:calc(50% - {m(13)});width:{m(19)};height:{m(26)}}}")
+a(f"{O} .bubble::after{{left:{m(-14.5)};top:calc(50% - {m(12)});width:{m(17.5)};height:{m(24)}}}")
+a(f"{P} #bubbleText{{position:relative;z-index:2;font-weight:600}}")
 a(f"{P} #home .modes{{left:{m(40)};top:auto;bottom:{m(-5)};width:{m(336)};height:{m(148)};display:grid;grid-template-columns:1fr 1fr;gap:{m(12)};flex-wrap:wrap}}")
 a(f"{P} #home .modes{{position:absolute;top:calc(var(--sh) - {m(171)})}}")
 a(f"{P} #home .mode{{height:{m(64)};font-size:{m(24)};border-radius:{m(22)};border-width:3px}}")
@@ -50,7 +60,6 @@ a(f"{O} #sticky::before{{width:{m(71)};height:{m(26)};top:{m(-10)};margin-left:{
 a(f"{O} #chickBtn{{left:{m(40)};top:{m(102)};transform-origin:0 0;transform:scale({120*f/330:.4f})}}")
 a(f"{P}[data-screen=study]:not(.srrun) #desk{{left:{m(40)};top:{m(150)};transform-origin:0 0;transform:scale({120*f/330:.4f})}}")
 a(f"{O} .bubble{{left:{m(173)};top:{m(108)};width:{m(200)};min-height:{m(47)};font-size:{m(17)};padding:{m(10)} {m(14)};border-radius:{m(18)}}}")
-a(f"{O} .bubble .tail{{left:{m(-15)};top:50%;bottom:auto;margin:0;width:{m(22)};height:{m(16)};transform:translateY(-50%) rotate(90deg)}}")
 # Cards: the app's card at zoom so its chips, labels and buttons come out the mockup's size
 Z = 1.45
 def card(sel, x, y, w):
@@ -131,7 +140,7 @@ a(f"{H} .bubble.len-m{{font-size:{17*f:.1f}px}}")
 a(f"{H} .bubble.len-l{{font-size:{15*f:.1f}px;line-height:1.12}}")
 a(f"{O} .bubble.len-m{{font-size:{15*f:.1f}px}}")
 a(f"{O} .bubble.len-l{{font-size:{13*f:.1f}px;line-height:1.12}}")
-a(f"{O} .bubble{{max-height:{80*f:.1f}px;overflow:hidden}}")
+a(f"{O} #bubbleText{{max-height:{58*f:.1f}px;overflow:hidden}}")
 # Short phones: Siopao still shows on the running screens, where there's room
 a(f"{P}.mshort[data-screen=study]:has(#studyRun:not([hidden])) #sioPromo,{P}.mshort[data-screen=breathe]:has(#breatheRun:not([hidden])) #sioPromo{{display:flex!important}}")
 # Home extras from the board: short weather, sparkles, "N today!" note
@@ -141,7 +150,7 @@ a(f"{P} #home .home-deco{{display:block;position:absolute;inset:0;pointer-events
 a(f"{P} #home .spark{{position:absolute;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}}")
 a(f"{P} #home .spark.s1{{left:{m(350)};top:{m(110)};width:{m(24)};height:{m(24)}}}")
 a(f"{P} #home .spark.s2{{left:{m(30)};top:{md(640,.75)};width:{m(20)};height:{m(20)}}}")
-a(f"{P} #home .today-n{{position:absolute;left:{m(250)};top:{md(660,.75)};font-family:'Patrick Hand',var(--fd);font-size:{m(19)};color:var(--ink);transform:rotate(-4deg)}}")
+a(f"{P} #home .today-n{{position:absolute;left:{m(250)};top:{md(662,.75)};font-family:'Patrick Hand',var(--fd);font-size:{m(19)};color:var(--ink);transform:rotate(-4deg)}}")
 # ---- Overlays (About, tour) fit the phone and scroll
 a(f"body.portrait .about-card,body.portrait .tour-card{{width:calc(92vw / var(--pz) * 1px * var(--pz));max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}}")
 a(f"body.portrait .about-card{{width:92vw;font-size:calc(15px * var(--pz));padding:calc(18px * var(--pz));gap:calc(10px * var(--pz))}}")

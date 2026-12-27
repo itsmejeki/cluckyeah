@@ -12,18 +12,26 @@ html body.tall.portrait.portrait.portrait.portrait #topMenu button{position:rela
 html body.tall.portrait.portrait.portrait.portrait #topMenu button:active{background:var(--note)}
 html body.tall.portrait.portrait.portrait.portrait #home .week,html body.tall.portrait.portrait.portrait.portrait #home .row.center,html body.tall.portrait.portrait.portrait.portrait #home .grow,html body.tall.portrait.portrait.portrait.portrait #home .summary{display:none}
 html body.tall.portrait.portrait.portrait.portrait #home .date-tape{left:75.7px;top:219.4px;font-size:33.0px;padding:13.6px 31.1px;height:auto}
-html body.tall.portrait.portrait.portrait.portrait #home .clock{left:101.0px;top:271.8px;font-size:240.8px;letter-spacing:-5.8px;align-items:flex-end}
+html body.tall.portrait.portrait.portrait.portrait #home .clock{left:101.0px;top:271.8px;font-size:240.8px;letter-spacing:-5.8px;align-items:flex-end;background:var(--paper);padding:0 11.7px;line-height:.92;border-radius:11.7px}
 html body.tall.portrait.portrait.portrait.portrait #home .clock.long{font-size:213.6px;top:295.1px;left:66.0px}
 html body.tall.portrait.portrait.portrait.portrait #home .clock.long .sec,html body.tall.portrait.portrait.portrait.portrait #home .clock.long .c.sec{font-size:.38em}
 html body.tall.portrait.portrait.portrait.portrait #home .clock .sec{font-size:.46em}
 html body.tall.portrait.portrait.portrait.portrait #home .clock .c.sec{font-size:.46em}
 html body.tall.portrait.portrait.portrait.portrait #home .clock .ampm{position:absolute;right:11.7px;top:35.0px;margin:0;font-size:50.5px;padding:1.9px 19.4px}
-html body.tall.portrait.portrait.portrait.portrait #home .wx-line{left:110.7px;top:535.9px;font-size:38.8px;padding:1.9px 19.4px}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=home] #sticky{left:120.4px;top:calc(695.1px + var(--d) * 0.485px);width:578.6px;height:calc(596.1px + var(--d) * 0.971px);transform:rotate(-1.5deg)}
+html body.tall.portrait.portrait.portrait.portrait #home .wx-line{left:110.7px;top:493.2px;font-size:38.8px;padding:1.9px 19.4px}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=home] #sticky{left:112.6px;top:calc(617.5px + var(--d) * 0.485px);width:594.2px;height:calc(683.5px + var(--d) * 0.971px);transform:rotate(-1.5deg)}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=home] #sticky::before{width:235.0px;height:66.0px;top:-25.2px;margin-left:-116.5px}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble{left:163.1px;top:calc(732.0px + var(--d) * 0.485px);width:493.2px;min-height:155.3px;font-size:38.8px;padding:19.4px 31.1px;border-radius:35.0px}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble .tail{left:50%;margin-left:-19.4px;top:auto;bottom:-27.2px;width:42.7px;height:31.1px;transform:none}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=home] #chickBtn{left:calc(400.0px - (180 + var(--d) * .5) * 0.9709px);top:calc(912.6px + var(--d) * 0.485px);transform-origin:0 0;transform:scale(calc((180 + var(--d) * .5) * 0.00588))}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble{left:163.1px;top:calc(656.3px + var(--d) * 0.485px);width:493.2px;min-height:155.3px;font-size:38.8px;line-height:1.25;padding:23.3px 35.0px}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=home] #chickBtn{left:calc(409.7px - (205 + var(--d) * .5) * 0.9709px);top:calc(869.9px + var(--d) * 0.485px);transform-origin:0 0;transform:scale(calc((205 + var(--d) * .5) * 0.00588))}
+html body.tall.portrait.portrait.portrait.portrait .bubble>.pp{border-width:5.8px;border-radius:50.5px;box-shadow:5.8px 7.8px 0 rgba(30,34,48,.18)}
+html body.tall.portrait.portrait.portrait.portrait .bubble .tail{display:none}
+html body.tall.portrait.portrait.portrait.portrait .bubble::before,html body.tall.portrait.portrait.portrait.portrait .bubble::after{content:'';position:absolute;z-index:1;clip-path:polygon(0 0,100% 0,50% 100%)}
+html body.tall.portrait.portrait.portrait.portrait .bubble::before{left:calc(50% - 25.2px);top:100%;width:50.5px;height:36.9px;background:var(--ink)}
+html body.tall.portrait.portrait.portrait.portrait .bubble::after{left:calc(50% - 23.3px);top:calc(100% - 5.8px);width:46.6px;height:34.0px;background:var(--bub)}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble::before,html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble::after{clip-path:polygon(100% 0,100% 100%,0 50%)}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble::before{left:-36.9px;top:calc(50% - 25.2px);width:36.9px;height:50.5px}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble::after{left:-28.2px;top:calc(50% - 23.3px);width:34.0px;height:46.6px}
+html body.tall.portrait.portrait.portrait.portrait #bubbleText{position:relative;z-index:2;font-weight:600}
 html body.tall.portrait.portrait.portrait.portrait #home .modes{left:77.7px;top:auto;bottom:-9.7px;width:652.4px;height:287.4px;display:grid;grid-template-columns:1fr 1fr;gap:23.3px;flex-wrap:wrap}
 html body.tall.portrait.portrait.portrait.portrait #home .modes{position:absolute;top:calc(var(--sh) - 332.0px)}
 html body.tall.portrait.portrait.portrait.portrait #home .mode{height:124.3px;font-size:46.6px;border-radius:42.7px;border-width:3px}
@@ -35,7 +43,6 @@ html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([
 html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) #chickBtn{left:77.7px;top:198.1px;transform-origin:0 0;transform:scale(0.7061)}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:not(.srrun) #desk{left:77.7px;top:291.3px;transform-origin:0 0;transform:scale(0.7061)}
 html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble{left:335.9px;top:209.7px;width:388.3px;min-height:91.3px;font-size:33.0px;padding:19.4px 27.2px;border-radius:35.0px}
-html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble .tail{left:-29.1px;top:50%;bottom:auto;margin:0;width:42.7px;height:31.1px;transform:translateY(-50%) rotate(90deg)}
 html body.tall.portrait.portrait.portrait.portrait #studySetup{zoom:1.45;left:48.2px;top:318.7px;width:455.3px;right:auto;bottom:auto;transform:none;max-height:none;height:auto}
 html body.tall.portrait.portrait.portrait.portrait #studyRun{zoom:1.45;left:48.2px;top:332.1px;width:455.3px;right:auto;bottom:auto;transform:none;max-height:none;height:auto}
 html body.tall.portrait.portrait.portrait.portrait #studyDone{zoom:1.45;left:48.2px;top:332.1px;width:455.3px;right:auto;bottom:auto;transform:none;max-height:none;height:auto}
@@ -108,7 +115,7 @@ html body.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble.len
 html body.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble.len-l{font-size:29.1px;line-height:1.12}
 html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble.len-m{font-size:29.1px}
 html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble.len-l{font-size:25.2px;line-height:1.12}
-html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble{max-height:155.3px;overflow:hidden}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) #bubbleText{max-height:112.6px;overflow:hidden}
 html body.tall.portrait.portrait.portrait.portrait.mshort[data-screen=study]:has(#studyRun:not([hidden])) #sioPromo,html body.tall.portrait.portrait.portrait.portrait.mshort[data-screen=breathe]:has(#breatheRun:not([hidden])) #sioPromo{display:flex!important}
 html body.tall.portrait.portrait.portrait.portrait #home .wx-full{display:none}
 html body.tall.portrait.portrait.portrait.portrait #home .wx-short{display:inline}
@@ -116,7 +123,7 @@ html body.tall.portrait.portrait.portrait.portrait #home .home-deco{display:bloc
 html body.tall.portrait.portrait.portrait.portrait #home .spark{position:absolute;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 html body.tall.portrait.portrait.portrait.portrait #home .spark.s1{left:679.6px;top:213.6px;width:46.6px;height:46.6px}
 html body.tall.portrait.portrait.portrait.portrait #home .spark.s2{left:58.3px;top:calc(1242.7px + var(--d) * 1.456px);width:38.8px;height:38.8px}
-html body.tall.portrait.portrait.portrait.portrait #home .today-n{position:absolute;left:485.4px;top:calc(1281.6px + var(--d) * 1.456px);font-family:'Patrick Hand',var(--fd);font-size:36.9px;color:var(--ink);transform:rotate(-4deg)}
+html body.tall.portrait.portrait.portrait.portrait #home .today-n{position:absolute;left:485.4px;top:calc(1285.4px + var(--d) * 1.456px);font-family:'Patrick Hand',var(--fd);font-size:36.9px;color:var(--ink);transform:rotate(-4deg)}
 body.portrait .about-card,body.portrait .tour-card{width:calc(92vw / var(--pz) * 1px * var(--pz));max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body.portrait .about-card{width:92vw;font-size:calc(15px * var(--pz));padding:calc(18px * var(--pz));gap:calc(10px * var(--pz))}
 body.portrait .about-card h1{font-size:calc(28px * var(--pz))}

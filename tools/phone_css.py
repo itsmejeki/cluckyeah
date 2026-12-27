@@ -24,7 +24,7 @@ a(f"{P} #topMenu button:active{{background:var(--note)}}")
 H = P + "[data-screen=home]"
 a(f"{P} #home .week,{P} #home .row.center,{P} #home .grow,{P} #home .summary{{display:none}}")
 a(f"{P} #home .date-tape{{left:{m(39)};top:{m(113)};font-size:{m(17)};padding:{m(7)} {m(16)};height:auto}}")
-a(f"{P} #home .clock{{left:{m(52)};top:{m(140)};font-size:{m(124)};letter-spacing:{m(-3)};align-items:flex-end;background:var(--paper);padding:0 {m(6)};line-height:.92;border-radius:{m(6)}}}")
+a(f"{P} #home .clock{{left:{m(52)};top:{m(140)};font-size:{m(124)};letter-spacing:{m(-3)};align-items:flex-end;background:none;padding:0;line-height:.92}}")
 a(f"{P} #home .clock.long{{font-size:{m(110)};top:{m(152)};left:{m(34)}}}")
 a(f"{P} #home .clock.long .sec,{P} #home .clock.long .c.sec{{font-size:.38em}}")
 a(f"{P} #home .clock .sec{{font-size:.46em}}")

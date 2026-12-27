@@ -1011,3 +1011,7 @@ applyFont(); applyTheme(); refreshClock();
 { const g = new URLSearchParams(location.search).get('go'); go(['stretch', 'study', 'breathe'].includes(g) ? g : 'home'); }
 opening(); fetchWeather(); updatePower();
 })();
+
+// Screen size readout in About, so the board's phone mockups can use the exact size of the user's phone
+function showScreenInfo(){ const e=document.getElementById('screenInfo'); if(e) e.textContent='Screen: '+innerWidth+' × '+innerHeight+' · zoom '+(devicePixelRatio||1).toFixed(2)+(document.body.classList.contains('tall')?' · tall layout':''); }
+addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?.addEventListener('click', ()=>setTimeout(showScreenInfo,50)); showScreenInfo();

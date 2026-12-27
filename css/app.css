@@ -650,3 +650,14 @@ body.phone #fsBtn,body.phone #topMenu [data-m=fs]{display:none}
 
 .wx-short,.home-deco{display:none}
 @font-face{font-family:"Patrick Hand";src:url(../fonts/patrick-hand-latin-400-normal.woff2) format("woff2");font-display:swap}
+/* Choice chips as dropdown menus on phones (tablet keeps the chips) */
+.chip-menu{display:none}
+body.phone .chips-as-menu>.chip,body.phone .chips-as-menu>button,body.phone #quickLens.chips-as-menu{display:none!important}
+body.phone .chips-as-menu{flex-wrap:wrap}
+body.phone .chips-as-menu>.lbl{flex-basis:100%}
+body.phone .chip-menu{display:block;width:100%;margin:2px 0 6px}
+body.phone .own-menu{display:none!important}
+body.phone .own-menu.show{display:inline-flex!important;margin-top:4px}
+body.phone .chip-menu{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:44px}
+body.phone .main-card .chip-menu{font-size:21px}
+body.phone #daySel{font:inherit;font-size:21px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:44px;flex:1 1 100%}

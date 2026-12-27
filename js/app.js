@@ -453,12 +453,12 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-go]'
 /* ---------- STRETCH ---------- */
 let srRun = null, preview = null;
 function showStretch(part) { document.body.classList.toggle('srrun', part === 'run'); $('#stretchSetup').hidden = part !== 'setup'; $('#stretchRun').hidden = part !== 'run'; $('#stretchDone').hidden = part !== 'done'; if (part === 'setup') renderRoutineBox(); }
-$('#dayChips').innerHTML = Object.keys(D.routines).map(n => `<button class="chip" data-day="${esc(n)}">${esc(n)}</button>`).join('');
-$('#dayChips').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b) return; preview = preview === b.dataset.day ? null : b.dataset.day; renderRoutineBox(); });
+$('#daySel').innerHTML = '<option value="">Pick one…</option>' + Object.keys(D.routines).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+$('#daySel').addEventListener('change', e => { preview = e.target.value || null; renderRoutineBox(); });
 const LENS = [15, 30, 45, 60, 75, 90, 105, 120], RESTS = [0, 5, 10, 15, 20, 25, 30];
 const secLabel = s => s < 60 ? s + 's' : (s % 60 ? (s / 60).toFixed(2).replace(/0$/, '').replace('.00', '') + ' min' : s / 60 + ' min');
 function renderRoutineBox() {
-  $$('#dayChips .chip').forEach(c => c.classList.toggle('on', c.dataset.day === preview));
+  $('#daySel').value = preview || '';
   const box = $('#routineBox');
   if (preview) {
     const list = D.routines[preview];
@@ -1042,3 +1042,41 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
   document.addEventListener('click', e=>{ if(!m.hidden && !m.contains(e.target) && e.target!==btn) shut(); });
 })();
 
+
+// Phone: groups of choice chips show as dropdown menus (the chips stay in the page, hidden, and still do the work)
+(function () {
+  const groups = [
+    ['#stretchSetup .row:has(>[data-quick])', 'Pick a time…', true],
+    ['#kindChips'], ['#quickLens', null, false, '#ownLen'], ['#breakChips'],
+    ['#techChips'], ['#lenChips'], ['#wxChoices2'], ['#saverChoices']
+  ];
+  const label = c => (c.querySelector('span:not(.ico)') || c).textContent.replace(/\s+/g, ' ').trim() || c.textContent.trim();
+  groups.forEach(([sel, placeholder, oneShot, own]) => {
+    const box = document.querySelector(sel); if (!box) return;
+    box.classList.add('chips-as-menu');
+    const s = document.createElement('select'); s.className = 'rest-sel chip-menu';
+    const lbl = box.querySelector('.lbl'); s.setAttribute('aria-label', lbl ? lbl.textContent : 'Choose');
+    box.insertAdjacentElement('afterend', s);
+    const ownEl = own && document.querySelector(own);
+    if (ownEl) { s.insertAdjacentElement('afterend', ownEl); ownEl.classList.add('own-menu'); }
+    let chips = [];
+    const build = () => {
+      chips = [...box.querySelectorAll('button.chip, .chip:not(.own)')];
+      const on = chips.findIndex(c => c.classList.contains('on'));
+      const ownOn = ownEl && ownEl.classList.contains('on');
+      s.innerHTML = (placeholder ? `<option value="" disabled>${placeholder}</option>` : '') +
+        chips.map((c, i) => `<option value="${i}">${label(c).replace(/[<&]/g, '')}</option>`).join('') +
+        (ownEl ? '<option value="own">Own length…</option>' : '');
+      s.value = ownOn ? 'own' : on >= 0 ? String(on) : (placeholder ? '' : '0');
+      if (ownEl) ownEl.classList.toggle('show', !!ownOn);
+    };
+    s.addEventListener('change', () => {
+      if (s.value === 'own') { ownEl.classList.add('on', 'show'); const i = ownEl.querySelector('input'); i && i.focus(); return; }
+      const c = chips[+s.value]; if (c) c.click();
+      if (oneShot) setTimeout(() => { s.value = ''; }, 300);
+    });
+    new MutationObserver(build).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    if (ownEl) new MutationObserver(build).observe(ownEl, { attributes: true, attributeFilter: ['class'] });
+    build();
+  });
+})();

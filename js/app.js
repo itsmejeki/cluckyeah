@@ -1048,7 +1048,7 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
   const groups = [
     ['#stretchSetup .row:has(>[data-quick])', 'Pick a time…', true],
     ['#kindChips'], ['#quickLens', null, false, '#ownLen'], ['#breakChips'],
-    ['#techChips'], ['#lenChips'], ['#wxChoices2'], ['#saverChoices']
+    ['#techChips'], ['#lenChips'], ['#wxChoices2'], ['#saverChoices'], ['#ocTabs']
   ];
   const label = c => (c.querySelector('span:not(.ico)') || c).textContent.replace(/\s+/g, ' ').trim() || c.textContent.trim();
   groups.forEach(([sel, placeholder, oneShot, own]) => {

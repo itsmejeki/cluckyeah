@@ -632,3 +632,8 @@ body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun)[data-scree
 #stretchSetup .row:has(>[data-quick]){flex-wrap:wrap}
 #stretchSetup .row:has(>[data-quick])>.lbl{flex-basis:100%}
 #stretchSetup .head-row .note{white-space:nowrap}
+
+/* Question bubbles stay white like the board (yellow vanished on the sticky note) */
+.bubble.ask>.pp{background:var(--bub)}
+/* Phones: no Full screen (the phone's bars always show); tablets keep it */
+body.phone #fsBtn,body.phone #topMenu [data-m=fs]{display:none}

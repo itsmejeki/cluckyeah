@@ -103,6 +103,12 @@ html body.tall.portrait.portrait.portrait.portrait #stretchSetup .chip{font-size
 html body.tall.portrait.portrait.portrait.portrait #stretchSetup h1{font-size:40.2px}
 html body.tall.portrait.portrait.portrait.portrait #stretchSetup .head-row .note{font-size:17.4px}
 html body.tall.portrait.portrait.portrait.portrait #stretchSetup .head-row{align-items:baseline;justify-content:space-between}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble.len-m{font-size:33.0px}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble.len-l{font-size:29.1px;line-height:1.12}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble.len-m{font-size:29.1px}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble.len-l{font-size:25.2px;line-height:1.12}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble{max-height:155.3px;overflow:hidden}
+html body.tall.portrait.portrait.portrait.portrait.mshort[data-screen=study]:has(#studyRun:not([hidden])) #sioPromo,html body.tall.portrait.portrait.portrait.portrait.mshort[data-screen=breathe]:has(#breatheRun:not([hidden])) #sioPromo{display:flex!important}
 body.portrait .about-card,body.portrait .tour-card{width:calc(92vw / var(--pz) * 1px * var(--pz));max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body.portrait .about-card{width:92vw;font-size:calc(15px * var(--pz));padding:calc(18px * var(--pz));gap:calc(10px * var(--pz))}
 body.portrait .about-card h1{font-size:calc(28px * var(--pz))}

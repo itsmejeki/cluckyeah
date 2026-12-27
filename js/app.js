@@ -91,7 +91,7 @@ const stageFor = n => [...D.stages].reverse().find(s => n >= s.days);
 function fit() {
   const portrait = innerHeight > innerWidth, r = document.documentElement.style;
   const vh = innerHeight;   // fill the real screen (the app's bars now stay put, so no need to plan for them)
-  document.body.classList.toggle('portrait', portrait);
+  document.body.classList.toggle('portrait', portrait); document.body.classList.toggle('phone', Math.min(window.screen.width, window.screen.height) < 600);
   // The stage stretches to the screen's shape, so tall phones and wide phones have no empty bands.
   let W = 1280, H = 800;
   if (portrait) { W = 800; H = Math.max(1280, Math.min(2000, Math.round(800 * vh / innerWidth))); }
@@ -308,7 +308,8 @@ $('#chickBtn').addEventListener('click', () => {
 
 /* ---------- Speech bubble and puns ---------- */
 let askShowing = false, punTimer = 0;
-const bubble = (t, ask = false) => { $('#bubbleText').textContent = t; $('#bubble').classList.toggle('ask', ask); };
+const bubble = (t, ask = false) => { $('#bubbleText').textContent = t; fitBubble(); $('#bubble').classList.toggle('ask', ask); };
+function fitBubble() { const n = $('#bubbleText').textContent.length, b = $('#bubble'); b.classList.toggle('len-m', n > 30 && n <= 52); b.classList.toggle('len-l', n > 52); }
 function randomPun() { return D.puns[Math.floor(Math.random() * D.puns.length)]; }
 function punTick() {
   if (askShowing || nudgeShowing || brRun) return;
@@ -362,7 +363,7 @@ function checkNudge() {
 function showNudge() {
   const [line, kind] = nextLine();
   nudgeShowing = true; planNudge();
-  $('#bubbleText').textContent = line; $('#bubble').classList.add('ask', 'nudge');
+  $('#bubbleText').textContent = line; fitBubble(); $('#bubble').classList.add('ask', 'nudge');
   const go1 = $('#nuGo');
   go1.hidden = kind === 't'; go1.textContent = kind === 'b' ? 'Breathe now' : 'Stretch now'; go1.dataset.to = kind === 'b' ? 'breathe' : 'stretch';
   $('#nuLater').textContent = kind === 't' ? 'Thanks!' : 'Later';

@@ -124,6 +124,14 @@ a(f"{P} #stretchSetup .chip{{font-size:{14.5*f/Z:.1f}px;min-height:{30*f/Z:.1f}p
 a(f"{P} #stretchSetup h1{{font-size:{30*f/Z:.1f}px}}")
 a(f"{P} #stretchSetup .head-row .note{{font-size:{13*f/Z:.1f}px}}")
 a(f"{P} #stretchSetup .head-row{{align-items:baseline;justify-content:space-between}}")
+# Long chick lines get smaller type so the bubble keeps its size
+a(f"{H} .bubble.len-m{{font-size:{17*f:.1f}px}}")
+a(f"{H} .bubble.len-l{{font-size:{15*f:.1f}px;line-height:1.12}}")
+a(f"{O} .bubble.len-m{{font-size:{15*f:.1f}px}}")
+a(f"{O} .bubble.len-l{{font-size:{13*f:.1f}px;line-height:1.12}}")
+a(f"{O} .bubble{{max-height:{80*f:.1f}px;overflow:hidden}}")
+# Short phones: Siopao still shows on the running screens, where there's room
+a(f"{P}.mshort[data-screen=study]:has(#studyRun:not([hidden])) #sioPromo,{P}.mshort[data-screen=breathe]:has(#breatheRun:not([hidden])) #sioPromo{{display:flex!important}}")
 # ---- Overlays (About, tour) fit the phone and scroll
 a(f"body.portrait .about-card,body.portrait .tour-card{{width:calc(92vw / var(--pz) * 1px * var(--pz));max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}}")
 a(f"body.portrait .about-card{{width:92vw;font-size:calc(15px * var(--pz));padding:calc(18px * var(--pz));gap:calc(10px * var(--pz))}}")

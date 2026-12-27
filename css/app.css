@@ -593,3 +593,10 @@ body.portrait #home .week{top:calc(572px + var(--uix))}
 body.tall.portrait[data-screen=home] #sticky{top:calc(730px + var(--uix) + var(--ex) * .03);height:calc(var(--ex) * .97 + 140px - var(--uix))}
 body.tall.portrait[data-screen=home] .bubble{top:calc(780px + var(--uix) + var(--ex) * .03)}
 body.tall.portrait[data-screen=home] #chickBtn{top:calc(910px + var(--uix) + var(--ex) * .14)}
+/* S24 Ultra and other phones with the system bars showing: size the chick and notes to the room */
+body.tall.portrait[data-screen=home] #sticky{height:calc(380px - var(--uix) + var(--ex) * .59)}
+body.tall.portrait[data-screen=home] #chickBtn{top:calc(895px + var(--uix) + var(--ex) * .03);transform:scale(calc(.8 + var(--exn) * .25))}
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun) #sticky{height:calc(260px + var(--ex) * .4)}
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun) #chickBtn{transform:scale(calc(.75 + var(--exn) * .2))}
+body.tall[data-screen=study] #desk{transform:scale(calc(.75 + var(--exn) * .2))}
+body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun)[data-screen=study] .main-card,body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun)[data-screen=breathe] .main-card{bottom:calc(240px + var(--exn) * 50px)}

@@ -98,8 +98,8 @@ function fit() {
   const sc = Math.min(innerWidth / W, innerHeight / H);
   const ui = Math.max(1, Math.min(portrait ? 1.6 : 1.8, 46 / (52 * sc)));   // top buttons stay at least ~46px on small screens
   r.setProperty('--scale', sc.toFixed(4)); r.setProperty('--sw', W + 'px'); r.setProperty('--sh', H + 'px');
-  r.setProperty('--ex', (portrait ? H - 1280 : 0) + 'px'); r.setProperty('--exw', (portrait ? 0 : (W - 1280) / 2) + 'px');
-  document.body.classList.toggle('tall', portrait && H >= 1600);
+  r.setProperty('--ex', (portrait ? H - 1280 : 0) + 'px'); r.setProperty('--exn', (portrait ? Math.max(0, H - 1280) / 500 : 0).toFixed(3)); r.setProperty('--exw', (portrait ? 0 : (W - 1280) / 2) + 'px');
+  document.body.classList.toggle('tall', portrait && H >= 1450);
   r.setProperty('--ui', ui.toFixed(3)); r.setProperty('--uix', Math.round((ui - 1) * 74) + 'px');
 }
 addEventListener('resize', fit); fit();

@@ -240,7 +240,7 @@ function applyTheme() {
   if (k === themeKey) return; themeKey = k;
   // Notebook style: paper only. The paper tints a little at sunset and at night.
   const bgEl = $('#bg'); bgEl.style.backgroundImage = ''; bgEl.style.backgroundColor = '';
-  const op = $('#opening'); if (op) op.style.backgroundImage = 'none';
+  // (the opening keeps its lined paper)
   $('#dim').classList.remove('on');
   document.body.classList.toggle('paper-sunset', !night && h >= 17);
   document.body.classList.toggle('paper-night', night);

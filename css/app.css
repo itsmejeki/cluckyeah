@@ -637,3 +637,13 @@ body.tall:not([data-screen=home]):not([data-screen=game]):not(.srrun)[data-scree
 .bubble.ask>.pp{background:var(--bub)}
 /* Phones: no Full screen (the phone's bars always show); tablets keep it */
 body.phone #fsBtn,body.phone #topMenu [data-m=fs]{display:none}
+
+/* Opening matches the app: lined paper, red margin, chick on a taped sticky note, title sized to the screen */
+#opening{background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 33px);gap:clamp(18px,4vh,36px)}
+#opening::before{content:"";position:absolute;top:0;bottom:0;left:max(18px,3.4vw);width:2px;background:var(--margin)}
+.op-title{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;padding:0 24px;max-width:100%}
+.op-name{font-family:var(--fd);font-weight:700;color:var(--ink);font-size:clamp(44px,12vw,96px);line-height:1;letter-spacing:-.5px;white-space:nowrap}
+.op-tag{font-weight:700;color:var(--ink);font-size:clamp(15px,4.2vw,28px);background:var(--mint);padding:4px 14px;transform:rotate(-1.5deg);white-space:nowrap}
+.op-note{position:relative;width:min(72vw,360px);aspect-ratio:1/1.02;background:var(--note);box-shadow:0 8px 18px rgba(30,34,48,.14);transform:rotate(-1.6deg);display:flex;align-items:center;justify-content:center}
+.op-note::before{content:"";position:absolute;left:50%;top:-16px;width:42%;height:34px;margin-left:-21%;background:var(--crema);opacity:.95;transform:rotate(3deg)}
+.op-note #opChick{width:72%;height:72%}

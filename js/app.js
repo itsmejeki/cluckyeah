@@ -100,7 +100,7 @@ function fit() {
   r.setProperty('--scale', sc.toFixed(4)); r.setProperty('--sw', W + 'px'); r.setProperty('--sh', H + 'px');
   r.setProperty('--ex', (portrait ? H - 1280 : 0) + 'px'); r.setProperty('--exn', (portrait ? Math.max(0, H - 1280) / 500 : 0).toFixed(3)); r.setProperty('--exw', (portrait ? 0 : (W - 1280) / 2) + 'px');
   document.body.classList.toggle('tall', portrait && H >= 1450);
-  r.setProperty('--ui', ui.toFixed(3)); r.setProperty('--uix', Math.round((ui - 1) * 74) + 'px');
+  r.setProperty('--ui', ui.toFixed(3)); r.setProperty('--d', portrait ? Math.round(412 * H / 800 - 887) : 0); r.setProperty('--pz', (innerWidth / 412).toFixed(4)); document.body.classList.toggle('mshort', portrait && 412 * H / 800 < 860); r.setProperty('--uix', Math.round((ui - 1) * 74) + 'px');
 }
 addEventListener('resize', fit); fit();
 
@@ -386,7 +386,7 @@ function refreshClock() {
   let h = now.getHours(); const ampm = h >= 12 ? 'PM' : 'AM';
   if (!S.h24) { h = h % 12 || 12; }
   const hs = S.h24 ? pad(h) : String(h), digs = s => [...s].map(c => `<span class="d">${c}</span>`).join('');
-  $('#clock').innerHTML = digs(hs) + '<span class="c">:</span>' + digs(pad(now.getMinutes())) +
+  $('#clock').classList.toggle('long', hs.length > 1); $('#clock').innerHTML = digs(hs) + '<span class="c">:</span>' + digs(pad(now.getMinutes())) +
     `<span class="c sec">:</span><span class="sec">${digs(pad(now.getSeconds()))}</span>` + (S.h24 ? '' : `<span class="ampm">${ampm}</span>`);
   $('#dateText').textContent = now.toLocaleDateString('en-US', document.body.classList.contains('portrait') ? { weekday: 'short', month: 'short', day: 'numeric' } : { weekday: 'long', month: 'short', day: 'numeric' }).replace(',', ' ·').toUpperCase();
   const sc = $('#srClock'); if (sc) sc.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: !S.h24 });
@@ -1015,3 +1015,12 @@ opening(); fetchWeather(); updatePower();
 // Screen size readout in About, so the board's phone mockups can use the exact size of the user's phone
 function showScreenInfo(){ const e=document.getElementById('screenInfo'); if(e) e.textContent='Screen: '+innerWidth+' × '+innerHeight+' · zoom '+(devicePixelRatio||1).toFixed(2)+(document.body.classList.contains('tall')?' · tall layout':''); }
 addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?.addEventListener('click', ()=>setTimeout(showScreenInfo,50)); showScreenInfo();
+
+// Phone: one menu button holds Our chick, full screen, settings and close (like the board's phone mockups)
+(function(){ const btn=document.getElementById('menuBtn'), m=document.getElementById('topMenu'); if(!btn||!m) return;
+  const shut=()=>{ m.hidden=true; btn.setAttribute('aria-expanded','false'); };
+  btn.addEventListener('click', e=>{ e.stopPropagation(); document.getElementById('mClose').hidden = document.getElementById('closeBtn').hidden; m.hidden=!m.hidden; btn.setAttribute('aria-expanded', String(!m.hidden)); });
+  m.addEventListener('click', e=>{ const b=e.target.closest('[data-m]'); if(!b) return; const k=b.dataset.m; shut();
+    if(k==='chick') document.getElementById('chickChip').click(); else if(k==='fs') document.getElementById('fsBtn').click(); else if(k==='set') document.getElementById('setBtn').click(); else if(k==='close') document.getElementById('closeBtn').click(); });
+  document.addEventListener('click', e=>{ if(!m.hidden && !m.contains(e.target) && e.target!==btn) shut(); });
+})();

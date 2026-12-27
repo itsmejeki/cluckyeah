@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/poses.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/phone.css">
 <script>if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload();});}</script>
 </head>
 <body data-screen="home">
@@ -28,9 +29,13 @@
       <button class="card iconbtn" id="fsBtn" aria-label="Full screen"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="card iconbtn" id="themeBtn" aria-label="Theme colors" aria-haspopup="true"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1-2-.7-1.1 0-2.5 1.4-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></button><button class="card iconbtn" id="setBtn" aria-label="Settings"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
       <button class="card iconbtn" id="closeBtn" aria-label="Close CluckYeah" hidden><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="card iconbtn" id="menuBtn" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><div class="ps"></div><div class="pp"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
   </div>
 
+  <div id="topMenu" class="card" hidden><div class="ps"></div><div class="pp"></div>
+    <button data-m="chick">Our chick</button><button data-m="fs">Full screen</button><button data-m="set">Settings &amp; colors</button><button data-m="close" id="mClose" hidden>Close CluckYeah</button>
+  </div>
   <!-- The chick, his bubble and his desk -->
   <div class="card bubble" id="bubble" aria-live="polite"><div class="ps"></div><div class="pp"></div><span id="bubbleText">Cluck yeah, keep going!</span>
     <div class="acts" id="bubbleActs" hidden><button class="pill go" id="nuGo">Breathe now</button><button class="pill" id="nuLater">Later</button></div>

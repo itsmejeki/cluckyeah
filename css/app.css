@@ -647,3 +647,6 @@ body.phone #fsBtn,body.phone #topMenu [data-m=fs]{display:none}
 .op-note{position:relative;width:min(72vw,360px);aspect-ratio:1/1.02;background:var(--note);box-shadow:0 8px 18px rgba(30,34,48,.14);transform:rotate(-1.6deg);display:flex;align-items:center;justify-content:center}
 .op-note::before{content:"";position:absolute;left:50%;top:-16px;width:42%;height:34px;margin-left:-21%;background:var(--crema);opacity:.95;transform:rotate(3deg)}
 .op-note #opChick{width:72%;height:72%}
+
+.wx-short,.home-deco{display:none}
+@font-face{font-family:"Patrick Hand";src:url(../fonts/patrick-hand-latin-400-normal.woff2) format("woff2");font-display:swap}

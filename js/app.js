@@ -235,7 +235,8 @@ function applyTheme() {
   }
   if (manual === 'auto' && S.lastWx && Date.now() - S.lastWx.at < 3 * 3600e3) label += ' · ' + S.lastWx.temp + '°';
   $('#wxIcon').innerHTML = WX_ICON[shown]; $('#wxLabel').textContent = label;
-  $('#wxLine').innerHTML = `<span class="hl">${WX_ICON[shown]} ${esc(label)} · ${esc(((S.wxLoc || {}).name || '').split(',')[0])}</span>`;
+  const base = label.split(' · ')[0], tmp = (manual === 'auto' && S.lastWx && Date.now() - S.lastWx.at < 3 * 3600e3) ? S.lastWx.temp + '° ' : '';
+  $('#wxLine').innerHTML = `<span class="hl">${WX_ICON[shown]} <span class="wx-full">${esc(label)} · ${esc(((S.wxLoc || {}).name || '').split(',')[0])}</span><span class="wx-short">${tmp}${esc(base.toLowerCase())}</span></span>`;
   $('#wxBtn').setAttribute('aria-label', 'Weather: ' + $('#wxLabel').textContent);
   if (k === themeKey) return; themeKey = k;
   // Notebook style: paper only. The paper tints a little at sunset and at night.
@@ -538,6 +539,7 @@ $('#srSkip').addEventListener('click', () => { if (srRun) nextStep(); });
 $('#srStop').addEventListener('click', () => { stopStretch(); showStretch('setup'); });
 function stopStretch() { if (srRun) { srRun = null; renderChick(); } }
 function finishStretch() {
+  countToday();
   const r = srRun; srRun = null; chime(); pushNudge();
   if (r.full) markToday(true);
   const mins = Math.max(1, Math.round(r.total / 60));
@@ -602,7 +604,7 @@ $('#stPause').addEventListener('click', () => { const r = stRun; if (!r) return;
 $('#stSkip').addEventListener('click', () => { if (stRun) nextBlock(); });
 $('#stStop').addEventListener('click', () => { stopStudy(); showStudy('setup'); });
 function stopStudy() { stRun = null; }
-function finishStudy() { S.studyDone = (S.studyDone || 0) + 1; save(); checkRewards(); stRun = null; chime(); pushNudge(); showStudy('done'); bubble('Egg-cellent focus!'); celebrate(); }
+function finishStudy() { countToday(); S.studyDone = (S.studyDone || 0) + 1; save(); checkRewards(); stRun = null; chime(); pushNudge(); showStudy('done'); bubble('Egg-cellent focus!'); celebrate(); }
 $('#deskStretch').addEventListener('click', () => { go('stretch'); const l = D.routines['Sat a lot']; startStretch(l.map(([n, s]) => ({ n, s })), S.rest, true); });
 
 /* ---------- BREATHE ---------- */
@@ -680,7 +682,7 @@ $('#brPause').addEventListener('click', () => {
 });
 $('#brStop').addEventListener('click', () => { stopBreathe(); showBreathe('setup'); bubble('Ready when you are'); renderChick(true); });
 function stopBreathe() { brRun = null; windAnims.forEach(a => a.cancel()); windAnims = []; }
-function finishBreathe() { S.breatheDone = (S.breatheDone || 0) + 1; save(); checkRewards(); stopBreathe(); chime(); pushNudge(); showBreathe('setup'); bubble('Nice work!'); celebrate(); }
+function finishBreathe() { countToday(); S.breatheDone = (S.breatheDone || 0) + 1; save(); checkRewards(); stopBreathe(); chime(); pushNudge(); showBreathe('setup'); bubble('Nice work!'); celebrate(); }
 
 /* ---------- PECK THE SEEDS (break game) ---------- */
 let game = null;
@@ -1021,6 +1023,10 @@ function opening() {
 applyFont(); applyTheme(); refreshClock();
 { const g = new URLSearchParams(location.search).get('go'); go(['stretch', 'study', 'breathe'].includes(g) ? g : 'home'); }
 opening(); fetchWeather(); updatePower();
+// "N today!" note on the phone Home: sessions finished today (stretch, study, breathe)
+function countToday() { const d = new Date().toDateString(); if (!S.todayN || S.todayN.d !== d) S.todayN = { d, n: 0 }; S.todayN.n++; save(); showToday(); }
+function showToday() { const e = document.getElementById('todayN'); if (!e) return; const t = S.todayN && S.todayN.d === new Date().toDateString() ? S.todayN.n : 0; e.textContent = t ? t + ' today!' : ''; }
+showToday(); setInterval(showToday, 60000);
 })();
 
 // Screen size readout in About, so the board's phone mockups can use the exact size of the user's phone
@@ -1035,3 +1041,4 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
     if(k==='chick') document.getElementById('chickChip').click(); else if(k==='fs') document.getElementById('fsBtn').click(); else if(k==='set') document.getElementById('setBtn').click(); else if(k==='close') document.getElementById('closeBtn').click(); });
   document.addEventListener('click', e=>{ if(!m.hidden && !m.contains(e.target) && e.target!==btn) shut(); });
 })();
+

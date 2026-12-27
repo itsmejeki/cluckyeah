@@ -27,10 +27,10 @@ html body.tall.portrait.portrait.portrait.portrait .bubble>.pp{border-width:5.8p
 html body.tall.portrait.portrait.portrait.portrait .bubble .tail{display:none}
 html body.tall.portrait.portrait.portrait.portrait .bubble::before,html body.tall.portrait.portrait.portrait.portrait .bubble::after{content:'';position:absolute;z-index:1;clip-path:polygon(0 0,100% 0,50% 100%)}
 html body.tall.portrait.portrait.portrait.portrait .bubble::before{left:calc(50% - 25.2px);top:100%;width:50.5px;height:36.9px;background:var(--ink)}
-html body.tall.portrait.portrait.portrait.portrait .bubble::after{left:calc(50% - 23.3px);top:calc(100% - 5.8px);width:46.6px;height:34.0px;background:var(--bub)}
+html body.tall.portrait.portrait.portrait.portrait .bubble::after{left:calc(50% - 23.3px);top:calc(100% - 7.8px);width:46.6px;height:34.0px;background:var(--bub)}
 html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble::before,html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble::after{clip-path:polygon(100% 0,100% 100%,0 50%)}
-html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble::before{left:-36.9px;top:calc(50% - 25.2px);width:36.9px;height:50.5px}
-html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble::after{left:-28.2px;top:calc(50% - 23.3px);width:34.0px;height:46.6px}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble::before{left:-29.1px;top:calc(50% - 25.2px);width:36.9px;height:50.5px}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble::after{left:-19.4px;top:calc(50% - 23.3px);width:34.0px;height:46.6px}
 html body.tall.portrait.portrait.portrait.portrait #bubbleText{position:relative;z-index:2;font-weight:600}
 html body.tall.portrait.portrait.portrait.portrait #home .modes{left:77.7px;top:auto;bottom:-9.7px;width:652.4px;height:287.4px;display:grid;grid-template-columns:1fr 1fr;gap:23.3px;flex-wrap:wrap}
 html body.tall.portrait.portrait.portrait.portrait #home .modes{position:absolute;top:calc(var(--sh) - 332.0px)}
@@ -115,7 +115,7 @@ html body.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble.len
 html body.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble.len-l{font-size:29.1px;line-height:1.12}
 html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble.len-m{font-size:29.1px}
 html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble.len-l{font-size:25.2px;line-height:1.12}
-html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) #bubbleText{max-height:112.6px;overflow:hidden}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun) #bubbleText{max-height:none;overflow:visible}
 html body.tall.portrait.portrait.portrait.portrait.mshort[data-screen=study]:has(#studyRun:not([hidden])) #sioPromo,html body.tall.portrait.portrait.portrait.portrait.mshort[data-screen=breathe]:has(#breatheRun:not([hidden])) #sioPromo{display:flex!important}
 html body.tall.portrait.portrait.portrait.portrait #home .wx-full{display:none}
 html body.tall.portrait.portrait.portrait.portrait #home .wx-short{display:inline}

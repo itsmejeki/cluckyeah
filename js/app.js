@@ -91,7 +91,7 @@ const stageFor = n => [...D.stages].reverse().find(s => n >= s.days);
 function fit() {
   const portrait = innerHeight > innerWidth, r = document.documentElement.style;
   const vh = innerHeight;   // fill the real screen (the app's bars now stay put, so no need to plan for them)
-  document.body.classList.toggle('portrait', portrait); document.body.classList.toggle('phone', Math.min(window.screen.width, window.screen.height) < 600);
+  document.body.classList.toggle('portrait', portrait); document.body.classList.toggle('phone', Math.min(...(window.self !== window.top ? [innerWidth, innerHeight] : [window.screen.width, window.screen.height])) < 600);
   // The stage stretches to the screen's shape, so tall phones and wide phones have no empty bands.
   let W = 1280, H = 800;
   if (portrait) { W = 800; H = Math.max(1280, Math.min(2000, Math.round(800 * vh / innerWidth))); }

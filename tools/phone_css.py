@@ -87,6 +87,20 @@ a(f"{P} .main-card .row{{flex-wrap:wrap}}")
 a(f"{P} .main-card .chip{{white-space:nowrap}}")
 a(f"{P} #breatheRun .head-row,{P} #studyRun .head-row{{flex-wrap:wrap}}")
 a(f"{P} #brName{{white-space:nowrap}}")
+a(f"{R} #srName{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}")
+a(f"{R} #srName.long{{font-size:{m(22)};top:{md(494,.55)}}}")
+a(f"{R} #stretchRun .next{{background:none;border:0;padding:0;flex-direction:row;text-align:left;min-height:0;height:auto}}")
+a(f"{R} #stretchRun .next{{top:auto;bottom:calc(var(--sh) - ({md(836,1)}) + {m(14)})}}")
+# Our chick: chick on the note at the top, the card below like the mockup
+card("#ocCard", 36, 238, 340)
+a(f"{P} #ocCard{{bottom:{24*f/Z:.1f}px;max-height:none;overflow-y:auto;gap:{6}px}}")
+a(f"{P} #ocCard .oc-stage{{display:none}}")
+# Settings sheet: wide and readable like the mockup, scrolls if it needs to
+a("body.portrait .sheet{transform:none;zoom:calc(var(--pz) * .72);width:calc(94vw / (var(--pz) * .72));max-height:calc(90vh / (var(--pz) * .72));overflow-y:auto;margin-bottom:calc(3vw / (var(--pz) * .72));background:var(--card)}")
+a("body.portrait .sheet>.pp,body.portrait .sheet>.ps{display:none}")
+a("body.portrait .sheet>*{flex-shrink:0}")
+# Little messages at the bottom fit the phone
+a("body.portrait .toast{white-space:normal;max-width:90vw;text-align:center;font-size:calc(15px * var(--pz));padding:calc(8px * var(--pz)) calc(16px * var(--pz));bottom:calc(16px * var(--pz))}")
 # ---- Overlays (About, tour) fit the phone and scroll
 a(f"body.portrait .about-card,body.portrait .tour-card{{width:calc(92vw / var(--pz) * 1px * var(--pz));max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}}")
 a(f"body.portrait .about-card{{width:92vw;font-size:calc(15px * var(--pz));padding:calc(18px * var(--pz));gap:calc(10px * var(--pz))}}")

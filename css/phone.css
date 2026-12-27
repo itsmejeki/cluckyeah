@@ -69,6 +69,17 @@ html body.tall.portrait.portrait.portrait.portrait .main-card .row{flex-wrap:wra
 html body.tall.portrait.portrait.portrait.portrait .main-card .chip{white-space:nowrap}
 html body.tall.portrait.portrait.portrait.portrait #breatheRun .head-row,html body.tall.portrait.portrait.portrait.portrait #studyRun .head-row{flex-wrap:wrap}
 html body.tall.portrait.portrait.portrait.portrait #brName{white-space:nowrap}
+html body.tall.portrait.portrait.portrait.portrait.srrun #srName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.tall.portrait.portrait.portrait.portrait.srrun #srName.long{font-size:42.7px;top:calc(959.2px + var(--d) * 1.068px)}
+html body.tall.portrait.portrait.portrait.portrait.srrun #stretchRun .next{background:none;border:0;padding:0;flex-direction:row;text-align:left;min-height:0;height:auto}
+html body.tall.portrait.portrait.portrait.portrait.srrun #stretchRun .next{top:auto;bottom:calc(var(--sh) - (calc(1623.3px + var(--d) * 1.942px)) + 27.2px)}
+html body.tall.portrait.portrait.portrait.portrait #ocCard{zoom:1.45;left:48.2px;top:318.7px;width:455.3px;right:auto;bottom:auto;transform:none;max-height:none;height:auto}
+html body.tall.portrait.portrait.portrait.portrait #ocCard{bottom:32.1px;max-height:none;overflow-y:auto;gap:6px}
+html body.tall.portrait.portrait.portrait.portrait #ocCard .oc-stage{display:none}
+body.portrait .sheet{transform:none;zoom:calc(var(--pz) * .72);width:calc(94vw / (var(--pz) * .72));max-height:calc(90vh / (var(--pz) * .72));overflow-y:auto;margin-bottom:calc(3vw / (var(--pz) * .72));background:var(--card)}
+body.portrait .sheet>.pp,body.portrait .sheet>.ps{display:none}
+body.portrait .sheet>*{flex-shrink:0}
+body.portrait .toast{white-space:normal;max-width:90vw;text-align:center;font-size:calc(15px * var(--pz));padding:calc(8px * var(--pz)) calc(16px * var(--pz));bottom:calc(16px * var(--pz))}
 body.portrait .about-card,body.portrait .tour-card{width:calc(92vw / var(--pz) * 1px * var(--pz));max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body.portrait .about-card{width:92vw;font-size:calc(15px * var(--pz));padding:calc(18px * var(--pz));gap:calc(10px * var(--pz))}
 body.portrait .about-card h1{font-size:calc(28px * var(--pz))}

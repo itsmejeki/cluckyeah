@@ -90,10 +90,13 @@ const stageFor = n => [...D.stages].reverse().find(s => n >= s.days);
 /* ---------- Screen size: one 1280x800 stage scaled to fit ---------- */
 function fit() {
   const portrait = innerHeight > innerWidth, r = document.documentElement.style;
+  // Keep the layout steady when the phone's bars slide in and out: lay out for the tallest height seen in this orientation.
+  const ok = (portrait ? 'p' : 'l') + innerWidth; if (fit.key !== ok) { fit.key = ok; fit.maxH = 0; }
+  fit.maxH = Math.max(fit.maxH || 0, innerHeight); const vh = fit.maxH;
   document.body.classList.toggle('portrait', portrait);
   // The stage stretches to the screen's shape, so tall phones and wide phones have no empty bands.
   let W = 1280, H = 800;
-  if (portrait) { W = 800; H = Math.max(1280, Math.min(2000, Math.round(800 * innerHeight / innerWidth))); }
+  if (portrait) { W = 800; H = Math.max(1280, Math.min(2000, Math.round(800 * vh / innerWidth))); }
   else W = Math.max(1280, Math.min(2200, Math.round(800 * innerWidth / innerHeight)));
   const sc = Math.min(innerWidth / W, innerHeight / H);
   const ui = Math.max(1, Math.min(portrait ? 1.6 : 1.8, 46 / (52 * sc)));   // top buttons stay at least ~46px on small screens
@@ -102,7 +105,7 @@ function fit() {
   document.body.classList.toggle('tall', portrait && H >= 1450);
   r.setProperty('--ui', ui.toFixed(3)); r.setProperty('--d', portrait ? Math.round(412 * H / 800 - 887) : 0); r.setProperty('--pz', (innerWidth / 412).toFixed(4)); document.body.classList.toggle('mshort', portrait && 412 * H / 800 < 860); r.setProperty('--uix', Math.round((ui - 1) * 74) + 'px');
 }
-addEventListener('resize', fit); fit();
+addEventListener('resize', fit); document.addEventListener('fullscreenchange', () => { fit.key = ''; fit(); }); fit();
 
 /* ---------- Sound ---------- */
 let ac = null;
@@ -499,7 +502,7 @@ function nextStep() {
   if (r.i > 0) beepLong();
   const h = D.how[st.n] || D.how.Stretch;
   $('#srTitle').textContent = st.rest ? 'Rest' : (r.count > 1 ? `Stretch ${st.idx + 1} of ${r.count}` : 'Quick stretch');
-  $('#srName').textContent = st.rest ? 'Get ready: ' + st.n : st.n;
+  $('#srName').textContent = st.rest ? 'Get ready: ' + st.n : st.n; $('#srName').classList.toggle('long', $('#srName').textContent.length > 15);
   const fig = D.figure[st.n];
   $('#srFigBox').hidden = !fig; $('#srFigBox').classList.toggle('rest', st.rest);
   if (fig) { $('#srFig').src = fig; $('#srFig').alt = st.n; }

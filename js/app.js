@@ -90,9 +90,7 @@ const stageFor = n => [...D.stages].reverse().find(s => n >= s.days);
 /* ---------- Screen size: one 1280x800 stage scaled to fit ---------- */
 function fit() {
   const portrait = innerHeight > innerWidth, r = document.documentElement.style;
-  // Keep the layout steady when the phone's bars slide in and out: lay out for the tallest height seen in this orientation.
-  const ok = (portrait ? 'p' : 'l') + innerWidth; if (fit.key !== ok) { fit.key = ok; fit.maxH = 0; }
-  fit.maxH = Math.max(fit.maxH || 0, innerHeight); const vh = fit.maxH;
+  const vh = innerHeight;   // fill the real screen (the app's bars now stay put, so no need to plan for them)
   document.body.classList.toggle('portrait', portrait);
   // The stage stretches to the screen's shape, so tall phones and wide phones have no empty bands.
   let W = 1280, H = 800;
@@ -105,7 +103,7 @@ function fit() {
   document.body.classList.toggle('tall', portrait && H >= 1450);
   r.setProperty('--ui', ui.toFixed(3)); r.setProperty('--d', portrait ? Math.round(412 * H / 800 - 887) : 0); r.setProperty('--pz', (innerWidth / 412).toFixed(4)); document.body.classList.toggle('mshort', portrait && 412 * H / 800 < 860); r.setProperty('--uix', Math.round((ui - 1) * 74) + 'px');
 }
-addEventListener('resize', fit); document.addEventListener('fullscreenchange', () => { fit.key = ''; fit(); }); fit();
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fit, 250); }); fit();   // a short wait so a quick flash of the bars doesn't reshuffle the screen
 
 /* ---------- Sound ---------- */
 let ac = null;

@@ -80,6 +80,29 @@ body.portrait .sheet{transform:none;zoom:calc(var(--pz) * .72);width:calc(94vw /
 body.portrait .sheet>.pp,body.portrait .sheet>.ps{display:none}
 body.portrait .sheet>*{flex-shrink:0}
 body.portrait .toast{white-space:normal;max-width:90vw;text-align:center;font-size:calc(15px * var(--pz));padding:calc(8px * var(--pz)) calc(16px * var(--pz));bottom:calc(16px * var(--pz))}
+html body.tall.portrait.portrait.portrait.portrait #breatheRun .wind{display:none}
+html body.tall.portrait.portrait.portrait.portrait #breatheRun .pacer{display:flex}
+html body.tall.portrait.portrait.portrait.portrait #stCount{line-height:1}
+html body.tall.portrait.portrait.portrait.portrait .sub-note{font-size:20.1px}
+html body.tall.portrait.portrait.portrait.portrait .main-card .lbl{font-size:21.4px}
+html body.tall.portrait.portrait.portrait.portrait .main-card .chip{font-size:21.4px;min-height:42.9px;padding:0 18.7px}
+html body.tall.portrait.portrait.portrait.portrait .inner.quote{font-size:20.1px}
+html body.tall.portrait.portrait.portrait.portrait .tag-tape{font-size:18.7px}
+html body.tall.portrait.portrait.portrait.portrait #stTitle{font-size:29.5px}
+html body.tall.portrait.portrait.portrait.portrait .count-row .left-word{font-size:26.8px}
+html body.tall.portrait.portrait.portrait.portrait .inner.tip-y .cnt{font-size:24.1px}
+html body.tall.portrait.portrait.portrait.portrait .inner.tip-y .what{font-size:20.1px}
+html body.tall.portrait.portrait.portrait.portrait .counts-red{font-size:21.4px}
+html body.tall.portrait.portrait.portrait.portrait #brName{font-size:34.8px}
+html body.tall.portrait.portrait.portrait.portrait .pacer{width:200.9px;height:200.9px}
+html body.tall.portrait.portrait.portrait.portrait .pacer-in{width:160.7px;height:160.7px}
+html body.tall.portrait.portrait.portrait.portrait .pacer-in b{font-size:29.5px}
+html body.tall.portrait.portrait.portrait.portrait .pacer-in span{font-size:61.6px}
+html body.tall.portrait.portrait.portrait.portrait .br-left{font-size:21.4px}
+html body.tall.portrait.portrait.portrait.portrait #stretchSetup .chip{font-size:19.4px;min-height:40.2px}
+html body.tall.portrait.portrait.portrait.portrait #stretchSetup h1{font-size:40.2px}
+html body.tall.portrait.portrait.portrait.portrait #stretchSetup .head-row .note{font-size:17.4px}
+html body.tall.portrait.portrait.portrait.portrait #stretchSetup .head-row{align-items:baseline;justify-content:space-between}
 body.portrait .about-card,body.portrait .tour-card{width:calc(92vw / var(--pz) * 1px * var(--pz));max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body.portrait .about-card{width:92vw;font-size:calc(15px * var(--pz));padding:calc(18px * var(--pz));gap:calc(10px * var(--pz))}
 body.portrait .about-card h1{font-size:calc(28px * var(--pz))}

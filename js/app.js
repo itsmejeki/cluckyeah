@@ -557,16 +557,21 @@ function showStudy(part) {
 function renderDesk() { $('#desk').innerHTML = A.desk + (A.props[S.studyKind] || ''); }
 function renderStudyChips() {
   $('#kindChips').innerHTML = D.study.kinds.map(k => `<button class="chip${k === S.studyKind ? ' on' : ''}" aria-pressed="${k === S.studyKind}" data-kind="${k}">${k}</button>`).join('');
-  $('#quickLens').innerHTML = [15, 30, 45, 60].map(m => `<button class="chip" data-len="${m}">${m}m</button>`).join('');
-  $('#breakChips').innerHTML = [0, 5, 10, 15].map(m => `<button class="chip${m === S.studyBreak ? ' on' : ''}" data-brk="${m}">${m ? m + ' min' : 'None'}</button>`).join('');
+  const quick = [15, 30, 45, 60].includes(S.studyMins);
+  $('#quickLens').innerHTML = [15, 30, 45, 60].map(m => `<button class="chip${m === S.studyMins ? ' on' : ''}" data-len="${m}">${m} min</button>`).join('');
+  $('#ownLen').classList.toggle('on', !quick);
+  $('#studyQuote').textContent = D.study.bubble[S.studyKind] || '';
+  $('#breakChips').innerHTML = [0, 5, 10].map(m => `<button class="chip${m === S.studyBreak ? ' on' : ''}" data-brk="${m}">${m ? m + ' min' : 'No break'}</button>`).join('');
   $('#mins').value = S.studyMins;
-  $('#studyStart').textContent = 'Start ' + S.studyKind.toLowerCase();
+  $('#studyStart').textContent = 'Start';
 }
 $('#kindChips').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (!b) return; S.studyKind = b.dataset.kind; save(); renderStudyChips(); renderDesk(); bubble(D.study.bubble[S.studyKind]); renderChick(); });
 $('#breakChips').addEventListener('click', e => { const b = e.target.closest('[data-brk]'); if (!b) return; S.studyBreak = +b.dataset.brk; save(); renderStudyChips(); });
-$('#quickLens').addEventListener('click', e => { const b = e.target.closest('[data-len]'); if (b) startStudy(+b.dataset.len); });
-$('#mins').addEventListener('change', e => { S.studyMins = Math.min(240, Math.max(1, Math.round(+e.target.value || 25))); e.target.value = S.studyMins; save(); });
-$('#studyStart').addEventListener('click', () => { S.studyMins = Math.min(240, Math.max(1, Math.round(+$('#mins').value || 25))); save(); startStudy(S.studyMins); });
+$('#quickLens').addEventListener('click', e => { const b = e.target.closest('[data-len]'); if (!b) return; S.studyMins = +b.dataset.len; save(); renderStudyChips(); });
+$('#mins').addEventListener('change', e => { S.studyMins = Math.min(240, Math.max(1, Math.round(+e.target.value || 25))); e.target.value = S.studyMins; save(); renderStudyChips(); });
+$('#mins').addEventListener('focus', () => $('#ownLen').classList.add('on'));
+$('#studyStart').addEventListener('click', () => { if ($('#ownLen').classList.contains('on')) S.studyMins = Math.min(240, Math.max(1, Math.round(+$('#mins').value || 25))); save(); startStudy(S.studyMins); });
+$('#stDesk').addEventListener('click', () => { stopStudy(); $('#deskStretch').click(); });
 function startStudy(mins) {
   const blocks = [{ kind: 'focus', s: mins * 60 }]; if (S.studyBreak) blocks.push({ kind: 'break', s: S.studyBreak * 60 });
   stRun = { blocks, i: -1, mins, end: 0, left: 0, paused: false };
@@ -577,8 +582,10 @@ function nextBlock() {
   if (r.i >= r.blocks.length) return finishStudy();
   const b = r.blocks[r.i]; r.left = b.s; r.end = Date.now() + b.s * 1000; r.paused = false; $('#stPause').textContent = 'Pause';
   if (r.i > 0) chime();
-  $('#stTitle').textContent = b.kind === 'focus' ? `${S.studyKind} · ${r.mins} min` : `Break · ${Math.round(b.s / 60)} min`;
-  $('#stSub').textContent = r.blocks.length > 1 ? `Block ${r.i + 1} of ${r.blocks.length}` : 'Focus';
+  $('#stTag').textContent = (b.kind === 'focus' ? `${S.studyKind} · ${r.mins} min` : `Break · ${Math.round(b.s / 60)} min`).toUpperCase();
+  $('#stTitle').textContent = b.kind === 'focus' ? (D.study.bubble[S.studyKind] || S.studyKind) : 'Nest time, take a break.';
+  const nb = r.blocks[r.i + 1];
+  $('#stSub').textContent = nb ? `Then a ${Math.round(nb.s / 60)} min break · chime when it’s time` : 'Chime when it’s time';
   if (b.kind === 'break') bubble('Nest time, take a break.');
   $('#stGame').hidden = b.kind !== 'break';
   tickStudy();
@@ -586,7 +593,7 @@ function nextBlock() {
 function tickStudy() {
   const r = stRun; if (!r) return; const b = r.blocks[r.i]; if (!b) return;
   const left = r.paused ? r.left : (r.end - Date.now()) / 1000;
-  $('#stCount').textContent = mmss(left);
+  const t2 = mmss(left).split(':'); $('#stCount').innerHTML = t2[0] + '<span class="sec">:' + t2[1] + '</span>';
   $('#stBar').style.width = Math.min(100, (1 - Math.max(0, left) / b.s) * 100) + '%';
   if (!r.paused && left <= 0) nextBlock();
 }
@@ -607,7 +614,7 @@ function cycleLen(t) { return t.steps.reduce((a, [, s]) => a + s, 0); }
 function renderBreatheSetup() {
   $('#techChips').innerHTML = D.techniques.map((t, i) => `<button class="chip${i === S.tech ? ' on' : ''}" data-tech="${i}">${t.short}</button>`).join('');
   const t = D.techniques[S.tech], rounds = Math.max(1, Math.floor(S.brLen * 60 / cycleLen(t)));
-  $('#techDesc').innerHTML = `<b>${t.name}</b><div class="what">${t.what}</div><div class="tm">${t.counts} · ${rounds} rounds</div>`;
+  $('#techDesc').innerHTML = `<b class="cnt">${t.counts}</b><div class="what">${t.what}</div><div class="tm">${rounds} rounds</div>`;
   $('#lenChips').innerHTML = [1, 3, 5].map(m => `<button class="chip${m === S.brLen ? ' on' : ''}" data-len="${m}">${m} min</button>`).join('');
 }
 $('#techChips').addEventListener('click', e => { const b = e.target.closest('[data-tech]'); if (!b) return; S.tech = +b.dataset.tech; save(); renderBreatheSetup(); });
@@ -636,6 +643,7 @@ function nextPhase() {
     svg.setAttribute('class', 'k bj ' + cls); svg.style.setProperty('--pd', secs + 's');
   }
   windPhase(kind, secs);
+  const pz = $('#brPacer .pacer-in'); if (pz) { pz.style.transitionDuration = secs + 's'; pz.style.transform = (kind === 'in' || kind === 'sip') ? 'scale(1)' : kind === 'out' ? 'scale(.62)' : (r.full ? 'scale(1)' : 'scale(.62)'); }
   $('#brRound').textContent = `Round ${r.round} of ${r.rounds}`;
   tickBreathe();
 }
@@ -659,9 +667,9 @@ function tickBreathe() {
   const r = brRun; if (!r) return;
   const left = r.paused ? r.left : (r.end - Date.now()) / 1000;
   const whole = Math.max(1, Math.ceil(left));
-  if (whole !== r.lastWhole) { r.lastWhole = whole; bubble(`${CUE[r.kind]} · ${whole}`); }
+  if (whole !== r.lastWhole) { r.lastWhole = whole; bubble(`${CUE[r.kind]} · ${whole}`); $('#brCue').textContent = CUE[r.kind]; $('#brNum').textContent = whole; }
   const done = r.t.steps.slice(0, r.step).reduce((a, [, s]) => a + s, 0) + (r.round - 1) * cycleLen(r.t) + (r.secs - Math.max(0, left));
-  $('#brLeft').textContent = mmss(r.total - done) + ' left';
+  const lt = mmss(r.total - done).split(':'); $('#brLeft').innerHTML = lt[0] + '<span class="sec">:' + lt[1] + '</span> left';
   if (!r.paused && left <= 0) nextPhase();
 }
 $('#brPause').addEventListener('click', () => {

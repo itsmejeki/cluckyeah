@@ -1,9 +1,18 @@
 // CluckYeah content: puns, routines, how-to tips, breathing techniques, growth stages.
 window.DATA = {
+  promos: [
+    'Fresh coffee tips at itsmejeki.com!', 'My human reviews cafés at itsmejeki.com.', 'Brew something good? Peek at itsmejeki.com.',
+    'Cluck over to itsmejeki.com for coffee fun!', 'Latte art and more at itsmejeki.com.'
+  ],
   puns: [
     'Cluck yeah, keep going!', 'Have an egg-cellent day!', 'Let’s wing it!', 'Peep this: you’re doing great.',
     'Don’t be chicken, stretch it out!', 'Egg-straordinary work today.', 'Feeling a little peckish?', 'You crack me up!',
-    'Hatch a plan, then stretch.', 'Nest time, take a break.', 'Chick it out, you rock.', 'Shake your tail feathers!'
+    'Hatch a plan, then stretch.', 'Nest time, take a break.', 'Chick it out, you rock.', 'Shake your tail feathers!',
+    'Wing it till you make it!', 'You’re one cool chick.', 'Let’s get cracking!', 'Feather-ly good job!', 'I’m egg-cited for you!',
+    'No yolk, you’re doing great.', 'Beak-ause you’re awesome.', 'Coop dreams do come true.', 'Stay sunny side up!',
+    'Fowl play? Never.', 'You’re poultry in motion!', 'Breathe in, cluck out.', 'Bawk to work, champ.',
+    'Shell yeah, one more stretch!', 'Peck-tacular focus!', 'Roost and recharge.', 'Hen-ergy check: sip some water.',
+    'Don’t count your chicks, stretch them!', 'Free-range thoughts only.', 'You make my feathers fluff!'
   ],
 
   routines: {

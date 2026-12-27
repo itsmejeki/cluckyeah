@@ -240,3 +240,17 @@
 .k.celebrate .r-party,.k.jumploop .r-party,.k.stretch .r-party,.k.celebrate .r-crown,.k.jumploop .r-crown,.k.stretch .r-crown,.k.celebrate .r-grad,.k.jumploop .r-grad,.k.stretch .r-grad,.k.celebrate .r-beret,.k.jumploop .r-beret,.k.stretch .r-beret,.k.celebrate .r-medal,.k.jumploop .r-medal,.k.stretch .r-medal,.k.celebrate .r-tail,.k.jumploop .r-tail,.k.stretch .r-tail,.k.celebrate .r-pom,.k.jumploop .r-pom,.k.stretch .r-pom,.k.celebrate .r-tassel,.k.jumploop .r-tassel,.k.stretch .r-tassel,.k.celebrate .r-bowtie,.k.jumploop .r-bowtie,.k.stretch .r-bowtie,.k.celebrate .r-flower,.k.jumploop .r-flower,.k.stretch .r-flower,.k.celebrate .r-bow,.k.jumploop .r-bow,.k.stretch .r-bow{animation-duration:.45s}
 .k.sleepy .r,.k.sleepy .r *{animation-duration:3s}
 @media (prefers-reduced-motion: reduce){.r,.r *{animation:none!important}}
+
+/* Little reactions on the whole chick */
+#chickBtn svg.r-hop{animation:rHop 1.1s ease-out}
+#chickBtn svg.r-wiggle{animation:rWiggle .9s ease-in-out;transform-origin:50% 90%}
+#chickBtn svg.r-look{animation:rLook 1.3s ease-in-out}
+#chickBtn svg.r-flip{animation:rFlip 1.2s ease-in-out}
+#chickBtn svg.r-bounce{animation:rBounce .9s ease-in-out;transform-origin:50% 100%}
+@keyframes rHop{0%,100%{transform:translateY(0)}25%{transform:translateY(-12%)}45%{transform:translateY(0) scale(1.05,.92)}60%{transform:translateY(-5%)}75%{transform:translateY(0)}}
+@keyframes rWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes rLook{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-5%) rotate(-5deg)}60%{transform:translateX(5%) rotate(5deg)}}
+@keyframes rFlip{0%,100%{transform:scaleX(1)}35%,65%{transform:scaleX(-1)}}
+@keyframes rBounce{0%,100%{transform:scale(1)}30%{transform:scale(1.08,.9)}55%{transform:scale(.94,1.08)}75%{transform:scale(1.03,.97)}}
+body.saver #chickBtn svg[class*=r-]{animation:none!important}
+@media (prefers-reduced-motion: reduce){#chickBtn svg[class*=r-]{animation:none!important}}

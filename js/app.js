@@ -311,13 +311,13 @@ $('#chickBtn').addEventListener('click', () => {
 let askShowing = false, punTimer = 0;
 const bubble = (t, ask = false) => { $('#bubbleText').textContent = t; fitBubble(); $('#bubble').classList.toggle('ask', ask); };
 function fitBubble() { const n = $('#bubbleText').textContent.length, b = $('#bubble'); b.classList.toggle('len-m', n > 30 && n <= 52); b.classList.toggle('len-l', n > 52); }
-function randomPun() { return D.puns[Math.floor(Math.random() * D.puns.length)]; }
+function randomPun() { const p = (D.promos && Math.random() < 1 / 7) ? D.promos : D.puns; return p[Math.floor(Math.random() * p.length)]; }
 function punTick() {
   if (askShowing || nudgeShowing || brRun) return;
   if (screen === 'study' && !stRun) return;
   bubble(randomPun());
 }
-setInterval(punTick, 180000);
+setInterval(punTick, 90000);
 function checkAsk() {
   const now = new Date(), k = dayKey(now);
   if (!S.ask || S.ask.date !== k) { S.ask = { date: k, at: 9 * 60 + Math.floor(Math.random() * 600) }; save(); }
@@ -1023,6 +1023,20 @@ function opening() {
 applyFont(); applyTheme(); refreshClock();
 { const g = new URLSearchParams(location.search).get('go'); go(['stretch', 'study', 'breathe'].includes(g) ? g : 'home'); }
 opening(); fetchWeather(); updatePower();
+// He keeps moving: every few seconds a little reaction (a hop, a wiggle, a look around, a wave, a preen...)
+const REACT_BODY = ['r-hop', 'r-wiggle', 'r-look', 'r-flip', 'r-bounce'], REACT_MODE = ['wave', 'preen', 'jump', 'celebrate', 'crow'];
+function react() {
+  const btn = $('#chickBtn'); if (!btn || document.hidden || document.body.classList.contains('saver') || overrideMode) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || brRun || screen === 'game') return;
+  const egg = EGGS.includes(stageFor(totalDays()).key);
+  if (!egg && Math.random() < 0.4) { const m = REACT_MODE[Math.floor(Math.random() * REACT_MODE.length)]; overrideMode = m; renderChick(); clearTimeout(overrideTimer); overrideTimer = setTimeout(() => { overrideMode = null; renderChick(); }, 2600); return; }
+  const list = egg ? ['r-wiggle', 'r-hop', 'r-bounce'] : REACT_BODY, c = list[Math.floor(Math.random() * list.length)];
+  const svg = btn.querySelector('svg'); if (!svg) return;
+  svg.classList.remove(...REACT_BODY); void svg.getBoundingClientRect(); svg.classList.add(c);
+  setTimeout(() => svg.classList.remove(c), 1400);
+}
+(function loop() { setTimeout(() => { react(); loop(); }, 6000 + Math.random() * 7000); })();
+
 // "N today!" note on the phone Home: sessions finished today (stretch, study, breathe)
 function countToday() { const d = new Date().toDateString(); if (!S.todayN || S.todayN.d !== d) S.todayN = { d, n: 0 }; S.todayN.n++; save(); showToday(); }
 function showToday() { const e = document.getElementById('todayN'); if (!e) return; const t = S.todayN && S.todayN.d === new Date().toDateString() ? S.todayN.n : 0; e.textContent = t ? t + ' today!' : ''; }

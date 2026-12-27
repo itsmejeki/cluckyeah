@@ -953,7 +953,8 @@ const HOME_INTENT = 'intent:#Intent;action=android.intent.action.MAIN;category=a
 function exitApp() {
   if (isAndroid) {
     // Android won't let a page close its app, so jump to the home screen right inside the tap
-    location.href = HOME_INTENT;
+    // App 1.1 closes itself through cluckyeah://close; older installs fall back to the home screen
+    location.href = document.referrer.startsWith('android-app://') ? 'intent://close#Intent;scheme=cluckyeah;package=com.thejekistudio.cluckyeah;S.browser_fallback_url=' + encodeURIComponent(HOME_INTENT) + ';end' : HOME_INTENT;
   } else {
     try { window.close(); } catch (e) {}   // installed on a computer: the window can close itself
   }

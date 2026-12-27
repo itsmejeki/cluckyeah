@@ -1048,7 +1048,8 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
   const groups = [
     ['#stretchSetup .row:has(>[data-quick])', 'Pick a time…', true],
     ['#kindChips'], ['#quickLens', null, false, '#ownLen'], ['#breakChips'],
-    ['#techChips'], ['#lenChips'], ['#wxChoices2'], ['#saverChoices'], ['#ocTabs']
+    ['#techChips'], ['#lenChips'], ['#wxChoices2'], ['#saverChoices'], ['#ocTabs'],
+    ['#pvActions', 'Choose what to do…', true]
   ];
   const label = c => (c.querySelector('span:not(.ico)') || c).textContent.replace(/\s+/g, ' ').trim() || c.textContent.trim();
   groups.forEach(([sel, placeholder, oneShot, own]) => {
@@ -1067,7 +1068,8 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
       s.innerHTML = (placeholder ? `<option value="" disabled>${placeholder}</option>` : '') +
         chips.map((c, i) => `<option value="${i}">${label(c).replace(/[<&]/g, '')}</option>`).join('') +
         (ownEl ? '<option value="own">Own length…</option>' : '');
-      s.value = ownOn ? 'own' : on >= 0 ? String(on) : (placeholder ? '' : '0');
+      s.value = oneShot ? '' : ownOn ? 'own' : on >= 0 ? String(on) : (placeholder ? '' : '0');
+      s.hidden = !chips.length;
       if (ownEl) ownEl.classList.toggle('show', !!ownOn);
     };
     s.addEventListener('change', () => {

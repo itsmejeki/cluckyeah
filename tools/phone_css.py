@@ -33,9 +33,9 @@ a(f"{P} #home .clock .ampm{{position:absolute;right:{m(6)};top:{m(18)};margin:0;
 a(f"{P} #home .wx-line{{left:{m(57)};top:{m(232)};font-size:{m(20)};padding:{m(1)} {m(10)}}}")
 # Home note, bubble and chick share the room left between the weather line and the buttons (works for any phone height)
 # Home note, bubble and chick share the room between the weather line and the buttons (any phone height)
-a(f"{H} #sticky{{left:{m(58)};top:{md(318,.25)};width:{m(306)};height:{md(352,.5)};transform:rotate(-1.5deg)}}")
+a(f"{H} #sticky{{left:{m(58)};top:{md(297,.25)};width:{m(306)};height:{md(373,.5)};transform:rotate(-1.5deg)}}")
 a(f"{H} #sticky::before{{width:{m(121)};height:{m(34)};top:{m(-13)};margin-left:{m(-60)}}}")
-a(f"{H} .bubble{{box-sizing:border-box;left:{m(80)};top:{md(338,.25)};width:{m(262)};min-height:{m(80)};font-size:{m(20)};line-height:1.25;padding:{m(12)} {m(18)}}}")
+a(f"{H} .bubble{{box-sizing:border-box;left:{m(80)};top:{md(319,.25)};width:{m(262)};min-height:{m(80)};font-size:{m(20)};line-height:1.25;padding:{m(12)} {m(18)}}}")
 # chick box (fits the rooster too) scales with the note, kept centered on it
 a(f"{H} #chickBtn{{left:calc({211*f:.1f}px - (205 + var(--d) * .5) * {f/2:.4f}px);top:{md(448,.25)};transform-origin:0 0;transform:scale(calc((205 + var(--d) * .5) * {f/330:.5f}))}}")
 # Speech bubble drawn like the board: thick outline, round corners, offset shadow, solid triangle tail

@@ -146,6 +146,10 @@ a(f"{L} #stretchDone #sdMark{{flex:1 1 100%}}")
 # Stretch running: the tablet's own running layout (figure card left, count and buttons right, like the reference), centered in the wider phone
 a(f"{L}.srrun #stretch{{translate:var(--exw) 0}}")
 a(f"{L}.srrun #chickBtn{{translate:var(--exw) 0}}")
+a(f"{L}.srrun #stretch{{z-index:6;pointer-events:none}}")
+a(f"{L}.srrun #stretchRun{{pointer-events:none}}")
+a(f"{L}.srrun #stretchRun button,{L}.srrun #srFigBox,{L}.srrun #stretchRun .next{{pointer-events:auto}}")
+a(f"{L}.srrun #srStop{{left:calc(572px + var(--exw));top:-594px;width:{m(52)};height:{m(52)}!important;border-radius:{m(14)}}}")
 # ---- Peck the seeds (NbLandGame): dashed field on the left, the score card on the right
 a(f"{G} #sticky,{G} .bubble{{display:none!important}}")
 a(f"{G} #gameField{{display:block;position:absolute;left:{m(40)};top:{m(80)};width:calc({540*f:.1f}px + var(--dw) * {f:.4f}px);height:{m(316)};border:{m(3)} dashed #C9C2B2;border-radius:{m(18)};background:rgba(255,255,255,.4);box-sizing:border-box}}")
@@ -211,7 +215,6 @@ b(f"{T} #home .spark.s2{{left:1176px;top:602px;width:26px;height:26px}}")
 b(f"{T} #home .today-n{{position:absolute;left:1040px;top:632px;font:700 24px var(--fd);color:var(--ink);transform:rotate(-3deg);white-space:nowrap}}")
 b(f"{T} #home .today-n:not(:empty)::before{{content:'';position:absolute;left:66px;top:-64px;width:56px;height:46px;border:2.5px solid var(--ink);border-color:var(--ink) var(--ink) transparent transparent;border-radius:0 60px 0 0;transform:rotate(18deg)}}")
 # Stretch run: chick stands at the bottom right, like the reference
-b(f"{T}.srrun #chickBtn{{left:1130px;top:430px;transform-origin:0 0;transform:scale(.5)}}")
 b(f"{T} #stretchDone .btns{{flex-wrap:wrap}}")
 b(f"{T} #stretchDone #sdMark{{flex:1 1 100%}}")
 # Siopao walks along the top bar, between the name and the buttons

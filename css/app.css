@@ -478,6 +478,31 @@ body.srrun #srNextFig{width:130px;height:90px}
 body.srrun #sticky,body.srrun .bubble{display:none}
 body.srrun:not(.portrait) #chickBtn{left:1080px;top:470px;transform:scale(.42);transform-origin:0 0}
 
+/* Stretch running, sideways: match the tablet reference (name, feel line, big dark timer with "slow & easy", 2 big buttons, X to stop in the top bar) */
+body.srrun:not(.portrait) #srTip,body.srrun:not(.portrait) #srHow,body.srrun:not(.portrait) #srHowBox{display:none}
+body.srrun:not(.portrait) #srName{top:180px;font-size:72px;padding:2px 16px}
+body.srrun:not(.portrait) .run-right .tip{top:282px}
+body.srrun:not(.portrait) .feel-chip{font-size:25px;padding:6px 14px;background:#FCEFB4;color:var(--ink);font-weight:500}
+body.srrun:not(.portrait) #srCount{top:392px;font-size:160px;letter-spacing:-6px;display:flex;align-items:flex-end;color:var(--ink)}
+body.srrun:not(.portrait) #srCount .sec{color:inherit}
+body.srrun:not(.portrait) #srCount::after{content:"slow & easy";font:700 28px var(--fd);letter-spacing:0;color:var(--muted);margin:0 0 18px 18px;white-space:nowrap}
+body.srrun:not(.portrait) #srDots{top:560px}
+body.srrun:not(.portrait) #stretchRun .btns{top:610px;width:480px;gap:20px}
+body.srrun:not(.portrait) #stretchRun .big{height:88px;font-size:32px;border-radius:18px;gap:14px}
+body.srrun:not(.portrait) #srPause::before{content:"";width:12px;height:24px;border:solid currentColor;border-width:0 4px;box-sizing:border-box;margin-right:14px}
+body.srrun:not(.portrait) #srSkip::before{content:"";width:22px;height:24px;margin-right:14px;background:currentColor;clip-path:polygon(0 0,70% 50%,70% 0,86% 0,86% 100%,70% 100%,70% 50%,0 100%)}
+body.srrun:not(.portrait) #srStop{position:absolute;left:calc(608px + var(--exw));top:calc(-588px - var(--exh, 0px));width:64px;height:64px!important;padding:0;border-radius:14px;background:var(--ink);border-color:var(--ink);color:transparent;font-size:0;z-index:30;flex:none}
+body.srrun:not(.portrait) #srStop::before,body.srrun:not(.portrait) #srStop::after{content:"";position:absolute;left:50%;top:50%;width:46%;height:4px;margin:-2px 0 0 -23%;background:var(--paper);border-radius:2px;transform:rotate(45deg)}
+body.srrun:not(.portrait) #srStop::after{transform:rotate(-45deg)}
+body.srrun:not(.portrait) #menuBtn{visibility:hidden}
+body.srrun:not(.portrait) #stretchRun .next{left:1044px;top:148px;width:150px;height:130px;padding:12px;align-items:flex-start;justify-content:flex-start;border:0;box-shadow:0 6px 14px rgba(30,34,48,.16);border-radius:2px}
+body.srrun:not(.portrait) #srNext{font-size:0;order:-1}
+body.srrun:not(.portrait) #srNext::before{content:"next up";font:700 19px var(--fd);color:var(--ink)}
+body.srrun:not(.portrait) #srNextFig{width:100%;height:80px;object-fit:contain}
+body.srrun:not(.portrait) #chickBtn{transform:scale(.4)}
+body.srrun:not(.portrait) #stretchRun>.ps{display:block;position:absolute;left:1210px;top:332px;width:30px;height:30px;background:none;border:0;box-shadow:none;transform:none;font-size:0}
+body.srrun:not(.portrait) #stretchRun>.ps::before{content:"\2726";font-size:30px;line-height:1;color:var(--ink)}
+
 /* Phone portrait: Home like the phone mockup */
 body.portrait[data-screen=home] #home .clock-card{left:0;top:0;width:800px;height:var(--sh);transform:none;padding:0;max-height:none;display:block}
 body.portrait #home .date-tape{position:absolute;left:78px;top:calc(150px + var(--uix));font-size:30px;padding:10px 30px}
@@ -507,7 +532,7 @@ body.srrun.portrait #srNextFig{width:120px;height:80px}
 body.srrun.portrait #chickBtn{display:none}
 body:not(.portrait) .iconbtn{width:64px;height:64px}
 body:not(.portrait) #home .summary{left:1010px;top:596px}
-body.srrun:not(.portrait) #chickBtn{left:1100px;top:330px}
+body.srrun:not(.portrait) #chickBtn{left:1112px;top:600px}
 body.portrait[data-screen=home] #sticky{top:calc(690px + var(--uix) + var(--ex) * .12);height:calc(460px + var(--ex) * .12)}
 body.portrait[data-screen=home] .bubble{top:calc(724px + var(--uix) + var(--ex) * .12)}
 body.portrait[data-screen=home] #chickBtn{top:calc(830px + var(--uix) + var(--ex) * .14);transform:scale(.9);transform-origin:50% 0}

@@ -123,6 +123,10 @@ html body.land.land.land.land.land #stretchDone .row.btns{flex-wrap:wrap;margin-
 html body.land.land.land.land.land #stretchDone #sdMark{flex:1 1 100%}
 html body.land.land.land.land.land.srrun #stretch{translate:var(--exw) 0}
 html body.land.land.land.land.land.srrun #chickBtn{translate:var(--exw) 0}
+html body.land.land.land.land.land.srrun #stretch{z-index:6;pointer-events:none}
+html body.land.land.land.land.land.srrun #stretchRun{pointer-events:none}
+html body.land.land.land.land.land.srrun #stretchRun button,html body.land.land.land.land.land.srrun #srFigBox,html body.land.land.land.land.land.srrun #stretchRun .next{pointer-events:auto}
+html body.land.land.land.land.land.srrun #srStop{left:calc(572px + var(--exw));top:-594px;width:101.0px;height:101.0px!important;border-radius:27.2px}
 html body.land.land.land.land.land[data-screen=game] #sticky,html body.land.land.land.land.land[data-screen=game] .bubble{display:none!important}
 html body.land.land.land.land.land[data-screen=game] #gameField{display:block;position:absolute;left:77.7px;top:155.3px;width:calc(1048.5px + var(--dw) * 1.9417px);height:613.6px;border:5.8px dashed #C9C2B2;border-radius:35.0px;background:rgba(255,255,255,.4);box-sizing:border-box}
 html body.land.land.land.land.land[data-screen=game] #chickBtn{left:calc(485.4px + var(--dw) * 0.9709px);top:574.8px;transform-origin:0 0;scale:0.5296;transform:none;transition:transform .25s ease}
@@ -176,7 +180,6 @@ html body.tab.tab.tab.tab.tab #home .spark.s1{left:840px;top:140px;width:34px;he
 html body.tab.tab.tab.tab.tab #home .spark.s2{left:1176px;top:602px;width:26px;height:26px}
 html body.tab.tab.tab.tab.tab #home .today-n{position:absolute;left:1040px;top:632px;font:700 24px var(--fd);color:var(--ink);transform:rotate(-3deg);white-space:nowrap}
 html body.tab.tab.tab.tab.tab #home .today-n:not(:empty)::before{content:'';position:absolute;left:66px;top:-64px;width:56px;height:46px;border:2.5px solid var(--ink);border-color:var(--ink) var(--ink) transparent transparent;border-radius:0 60px 0 0;transform:rotate(18deg)}
-html body.tab.tab.tab.tab.tab.srrun #chickBtn{left:1130px;top:430px;transform-origin:0 0;transform:scale(.5)}
 html body.tab.tab.tab.tab.tab #stretchDone .btns{flex-wrap:wrap}
 html body.tab.tab.tab.tab.tab #stretchDone #sdMark{flex:1 1 100%}
 html body.tab.tab.tab.tab.tab #sioPal{display:block;width:62px;top:24px;left:calc(330px + var(--sx,.5) * (var(--sw) - 960px));font-size:22px;transition:left 2.2s ease-in-out;z-index:6;translate:none}

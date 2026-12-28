@@ -704,11 +704,11 @@ let game = null;
 function openGame(from) {
   game = { from, prevScreen: screen, score: 0, end: 0, running: false, seeds: [], spawn: 0, timer: 0 };
   $('#' + screen).hidden = true; $('#desk').hidden = true; $('#game').hidden = false;
-  $('#gScore').textContent = 0; $('#gTime').textContent = 60; $('#gBest').textContent = S.best || 0;
+  $('#gScore').textContent = 0; gTime(60); $('#gBest').textContent = S.best || 0;
   $('#gStart').hidden = false; $('#gStart').textContent = 'Start'; $('#gSkip').textContent = 'Skip';
   $('#gameHelp').textContent = 'Tap a seed and he hops over to peck it. Gold seeds are worth 3!';
   bubble('Feeling a little peckish?');
-  const prev = screen; screen = 'game'; renderChick(); screen = 'game'; game.prevScreen = prev;
+  const prev = screen; screen = 'game'; document.body.dataset.screen = 'game'; renderChick(); screen = 'game'; game.prevScreen = prev;
 }
 $('#stGame').addEventListener('click', () => openGame('study'));
 $('#sdGame').addEventListener('click', () => openGame('stretch'));
@@ -720,20 +720,24 @@ $('#gStart').addEventListener('click', () => {
 $('#gSkip').addEventListener('click', () => endGame());
 function startGame() {
   const g = game; $('#bubble').style.opacity = 0; g.running = true; g.score = 0; g.end = Date.now() + 60000; $('#gStart').hidden = true; $('#gScore').textContent = 0;
-  g.spawn = setInterval(spawnSeed, 850); spawnSeed(); spawnSeed();
+  g.spawn = setInterval(spawnSeed, gField() ? 520 : 850); spawnSeed(); spawnSeed(); if (gField()) { for (let i = 0; i < 6; i++) spawnSeed(); }
   g.timer = setInterval(() => {
-    const left = Math.max(0, Math.ceil((g.end - Date.now()) / 1000)); $('#gTime').textContent = left;
+    const left = Math.max(0, Math.ceil((g.end - Date.now()) / 1000)); gTime(left);
     const now = Date.now();
     g.seeds = g.seeds.filter(s => { if (now > s.until) { s.el.remove(); return false; } return true; });
     if (left <= 0) finishGame();
   }, 200);
 }
+function gTime(n) { $('#gTime').innerHTML = Math.floor(n / 60) + ':<span class="sec">' + String(n % 60).padStart(2, '0') + '</span>'; }
+// Phone: seeds are scattered all over the dashed field, like the design board
+const gField = () => { const f = $('#gameField'); return f && f.offsetWidth ? f : null; };
 function spawnSeed() {
-  const g = game; if (!g || !g.running || g.seeds.length >= 6) return;
+  const g = game, F = gField(); if (!g || !g.running || g.seeds.length >= (F ? 13 : 6)) return;
   const gold = Math.random() < .13, el = document.createElement('button');
   const P = document.body.classList.contains('portrait');
-  const x = P ? 110 + Math.random() * 520 : 30 + Math.random() * 450, y = P ? 470 + Math.random() * 110 : 600 + Math.random() * 150;
-  el.className = 'seed' + (gold ? ' gold' : ''); el.style.left = x + 'px'; el.style.top = y + 'px';
+  let x = P ? 110 + Math.random() * 520 : 30 + Math.random() * 450, y = P ? 470 + Math.random() * 110 : 600 + Math.random() * 150;
+  if (F) { x = F.offsetLeft + 16 + Math.random() * (F.offsetWidth - 90); y = F.offsetTop + 16 + Math.random() * (F.offsetHeight - 260); }
+  el.className = 'seed' + (gold ? ' gold' : ''); el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.setProperty('--r', Math.round(Math.random() * 80 - 40) + 'deg');
   el.setAttribute('aria-label', gold ? 'Gold seed, worth 3' : 'Seed');
   el.innerHTML = '<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 2 C16 8 17 18 10 24 C3 18 4 8 10 2Z"/></svg>';
   const s = { el, x, gold, until: Date.now() + 4200 + Math.random() * 1500 }; g.seeds.push(s);
@@ -747,8 +751,9 @@ function peck(s) {
   tone(s.gold ? 988 : 784, .12, .12);
   const pop = document.createElement('div'); pop.className = 'plus'; pop.textContent = '+' + pts; pop.style.left = s.el.style.left; pop.style.top = s.el.style.top;
   $('#seedField').appendChild(pop); setTimeout(() => pop.remove(), 700); s.el.remove();
-  const cx = document.body.classList.contains('portrait') ? 400 : 292;
-  const dx = document.body.classList.contains('portrait') ? Math.max(-190, Math.min(190, s.x + 14 - cx)) : Math.max(-140, Math.min(50, s.x + 14 - cx));
+  const F = gField(), cx = F ? F.offsetLeft + F.offsetWidth / 2 - 14 : document.body.classList.contains('portrait') ? 400 : 292;
+  const lim = F ? F.offsetWidth / 2 - 110 : 190;
+  const dx = document.body.classList.contains('portrait') ? Math.max(-lim, Math.min(lim, s.x + 14 - cx)) : Math.max(-140, Math.min(50, s.x + 14 - cx));
   const cb = $('#chickBtn'); cb.style.transform = `translateX(${dx}px)`;
   clearTimeout(overrideTimer); overrideMode = 'jump'; renderChick();
   overrideTimer = setTimeout(() => { overrideMode = null; renderChick(); }, 700);
@@ -767,7 +772,7 @@ function endGame(silent) {
   g.seeds.forEach(s => s.el.remove()); $('#seedField').innerHTML = ''; $('#chickBtn').style.transform = ''; $('#bubble').style.opacity = '';
   game = null; $('#game').hidden = true;
   if (silent) return;
-  screen = g.prevScreen; $('#' + screen).hidden = false; $('#desk').hidden = screen !== 'study';
+  screen = g.prevScreen; document.body.dataset.screen = screen; $('#' + screen).hidden = false; $('#desk').hidden = screen !== 'study';
   if (screen === 'study' && stRun) bubble('Nest time, take a break.');
   renderChick(true);
 }

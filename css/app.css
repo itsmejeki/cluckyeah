@@ -695,3 +695,6 @@ body[data-screen=study]:not(.srrun) #chickBtn::after{display:none}
 .fig-box.rest #srFig{background:none}
 .rt-fig,.pv-fig,.next-fig{object-position:50% 90%;background:radial-gradient(ellipse 38% 9% at 50% 91%,rgba(30,34,48,.16) 96%,transparent 100%) no-repeat}
 span.rt-fig{background:none}
+#gameField{display:none}
+.gold-note{display:none}
+#gTime .sec{color:var(--coral);font-size:inherit}

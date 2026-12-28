@@ -215,6 +215,25 @@ html body.tall.portrait.portrait.portrait.portrait[data-screen=breathe]:has(#bre
 html body.tall.portrait.portrait.portrait.portrait[data-screen=breathe]:has(#breatheSetup:not([hidden])) .bubble{left:438.8px;width:334.0px;top:302.9px}
 html body.tall.portrait.portrait.portrait.portrait #breatheSetup>.ttl{left:259.8px;width:219.6px;top:calc((-231px + var(--d) * -1px) * 1.3391)}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=breathe]:has(#breatheSetup:not([hidden])) #sioPal{display:block;width:124.3px;top:calc(614.8px + var(--d) * 1.942px);left:calc(446.6px + var(--sx,.5) * 201.9px);font-size:38.8px;transition:left 2.2s ease-in-out}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=game] #gameField{display:block;position:absolute;left:66.0px;top:163.1px;width:706.8px;height:calc(912.6px + var(--d) * 1.942px);border:5.8px dashed #C9C2B2;border-radius:35.0px;background:rgba(255,255,255,.4);box-sizing:border-box}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=game] #sticky,html body.tall.portrait.portrait.portrait.portrait[data-screen=game] .bubble,html body.tall.portrait.portrait.portrait.portrait[data-screen=game] #sioPal{display:none!important}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=game] #chickBtn{left:310.7px;top:calc(813.6px + var(--d) * 1.942px);transform-origin:0 0;scale:0.6472;transition:transform .25s ease}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=game] .seed{width:66.0px;height:58.3px;margin:-15.5px 0 0 -15.5px}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=game] .seed svg{display:none}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=game] .seed::before{content:'';width:31.1px;height:21.4px;border-radius:50%;background:#8A5A2B;border:3.9px solid #5C3A1A;transform:rotate(var(--r,20deg));box-sizing:content-box}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=game] .seed.gold::before{width:42.7px;height:29.1px;background:#F5C542;border-color:#B8860B}
+html body.tall.portrait.portrait.portrait.portrait #gameCard{zoom:1.45;left:61.6px;top:788.8px;width:455.3px;right:auto;bottom:auto;transform:none;max-height:none;height:auto}
+html body.tall.portrait.portrait.portrait.portrait #gameCard{top:calc((589px + var(--d) * 1px) * 1.3391);padding:24.1px;gap:10.7px}
+html body.tall.portrait.portrait.portrait.portrait #gameCard .g-head{display:flex;align-items:center;justify-content:space-between;gap:10.7px}
+html body.tall.portrait.portrait.portrait.portrait #gameCard h1{font-size:34.8px;margin:0}
+html body.tall.portrait.portrait.portrait.portrait #gameCard .gold-note{display:inline;font-size:18.7px}
+html body.tall.portrait.portrait.portrait.portrait #gameCard #gameHelp{display:none}
+html body.tall.portrait.portrait.portrait.portrait #gameCard .stats{gap:10.7px}
+html body.tall.portrait.portrait.portrait.portrait #gameCard .stats>div{padding:10.7px 5.4px;border-radius:16.1px}
+html body.tall.portrait.portrait.portrait.portrait #gameCard .stats b{font-size:34.8px}
+html body.tall.portrait.portrait.portrait.portrait #gameCard .stats span{font-size:17.4px}
+html body.tall.portrait.portrait.portrait.portrait #gameCard .row.btns{margin-top:8.0px}
+html body.tall.portrait.portrait.portrait.portrait #gameCard .big{min-height:67.0px;font-size:24.1px}
 /* Changes made from the preview page */
 html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}
 html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}

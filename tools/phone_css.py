@@ -115,6 +115,8 @@ a(f"{P} #ocCard .oc-scroll{{display:flex;flex-direction:column;gap:{6}px;flex:1 
 a(f"{P} #ocCard>.row.btns{{flex:0 0 auto;margin-top:{4}px}}")
 a(f"{P} #ocCard>.badges{{flex:0 0 auto;margin-top:{4}px}}")
 a(f"{P} #ocCard>.oc-head,{P} #ocCard>.stats{{flex:0 0 auto}}")
+a(f"{P} #ocCard .stats>div{{justify-content:center;text-align:center;gap:{3*f/Z:.1f}px;padding:{8*f/Z:.1f}px {4*f/Z:.1f}px}}")
+a(f"{P} #ocCard .stats span{{font-size:{12.5*f/Z:.1f}px;line-height:1.15;white-space:nowrap}}")
 # Our chick: the next-outfit note moves up beside the sticky note, under the bubble
 OC = f"{P}[data-screen=ourchick]"
 a(f"{O}[data-screen=ourchick] .bubble{{top:{m(76)}}}")

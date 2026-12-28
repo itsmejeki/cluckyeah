@@ -687,3 +687,6 @@ select.chip-menu.picked,select#daySel.picked{background-color:#9ED9B0!important;
 #sioPal{isolation:isolate}
 #sioPal.jump::after,#sioPal.tapped::after{animation:sp-shadow .7s cubic-bezier(.3,.7,.4,1)}
 @keyframes sp-shadow{35%{transform:scale(.6);opacity:.6}}
+/* a soft solid shadow under the chick (or egg) wherever he sits on his note */
+#chickBtn::after{content:'';position:absolute;z-index:-1;left:20%;width:60%;bottom:1.5%;height:8%;border-radius:50%;background:rgba(30,34,48,.16);pointer-events:none}
+body[data-screen=study]:not(.srrun) #chickBtn::after{display:none}

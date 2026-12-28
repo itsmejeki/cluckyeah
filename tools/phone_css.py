@@ -232,7 +232,6 @@ def big_note(card, CT, STH, CW, tagsel=None, scr="study", desk=True, SPW=84):
     if not desk:
         CY = STT + STH - 2 - CW*1.15
         a(f"{SR} #chickBtn{{left:{m(20+(STW-CW)/2)};top:{md(CY,1)};transform:scale({CS*f:.4f})}}")
-        a(f"{SR} #sticky::after{{content:'';position:absolute;left:50%;width:{m(CW*.8)};margin-left:{m(-CW*.4)};bottom:{m(22)};height:{m(16)};border-radius:50%;background:rgba(30,34,48,.16)}}")
     if desk: a(f"{SR} #desk{{left:{m(20+(STW-CW)/2)};top:{md(CY+48*CW/120,1)};transform:scale({CS*f:.4f})}}")
     if desk: a(f"{SR} #desk::after{{content:'';position:absolute;z-index:-1;left:4%;width:92%;bottom:-14px;height:26px;border-radius:50%;background:rgba(30,34,48,.16)}}")
     SMID = STT + 75              # bubble and banner sit up by the top of the note

@@ -127,6 +127,12 @@ a(f"{P} #ocCard #ocOutfit .no-text span{{font-size:{11.5*f/Z:.1f}px}}")
 a(f"{P} #ocCard #ocOutfit .no-dots{{margin:{3*f/Z:.1f}px 0 0}}")
 a(f"{P} #ocCard #ocOutfit .no-dots i{{height:{6*f/Z:.1f}px}}")
 a(f"{P} #ocCard #ocOutfit .no-text small{{display:none}}")
+# Banner style: a green ribbon with notched ends
+a(f"{P} #ocCard #ocOutfit{{background:#9ED9B0;border:0;border-radius:0;box-shadow:none;padding-left:{15*f/Z:.1f}px;padding-right:{14*f/Z:.1f}px;gap:{6*f/Z:.1f}px;clip-path:polygon(0 0,100% 0,calc(100% - {9*f/Z:.1f}px) 50%,100% 100%,0 100%,{9*f/Z:.1f}px 50%);filter:none}}")
+a(f"{P} #ocCard #ocOutfit .no-dots i{{background:rgba(30,34,48,.18)}}")
+a(f"{P} #ocCard #ocOutfit .no-dots i.on{{background:var(--ink)}}")
+a(f"{P} #ocCard #ocOutfit .no-icon{{background:#fff}}")
+a(f"{P} #ocCard #ocOutfit .no-text b{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:{13.5*f/Z:.1f}px}}")
 a(f"{P} #ocCard .oc-stage{{display:none}}")
 # Settings sheet: wide and readable like the mockup, scrolls if it needs to
 a("body.portrait .sheet{transform:none;zoom:calc(var(--pz) * .72);width:calc(94vw / (var(--pz) * .72));max-height:calc(90vh / (var(--pz) * .72));overflow-y:auto;margin-bottom:calc(3vw / (var(--pz) * .72));background:var(--card)}")

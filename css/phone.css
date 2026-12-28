@@ -111,6 +111,11 @@ html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-text sp
 html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-dots{margin:4.0px 0 0}
 html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-dots i{height:8.0px}
 html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-text small{display:none}
+html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit{background:#9ED9B0;border:0;border-radius:0;box-shadow:none;padding-left:20.1px;padding-right:18.7px;gap:8.0px;clip-path:polygon(0 0,100% 0,calc(100% - 12.1px) 50%,100% 100%,0 100%,12.1px 50%);filter:none}
+html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-dots i{background:rgba(30,34,48,.18)}
+html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-dots i.on{background:var(--ink)}
+html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-icon{background:#fff}
+html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-text b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18.1px}
 html body.tall.portrait.portrait.portrait.portrait #ocCard .oc-stage{display:none}
 body.portrait .sheet{transform:none;zoom:calc(var(--pz) * .72);width:calc(94vw / (var(--pz) * .72));max-height:calc(90vh / (var(--pz) * .72));overflow-y:auto;margin-bottom:calc(3vw / (var(--pz) * .72));background:var(--card)}
 body.portrait .sheet>.pp,body.portrait .sheet>.ps{display:none}

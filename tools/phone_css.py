@@ -119,7 +119,7 @@ a(f"{P} #ocCard .stats>div{{justify-content:center;text-align:center;gap:{3*f/Z:
 a(f"{P} #ocCard .stats span{{font-size:{12.5*f/Z:.1f}px;line-height:1.15;white-space:nowrap}}")
 # Our chick: the next-outfit note moves up beside the sticky note, under the bubble
 OC = f"{P}[data-screen=ourchick]"
-a(f"{P} #ocCard #ocOutfit{{position:absolute;z-index:2;left:{(176-36)*f/Z:.1f}px;top:{(164+5-238)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;padding:{6*f/Z:.1f}px {9*f/Z:.1f}px;gap:{8*f/Z:.1f}px;border:{2*f/Z:.1f}px solid var(--ink);border-radius:{12*f/Z:.1f}px;box-shadow:{2*f/Z:.1f}px {3*f/Z:.1f}px 0 var(--ink)}}")
+a(f"{P} #ocCard #ocOutfit{{position:absolute;z-index:2;left:{(188-36)*f/Z:.1f}px;top:{(164+5-238)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;padding:{6*f/Z:.1f}px {9*f/Z:.1f}px;gap:{8*f/Z:.1f}px;border:{2*f/Z:.1f}px solid var(--ink);border-radius:{12*f/Z:.1f}px;box-shadow:{2*f/Z:.1f}px {3*f/Z:.1f}px 0 var(--ink)}}")
 a(f"{P} #ocCard #ocOutfit .no-icon{{width:{36*f/Z:.1f}px;height:{36*f/Z:.1f}px;border-width:{2*f/Z:.1f}px;border-radius:{9*f/Z:.1f}px}}")
 a(f"{P} #ocCard #ocOutfit .no-icon svg{{width:{28*f/Z:.1f}px;height:{28*f/Z:.1f}px}}")
 a(f"{P} #ocCard #ocOutfit .no-text{{gap:0;min-width:0}}")
@@ -202,7 +202,7 @@ MID=164; GAP=10
 a(f"{O}[data-screen=stretch] .bubble,{O}[data-screen=study] .bubble,{O}[data-screen=breathe] .bubble,{O}[data-screen=ourchick] .bubble{{top:{m(MID-GAP/2)};transform:translateY(-100%)}}")
 BT=MID+GAP/2
 for _c,_t in [("#stretchSetup",247),("#stretchDone",248),("#studySetup",238),("#studyRun",248),("#studyDone",248),("#breatheSetup",238),("#breatheRun",248)]:
-    a(f"{P} {_c}>.ttl{{position:absolute;z-index:2;left:{(176-36)*f/Z:.1f}px;top:{(BT-_t)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;margin:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{1*f/Z:.1f}px;min-height:{50*f/Z:.1f}px;background:#9ED9B0;padding:{6*f/Z:.1f}px {16*f/Z:.1f}px;clip-path:polygon(0 0,100% 0,calc(100% - {9*f/Z:.1f}px) 50%,100% 100%,0 100%,{9*f/Z:.1f}px 50%)}}")
+    a(f"{P} {_c}>.ttl{{position:absolute;z-index:2;left:{(188-36)*f/Z:.1f}px;top:{(BT-_t)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;margin:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{1*f/Z:.1f}px;min-height:{50*f/Z:.1f}px;background:#9ED9B0;padding:{6*f/Z:.1f}px {16*f/Z:.1f}px;clip-path:polygon(0 0,100% 0,calc(100% - {9*f/Z:.1f}px) 50%,100% 100%,0 100%,{9*f/Z:.1f}px 50%)}}")
 T=f"{P} .main-card>.ttl"
 a(f"{T} .head-row{{display:flex;flex-direction:column;align-items:flex-start;gap:{1*f/Z:.1f}px;margin:0;padding:0;flex-wrap:nowrap}}")
 a(f"{T} h1,{T} .tag-tape{{font-family:var(--fd);font-weight:700;font-size:{19*f/Z:.1f}px;line-height:1.05;margin:0;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}")

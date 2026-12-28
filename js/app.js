@@ -1150,3 +1150,41 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
     build();
   });
 })();
+
+// Phone, study timer: a little Siopao buddy walks around beside the chick, jumps now and then, shows his feelings, and reacts when tapped
+(function () {
+  const stage = document.getElementById('stage'); if (!stage) return;
+  const pal = document.createElement('button');
+  pal.id = 'sioPal'; pal.type = 'button'; pal.setAttribute('aria-label', 'Siopao, tap to play');
+  pal.innerHTML = '<span class="sp-emote" aria-hidden="true"></span><span class="sp-body"></span>';
+  stage.appendChild(pal);
+  fetch('assets/siopao.svg').then(r => r.text()).then(t => { pal.querySelector('.sp-body').innerHTML = t; }).catch(() => {});
+  const emo = pal.querySelector('.sp-emote');
+  const EMOTES = ['♥', '♪', '!', '?', '✿', 'z', '★', '☺'];
+  const on = () => document.body.classList.contains('tall') && document.body.classList.contains('portrait') &&
+    document.body.dataset.screen === 'study' && !document.getElementById('studyRun').hidden;
+  const calm = () => document.body.classList.contains('saver') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let x = 0.5, busy = false;
+  const setX = v => { const dir = v < x ? -1 : 1; x = v; pal.style.setProperty('--sx', x.toFixed(3)); pal.classList.toggle('face-l', dir < 0); };
+  const play = (cls, ms) => { pal.classList.add(cls); setTimeout(() => pal.classList.remove(cls), ms); };
+  const emote = ch => { emo.textContent = ch; play('show-emote', 1600); };
+  const actions = [
+    () => { pal.classList.add('walking'); setX(Math.random()); setTimeout(() => pal.classList.remove('walking'), 2200); },
+    () => play('jump', 700),
+    () => { play('jump', 700); emote('♪'); },
+    () => play('wiggle', 900),
+    () => emote(EMOTES[Math.floor(Math.random() * EMOTES.length)]),
+    () => { play('sleepy', 2400); emote('z'); },
+    () => play('blink', 300)
+  ];
+  const tick = () => {
+    if (on() && !calm() && !busy) actions[Math.floor(Math.random() * actions.length)]();
+    setTimeout(tick, 2200 + Math.random() * 2600);
+  };
+  setTimeout(tick, 1500);
+  pal.addEventListener('click', () => {
+    busy = true; pal.classList.remove('walking', 'sleepy');
+    play('tapped', 800); emote(['♥', '!', '☺', '★'][Math.floor(Math.random() * 4)]);
+    setTimeout(() => { busy = false; }, 900);
+  });
+})();

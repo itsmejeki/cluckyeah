@@ -198,6 +198,7 @@ html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#study
 html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) .bubble{left:438.8px;width:334.0px;top:299.0px}
 html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl{left:259.8px;width:219.6px;top:calc((-379px + var(--d) * -1px) * 1.3391)}
 html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl #stTag{font-size:21.4px}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #sioPal{display:block;width:120.4px;top:calc(830.0px + var(--d) * 1.942px);left:calc(446.6px + var(--sx,.5) * 205.8px);font-size:38.8px;transition:left 2.2s ease-in-out}
 /* Changes made from the preview page */
 html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}
 html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}

@@ -666,3 +666,20 @@ body.phone .chip-menu[hidden]{display:none}
 .oc-scroll{display:contents}
 .ttl{display:contents}
 select.chip-menu.picked,select#daySel.picked{background-color:#9ED9B0!important;border-color:var(--ink);font-weight:700;box-shadow:2px 3px 0 var(--ink);transition:background-color .25s,box-shadow .25s}
+#sioPal{display:none;position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:3}
+#sioPal .sp-body{display:block;width:100%;transition:transform .35s}
+#sioPal .sp-body svg{display:block;width:100%;height:auto;overflow:visible}
+#sioPal.face-l .sp-body{transform:scaleX(-1)}
+#sioPal .sp-emote{position:absolute;left:50%;top:-6%;transform:translate(-50%,0) scale(0);font:700 1em/1 var(--fd);color:var(--coral);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none}
+#sioPal.show-emote .sp-emote{transform:translate(-50%,-90%) scale(1);opacity:1}
+#sioPal.walking .sp-body svg{animation:sp-waddle .32s ease-in-out infinite alternate}
+#sioPal.jump .sp-body svg,#sioPal.tapped .sp-body svg{animation:sp-jump .7s cubic-bezier(.3,.7,.4,1)}
+#sioPal.tapped .sp-body svg{animation:sp-jump .45s cubic-bezier(.3,.7,.4,1) 2}
+#sioPal.wiggle .sp-body svg{animation:sp-wiggle .3s ease-in-out 3}
+#sioPal.sleepy .sp-body svg{animation:sp-sleepy 1.2s ease-in-out 2}
+#sioPal.blink .ey{transform-box:fill-box;transform-origin:center;transform:scaleY(.15)}
+@keyframes sp-waddle{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-4%)}}
+@keyframes sp-jump{0%{transform:translateY(0) scale(1.08,.9)}35%{transform:translateY(-38%) scale(.94,1.06)}70%{transform:translateY(0) scale(1.08,.9)}100%{transform:none}}
+@keyframes sp-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes sp-sleepy{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.94) translateY(3%)}}
+@media (prefers-reduced-motion:reduce){#sioPal .sp-body svg{animation:none!important}}

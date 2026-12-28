@@ -243,6 +243,9 @@ def big_note(card, CT, STH, CW, tagsel=None, scr="study", desk=True, SPW=84):
 big_note("#studyRun", 543, 400, 180, "#stTag")
 big_note("#studySetup", 445, 302, 160)
 big_note("#breatheSetup", 397, 263, 130, scr="breathe", desk=False, SPW=64)
+big_note("#stretchDone", 571, 437, 180, scr="stretch", desk=False, SPW=72)
+a(f"{P} #stretchDone .row.btns{{flex-wrap:wrap}}")
+a(f"{P} #stretchDone #sdMark{{flex:1 1 100%}}")
 # Peck the seeds (design board "NbPhoneGame"): a dashed field full of seeds, the chick pecking at its bottom, a compact card below
 G = f"{P}[data-screen=game]"
 a(f"{G} #gameField{{display:block;position:absolute;left:{m(34)};top:{m(84)};width:{m(364)};height:{md(551,1)};border:{m(3)} dashed #C9C2B2;border-radius:{m(18)};background:rgba(255,255,255,.4);box-sizing:border-box}}")

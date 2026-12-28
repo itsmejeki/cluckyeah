@@ -215,6 +215,15 @@ html body.tall.portrait.portrait.portrait.portrait[data-screen=breathe]:has(#bre
 html body.tall.portrait.portrait.portrait.portrait[data-screen=breathe]:has(#breatheSetup:not([hidden])) .bubble{left:438.8px;width:334.0px;top:302.9px}
 html body.tall.portrait.portrait.portrait.portrait #breatheSetup>.ttl{left:259.8px;width:219.6px;top:calc((-231px + var(--d) * -1px) * 1.3391)}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=breathe]:has(#breatheSetup:not([hidden])) #sioPal{display:block;width:124.3px;top:calc(614.8px + var(--d) * 1.942px);left:calc(446.6px + var(--sx,.5) * 201.9px);font-size:38.8px;transition:left 2.2s ease-in-out}
+html body.tall.portrait.portrait.portrait.portrait #stretchDone{top:calc((571px + var(--d) * 1px) * 1.3391)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=stretch]:has(#stretchDone:not([hidden])) #sticky{left:38.8px;top:167.0px;width:380.6px;height:calc(899.0px + var(--d) * 1.942px)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=stretch]:has(#stretchDone:not([hidden])) #chickBtn{left:54.4px;top:calc(648.5px + var(--d) * 1.942px);transform:scale(1.0591)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=stretch]:has(#stretchDone:not([hidden])) #chickBtn{left:54.4px;top:calc(660.2px + var(--d) * 1.942px);transform:scale(1.0591)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=stretch]:has(#stretchDone:not([hidden])) .bubble{left:438.8px;width:334.0px;top:302.9px}
+html body.tall.portrait.portrait.portrait.portrait #stretchDone>.ttl{left:259.8px;width:219.6px;top:calc((-405px + var(--d) * -1px) * 1.3391)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=stretch]:has(#stretchDone:not([hidden])) #sioPal{display:block;width:139.8px;top:calc(938.4px + var(--d) * 1.942px);left:calc(446.6px + var(--sx,.5) * 186.4px);font-size:38.8px;transition:left 2.2s ease-in-out}
+html body.tall.portrait.portrait.portrait.portrait #stretchDone .row.btns{flex-wrap:wrap}
+html body.tall.portrait.portrait.portrait.portrait #stretchDone #sdMark{flex:1 1 100%}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=game] #gameField{display:block;position:absolute;left:66.0px;top:163.1px;width:706.8px;height:calc(1069.9px + var(--d) * 1.942px);border:5.8px dashed #C9C2B2;border-radius:35.0px;background:rgba(255,255,255,.4);box-sizing:border-box}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=game] #sticky,html body.tall.portrait.portrait.portrait.portrait[data-screen=game] .bubble,html body.tall.portrait.portrait.portrait.portrait[data-screen=game] #sioPal{display:none!important}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=game] #chickBtn{left:310.7px;top:calc(970.9px + var(--d) * 1.942px);transform-origin:0 0;scale:0.6472;transition:transform .25s ease}

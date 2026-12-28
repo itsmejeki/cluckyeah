@@ -747,4 +747,7 @@ body.tab.srrun #stretchRun .btns{width:660px}
 body.tab.srrun #srStop{position:static;width:auto;height:88px!important;padding:0 18px;border-radius:18px;background:var(--card);border-color:var(--ink);color:var(--ink);font-size:32px;flex:1}
 body.tab.srrun #srStop::before,body.tab.srrun #srStop::after{display:none}
 body.tab.srrun #srFeel{font-size:22px;display:inline-block;max-width:396px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.tab.srrun #chickBtn{left:1130px;top:478px}
+/* Under the hood moves (tablet 1280×800), used on every sideways screen */
+body.srrun:not(.portrait) #chickBtn{left:1063px;top:462px}
+body.srrun:not(.portrait) #stretchRun .next{height:131px}
+body.tab.srrun #stretchRun .next{top:332px}

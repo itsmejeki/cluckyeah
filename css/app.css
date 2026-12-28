@@ -690,3 +690,8 @@ select.chip-menu.picked,select#daySel.picked{background-color:#9ED9B0!important;
 /* a soft solid shadow under the chick (or egg) wherever he sits on his note */
 #chickBtn::after{content:'';position:absolute;z-index:-1;left:20%;width:60%;bottom:1.5%;height:8%;border-radius:50%;background:rgba(30,34,48,.16);pointer-events:none}
 body[data-screen=study]:not(.srrun) #chickBtn::after{display:none}
+/* stretch figures stand on a soft solid shadow, like the chick and Siopao */
+#srFig{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:50% 96%;background:radial-gradient(ellipse 30% 4.5% at 50% 97%,rgba(30,34,48,.16) 97%,transparent 100%) no-repeat}
+.fig-box.rest #srFig{background:none}
+.rt-fig,.pv-fig,.next-fig{object-position:50% 90%;background:radial-gradient(ellipse 38% 9% at 50% 91%,rgba(30,34,48,.16) 96%,transparent 100%) no-repeat}
+span.rt-fig{background:none}

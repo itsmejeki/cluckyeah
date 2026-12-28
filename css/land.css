@@ -1,0 +1,182 @@
+/* Phone held sideways, built from the design board's landscape phone pages (915 x 412). */
+html body.land.land.land.land.land #stage>:not(.topbar){translate:none}
+html body.land.land.land.land.land .topbar{left:0;top:0;width:var(--sw);height:132.0px;transform:none;padding:0;border-bottom:3px solid var(--line, #E2DED4);background:var(--paper)}
+html body.land.land.land.land.land .brand{position:absolute;left:27.2px;top:23.3px;gap:15.5px;font-size:50.5px;letter-spacing:-.5px}
+html body.land.land.land.land.land .brand img{width:85.4px;height:85.4px}
+html body.land.land.land.land.land .top-right{position:absolute;right:27.2px;top:15.5px;gap:15.5px}
+html body.land.land.land.land.land .top-right>.iconbtn{display:none}
+html body.land.land.land.land.land .top-right>#themeBtn,html body.land.land.land.land.land .top-right>#setBtn,html body.land.land.land.land.land .top-right>#menuBtn{display:flex;width:101.0px;height:101.0px;border-radius:27.2px}
+html body.land.land.land.land.land .top-right svg{width:50.5px;height:50.5px}
+html body.land.land.land.land.land #topMenu:not([hidden]){display:flex;flex-direction:column;position:absolute;right:27.2px;top:124.3px;width:427.2px;padding:15.5px;gap:7.8px;z-index:20}
+html body.land.land.land.land.land #topMenu button{position:relative;text-align:left;font-family:var(--fd);font-weight:600;font-size:33.0px;padding:19.4px 27.2px;border-radius:19.4px;color:var(--ink);background:none}
+html body.land.land.land.land.land #topMenu button:active{background:var(--note)}
+html body.land.land.land.land.land #topMenu [data-m=set]{display:none}
+html body.land.land.land.land.land .bubble{box-sizing:border-box;padding:19.4px 27.2px;font-size:33.0px;line-height:1.25;min-height:0;transform:translateY(-100%);text-align:center}
+html body.land.land.land.land.land .bubble>.pp{border-width:5.8px;border-radius:46.6px;box-shadow:5.8px 7.8px 0 rgba(30,34,48,.18)}
+html body.land.land.land.land.land .bubble .tail{display:none}
+html body.land.land.land.land.land .bubble::before,html body.land.land.land.land.land .bubble::after{content:'';position:absolute;z-index:1;clip-path:polygon(0 0,100% 0,50% 100%)}
+html body.land.land.land.land.land .bubble::before{left:calc(50% - 21.4px);top:100%;width:42.7px;height:29.1px;background:var(--ink)}
+html body.land.land.land.land.land .bubble::after{left:calc(50% - 19.4px);top:calc(100% - 7.8px);width:38.8px;height:27.2px;background:var(--bub)}
+html body.land.land.land.land.land #bubbleText{position:relative;z-index:2;font-weight:600;max-height:none;overflow:visible}
+html body.land.land.land.land.land .bubble.len-m{font-size:30.1px}
+html body.land.land.land.land.land .bubble.len-l{font-size:27.2px}
+html body.land.land.land.land.land #home .clock-card{position:absolute;left:0;top:0;width:var(--sw);height:var(--sh);transform:none;padding:0;background:none;box-shadow:none;display:block}
+html body.land.land.land.land.land #home .clock-card>*{position:absolute}
+html body.land.land.land.land.land #home .week,html body.land.land.land.land.land #home .row.center,html body.land.land.land.land.land #home .grow,html body.land.land.land.land.land #home .summary,html body.land.land.land.land.land #home .home-deco{display:none}
+html body.land.land.land.land.land #home .date-tape{left:120.4px;top:182.5px;font-size:31.1px;padding:11.7px 38.8px;height:auto}
+html body.land.land.land.land.land #home .clock{left:108.7px;top:240.8px;font-size:248.5px;letter-spacing:-7.8px;line-height:1;align-items:flex-end;background:none;padding:0;display:flex}
+html body.land.land.land.land.land #home .clock .sec,html body.land.land.land.land.land #home .clock .c.sec{font-size:.69em;margin-bottom:11.7px}
+html body.land.land.land.land.land #home .clock .ampm{position:absolute;left:100%;top:33.0px;margin:0 0 0 11.7px;font-size:50.5px;padding:3.9px 23.3px;transform:rotate(4deg);letter-spacing:0}
+html body.land.land.land.land.land #home .clock.long{font-size:217.5px;top:260.2px}
+html body.land.land.land.land.land #home .wx-line{left:108.7px;top:489.3px;font-size:36.9px}
+html body.land.land.land.land.land #home .wx-line .hl{padding:3.9px 23.3px}
+html body.land.land.land.land.land #home .wx-line svg{width:38.8px;height:38.8px}
+html body.land.land.land.land.land #home .modes{position:absolute;left:101.0px;top:625.2px;width:auto;display:flex;gap:23.3px}
+html body.land.land.land.land.land #home .mode{flex:none;height:124.3px;font-size:42.7px;border-radius:42.7px;border-width:3px;gap:19.4px}
+html body.land.land.land.land.land #home .mode svg{width:46.6px;height:46.6px}
+html body.land.land.land.land.land #home .mode.primary{width:330.1px;font-size:46.6px}
+html body.land.land.land.land.land #home .mode:nth-child(2){width:291.3px}
+html body.land.land.land.land.land #home .mode:nth-child(3){width:310.7px}
+html body.land.land.land.land.land[data-screen=home] #sticky{left:calc(1161.2px + var(--dw) * 1.9417px);top:163.1px;width:563.1px;height:609.7px;transform:rotate(1.5deg)}
+html body.land.land.land.land.land[data-screen=home] #sticky::before{width:213.6px;height:50.5px;top:-23.3px;margin-left:-106.8px;left:281.6px;transform:rotate(-4.5deg)}
+html body.land.land.land.land.land[data-screen=home] .bubble{left:calc(1219.4px + var(--dw) * 1.9417px);top:357.3px;width:450.5px;font-size:35.0px}
+html body.land.land.land.land.land[data-screen=home] #chickBtn{left:calc(1258.3px + var(--dw) * 1.9417px);top:380.6px;transform-origin:0 0;transform:scale(1.1297)}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) #sticky{left:58.3px;top:163.1px;width:497.1px;height:609.7px;transform:rotate(-1.5deg)}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) #sticky::before{width:213.6px;height:46.6px;top:-27.2px;margin-left:-106.8px;transform:rotate(4.5deg)}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .bubble{left:89.3px;top:349.5px;width:435.0px}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) #chickBtn{left:128.2px;top:388.3px;transform-origin:0 0;transform:scale(1.0827)}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) #desk{left:116.5px;top:539.8px;transform-origin:0 0;transform:scale(1.0827)}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card{zoom:1.3;left:448.1px;top:125.5px;bottom:23.9px;width:calc((1126.2px + var(--dw) * 1.9417px) / 1.3);right:auto;max-height:none;height:auto;transform:none;padding:23.9px;box-sizing:border-box;overflow:hidden}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card>.ttl{display:contents}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card h1,html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .ttl h1{font-size:43.3px;margin:0;line-height:1.1}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .sub-note{font-size:20.9px;margin:3.0px 0 9.0px}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .lbl{font-size:22.4px;margin:11.9px 0 6.0px}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .note{font-size:17.9px}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .chip{font-size:20.9px;min-height:41.8px;padding:0 17.9px}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .chip-menu{font-size:22.4px;min-height:47.8px;padding:3.0px 14.9px;margin:3.0px 0 6.0px;border-radius:14.9px}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .big{min-height:68.7px;height:auto;font-size:25.4px;border-radius:32.9px}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .row.btns{gap:14.9px;margin-top:17.9px}
+html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .row{gap:11.9px}
+html body.land.land.land.land.land #studySetup{display:block;columns:2;column-gap:23.9px;column-fill:auto}
+html body.land.land.land.land.land #studySetup>#kindChips + .chip-menu + .lbl{break-before:column}
+html body.land.land.land.land.land #breatheSetup{display:block;columns:2;column-gap:23.9px;column-fill:auto}
+html body.land.land.land.land.land #breatheSetup>.lbl{break-before:column}
+html body.land.land.land.land.land #stretchSetup{display:block;columns:2;column-gap:23.9px;column-fill:auto}
+html body.land.land.land.land.land #routineBox{break-before:column}
+html body.land.land.land.land.land #studySetup>.row.btns,html body.land.land.land.land.land #breatheSetup>.row.btns,html body.land.land.land.land.land #breatheSetup>.note{column-span:all}
+html body.land.land.land.land.land #studySetup>.row.btns,html body.land.land.land.land.land #breatheSetup>.row.btns{position:absolute;left:23.9px;right:23.9px;bottom:23.9px;margin:0}
+html body.land.land.land.land.land #breatheSetup>.note{display:none}
+html body.land.land.land.land.land #studySetup .inner.quote{font-size:19.4px;padding:9.0px 14.9px;margin-top:11.9px}
+html body.land.land.land.land.land #breatheSetup .tip-y{font-size:19.4px;padding:11.9px 14.9px;margin-top:9.0px}
+html body.land.land.land.land.land #stretchSetup>.ttl .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:11.9px}
+html body.land.land.land.land.land #stretchSetup #routineBox{max-height:298.7px;overflow:auto;font-size:19.4px;padding:11.9px 14.9px;margin:0}
+html body.land.land.land.land.land #stretchSetup>.row.btns{margin-top:14.9px}
+html body.land.land.land.land.land #stretchSetup .rt-fig{width:44.8px;height:44.8px}
+html body.land.land.land.land.land #studySetup .inner.quote{display:none}
+html body.land.land.land.land.land #stretchSetup .row:has(#daySel){flex-wrap:wrap}
+html body.land.land.land.land.land #stretchSetup .row:has(#daySel)>.lbl{flex-basis:100%;margin-bottom:0}
+html body.land.land.land.land.land #stretchSetup #daySel{width:100%}
+html body.land.land.land.land.land #studyRun{display:flex;flex-direction:column}
+html body.land.land.land.land.land #studyRun .ttl{display:block!important}
+html body.land.land.land.land.land #studyRun #stTag{display:inline-block;font-size:19.4px;padding:6.0px 23.9px}
+html body.land.land.land.land.land #studyRun #stTitle{font-size:31.4px;margin:11.9px 0 0}
+html body.land.land.land.land.land #studyRun .count-row{margin-top:6.0px}
+html body.land.land.land.land.land #studyRun #stCount{font-size:131.4px;line-height:1}
+html body.land.land.land.land.land #studyRun .left-word{font-size:28.4px}
+html body.land.land.land.land.land #studyRun #stSub{font-size:19.4px;margin-top:9.0px}
+html body.land.land.land.land.land #studyRun .row.btns{margin-top:auto;display:flex;gap:11.9px}
+html body.land.land.land.land.land #studyRun .row.btns .big{flex:1}
+html body.land.land.land.land.land #studyRun>#stDesk{position:absolute;right:23.9px;bottom:23.9px;width:calc(25% - 14.9px);min-height:68.7px;font-size:22.4px;margin:0}
+html body.land.land.land.land.land #studyRun .row.btns{margin-right:calc(25% + 3.0px)}
+html body.land.land.land.land.land #breatheRun{display:grid;grid-template-columns:1fr 298.7px;grid-auto-flow:row dense;column-gap:20.9px;align-content:center}
+html body.land.land.land.land.land #breatheRun>*{grid-column:1}
+html body.land.land.land.land.land #breatheRun>.pp,html body.land.land.land.land.land #breatheRun>.ps{grid-column:auto}
+html body.land.land.land.land.land #breatheRun>.pacer{grid-column:2;grid-row:1 / span 5;align-self:center;justify-self:center;display:flex!important;width:283.8px;height:283.8px;margin:0}
+html body.land.land.land.land.land #breatheRun>.wind{display:none}
+html body.land.land.land.land.land #breatheRun .head-row{display:flex;justify-content:space-between;align-items:baseline}
+html body.land.land.land.land.land #breatheRun #brName{font-size:37.3px}
+html body.land.land.land.land.land #breatheRun #brRound{font-size:19.4px}
+html body.land.land.land.land.land #breatheRun .counts-red{font-size:22.4px;margin-top:9.0px}
+html body.land.land.land.land.land #breatheRun .br-left{font-size:23.9px;margin-top:17.9px;text-align:left}
+html body.land.land.land.land.land #breatheRun .row.btns{margin-top:17.9px}
+html body.land.land.land.land.land #breatheRun .pacer-in b{font-size:31.4px}
+html body.land.land.land.land.land #breatheRun .pacer-in span{font-size:67.2px}
+html body.land.land.land.land.land #ocCard{display:grid;grid-template-columns:298.7px 1fr;grid-auto-flow:row dense;column-gap:23.9px;align-content:start;overflow:hidden}
+html body.land.land.land.land.land #ocCard>*{grid-column:1}
+html body.land.land.land.land.land #ocCard>.pp,html body.land.land.land.land.land #ocCard>.ps{grid-column:auto}
+html body.land.land.land.land.land #ocCard>.oc-scroll{grid-column:2;grid-row:1 / span 6;display:flex;flex-direction:column;gap:9.0px;overflow:auto;max-height:433.2px}
+html body.land.land.land.land.land #ocCard .oc-stage{display:none}
+html body.land.land.land.land.land #ocCard h1{font-size:41.8px}
+html body.land.land.land.land.land #ocCard #ocCaption{font-size:22.4px}
+html body.land.land.land.land.land #ocCard .stats{gap:9.0px;margin-top:11.9px}
+html body.land.land.land.land.land #ocCard .stats b{font-size:32.9px}
+html body.land.land.land.land.land #ocCard .stats span{font-size:16.4px;white-space:nowrap}
+html body.land.land.land.land.land #ocCard .badges{display:none}
+html body.land.land.land.land.land #ocCard>.row.btns{grid-column:1;margin-top:14.9px;flex-wrap:wrap}
+html body.land.land.land.land.land #ocCard>.row.btns .big{flex:1 1 40%;min-height:56.8px;font-size:22.4px}
+html body.land.land.land.land.land #ocCard #ocOutfit{font-size:19.4px}
+html body.land.land.land.land.land #stretchDone{display:flex;flex-direction:column;align-items:stretch;text-align:center}
+html body.land.land.land.land.land #stretchDone h1{font-size:50.8px;text-align:center}
+html body.land.land.land.land.land #stretchDone .big-p{font-size:23.9px;margin:11.9px 0}
+html body.land.land.land.land.land #stretchDone #sdGame{min-height:74.7px;font-size:26.9px;margin-top:9.0px}
+html body.land.land.land.land.land #stretchDone .row.btns{flex-wrap:wrap;margin-top:auto}
+html body.land.land.land.land.land #stretchDone #sdMark{flex:1 1 100%}
+html body.land.land.land.land.land.srrun #stretch{translate:var(--exw) 0}
+html body.land.land.land.land.land.srrun #chickBtn{translate:var(--exw) 0}
+html body.land.land.land.land.land[data-screen=game] #sticky,html body.land.land.land.land.land[data-screen=game] .bubble{display:none!important}
+html body.land.land.land.land.land[data-screen=game] #gameField{display:block;position:absolute;left:77.7px;top:155.3px;width:calc(1048.5px + var(--dw) * 1.9417px);height:613.6px;border:5.8px dashed #C9C2B2;border-radius:35.0px;background:rgba(255,255,255,.4);box-sizing:border-box}
+html body.land.land.land.land.land[data-screen=game] #chickBtn{left:calc(485.4px + var(--dw) * 0.9709px);top:574.8px;transform-origin:0 0;scale:0.5296;transform:none;transition:transform .25s ease}
+html body.land.land.land.land.land[data-screen=game] .seed{width:58.3px;height:50.5px;margin:-13.6px 0 0 -13.6px}
+html body.land.land.land.land.land[data-screen=game] .seed svg{display:none}
+html body.land.land.land.land.land[data-screen=game] .seed::before{content:'';width:31.1px;height:21.4px;border-radius:50%;background:#8A5A2B;border:3.9px solid #5C3A1A;transform:rotate(var(--r,20deg));box-sizing:content-box}
+html body.land.land.land.land.land[data-screen=game] .seed.gold::before{width:42.7px;height:29.1px;background:#F5C542;border-color:#B8860B}
+html body.land.land.land.land.land #gameCard{zoom:1.3;left:calc((1165.0px + var(--dw) * 1.9417px) / 1.3);top:194.2px;width:418.2px;bottom:auto;right:auto;transform:none;padding:23.9px;display:flex;flex-direction:column;gap:11.9px}
+html body.land.land.land.land.land #gameCard .g-head{display:flex;align-items:center;justify-content:space-between;gap:11.9px}
+html body.land.land.land.land.land #gameCard h1{font-size:35.8px;margin:0;line-height:1.05}
+html body.land.land.land.land.land #gameCard .gold-note{display:inline;font-size:17.9px;text-align:right}
+html body.land.land.land.land.land #gameCard #gameHelp{display:none}
+html body.land.land.land.land.land #gameCard .stats{gap:9.0px}
+html body.land.land.land.land.land #gameCard .stats>div{padding:9.0px 6.0px;border-radius:14.9px}
+html body.land.land.land.land.land #gameCard .stats b{font-size:32.9px}
+html body.land.land.land.land.land #gameCard .stats span{font-size:17.9px}
+html body.land.land.land.land.land #gameCard #gTime .sec{font-size:inherit!important}
+html body.land.land.land.land.land #gameCard .big{min-height:65.7px;font-size:25.4px}
+html body.land.land.land.land.land #sioPal{display:block;width:89.3px;top:42.8px;left:calc(446.6px + var(--sx,.5) * (737.9px + var(--dw) * 1.9417px));font-size:27.2px;transition:left 2.2s ease-in-out;z-index:6}
+html body.land.land.land.land.land #sioPal .sp-emote{top:3.9px}
+/* Tablet held sideways: Home and the stretch run match the 1280 x 800 reference pictures. */
+html body.tab.tab.tab.tab.tab #stage>:not(.topbar){translate:var(--exw) var(--exh, 0px)}
+html body.tab.tab.tab.tab.tab .top-right>#menuBtn{display:flex}
+html body.tab.tab.tab.tab.tab #topMenu:not([hidden]){display:flex;flex-direction:column;position:absolute;right:0;top:80px;width:300px;padding:10px;gap:4px;z-index:20}
+html body.tab.tab.tab.tab.tab #topMenu button{position:relative;text-align:left;font-family:var(--fd);font-weight:600;font-size:24px;padding:14px 18px;border-radius:12px;color:var(--ink);background:none}
+html body.tab.tab.tab.tab.tab #topMenu [data-m=set],html body.tab.tab.tab.tab.tab #topMenu [data-m=fs]{display:none}
+html body.tab.tab.tab.tab.tab #home .clock-card{position:absolute;left:0;top:0;width:1280px;height:800px;transform:none;padding:0;background:none;box-shadow:none;display:block}
+html body.tab.tab.tab.tab.tab #home .clock-card>*{position:absolute}
+html body.tab.tab.tab.tab.tab #home .week,html body.tab.tab.tab.tab.tab #home .row.center,html body.tab.tab.tab.tab.tab #home .summary{display:none}
+html body.tab.tab.tab.tab.tab #home .date-tape{left:97px;top:160px;font-size:22px;padding:9px 30px;height:auto}
+html body.tab.tab.tab.tab.tab #home .clock{left:88px;top:232px;font-size:178px;letter-spacing:-8px;line-height:1;display:flex;align-items:flex-end;background:none;padding:0}
+html body.tab.tab.tab.tab.tab #home .clock .sec,html body.tab.tab.tab.tab.tab #home .clock .c.sec{font-size:.62em;letter-spacing:-3px;margin-bottom:12px}
+html body.tab.tab.tab.tab.tab #home .clock .ampm{position:absolute;left:100%;top:30px;margin:0 0 0 8px;font-size:42px;padding:6px 22px;transform:rotate(-3deg);letter-spacing:0}
+html body.tab.tab.tab.tab.tab #home .clock.long{font-size:180px;top:250px}
+html body.tab.tab.tab.tab.tab #home .wx-line{left:92px;top:426px;font-size:30px}
+html body.tab.tab.tab.tab.tab #home .grow{left:92px;top:486px;font:700 23px var(--fd);color:var(--muted, #6B6F7B);max-width:620px}
+html body.tab.tab.tab.tab.tab #home .grow::after{content:' ~'}
+html body.tab.tab.tab.tab.tab #home .modes{left:84px;top:600px;width:auto;display:flex;gap:22px}
+html body.tab.tab.tab.tab.tab #home .mode{flex:none;height:96px;font-size:36px;border-radius:22px;gap:14px}
+html body.tab.tab.tab.tab.tab #home .mode svg{width:34px;height:34px}
+html body.tab.tab.tab.tab.tab #home .mode.primary{width:300px}
+html body.tab.tab.tab.tab.tab #home .mode:nth-child(2){width:260px}
+html body.tab.tab.tab.tab.tab #home .mode:nth-child(3){width:280px}
+html body.tab.tab.tab.tab.tab[data-screen=home] #sticky{left:782px;top:136px;width:454px;height:436px;transform:rotate(1.5deg)}
+html body.tab.tab.tab.tab.tab[data-screen=home] #sticky::before{left:303px;width:150px;height:40px;top:-14px;margin-left:-75px;transform:rotate(-2deg)}
+html body.tab.tab.tab.tab.tab[data-screen=home] .bubble{left:862px;top:184px;width:298px;font-size:26px;line-height:1.25;padding:16px 22px;text-align:center;transform:none}
+html body.tab.tab.tab.tab.tab[data-screen=home] #chickBtn{left:850px;top:300px;transform-origin:0 0;transform:scale(.8)}
+html body.tab.tab.tab.tab.tab #home .home-deco{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
+html body.tab.tab.tab.tab.tab #home .spark{position:absolute;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+html body.tab.tab.tab.tab.tab #home .spark.s1{left:840px;top:140px;width:34px;height:34px}
+html body.tab.tab.tab.tab.tab #home .spark.s2{left:1176px;top:602px;width:26px;height:26px}
+html body.tab.tab.tab.tab.tab #home .today-n{position:absolute;left:1040px;top:632px;font:700 24px var(--fd);color:var(--ink);transform:rotate(-3deg);white-space:nowrap}
+html body.tab.tab.tab.tab.tab #home .today-n:not(:empty)::before{content:'';position:absolute;left:66px;top:-64px;width:56px;height:46px;border:2.5px solid var(--ink);border-color:var(--ink) var(--ink) transparent transparent;border-radius:0 60px 0 0;transform:rotate(18deg)}
+html body.tab.tab.tab.tab.tab.srrun #chickBtn{left:1130px;top:430px;transform-origin:0 0;transform:scale(.5)}
+html body.tab.tab.tab.tab.tab #stretchDone .btns{flex-wrap:wrap}
+html body.tab.tab.tab.tab.tab #stretchDone #sdMark{flex:1 1 100%}
+html body.tab.tab.tab.tab.tab #sioPal{display:block;width:62px;top:24px;left:calc(330px + var(--sx,.5) * (var(--sw) - 960px));font-size:22px;transition:left 2.2s ease-in-out;z-index:6;translate:none}

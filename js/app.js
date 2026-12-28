@@ -95,12 +95,16 @@ function fit() {
   // The stage stretches to the screen's shape, so tall phones and wide phones have no empty bands.
   let W = 1280, H = 800;
   if (portrait) { W = 800; H = Math.max(1280, Math.min(2000, Math.round(800 * vh / innerWidth))); }
-  else W = Math.max(1280, Math.min(2200, Math.round(800 * innerWidth / innerHeight)));
+  else { W = Math.max(1280, Math.min(2200, Math.round(800 * innerWidth / innerHeight))); H = Math.max(800, Math.min(1000, Math.round(1280 * innerHeight / innerWidth))); }   // squarer tablets (4:3) get a taller stage, centered
   const sc = Math.min(innerWidth / W, innerHeight / H);
   const ui = Math.max(1, Math.min(portrait ? 1.6 : 1.8, 46 / (52 * sc)));   // top buttons stay at least ~46px on small screens
   r.setProperty('--scale', sc.toFixed(4)); r.setProperty('--sw', W + 'px'); r.setProperty('--sh', H + 'px');
-  r.setProperty('--ex', (portrait ? H - 1280 : 0) + 'px'); r.setProperty('--exn', (portrait ? Math.max(0, H - 1280) / 500 : 0).toFixed(3)); r.setProperty('--exw', (portrait ? 0 : (W - 1280) / 2) + 'px');
+  r.setProperty('--ex', (portrait ? H - 1280 : 0) + 'px'); r.setProperty('--exn', (portrait ? Math.max(0, H - 1280) / 500 : 0).toFixed(3)); r.setProperty('--exw', (portrait ? 0 : (W - 1280) / 2) + 'px'); r.setProperty('--exh', (portrait ? 0 : (H - 800) / 2) + 'px');
   document.body.classList.toggle('tall', portrait && H >= 1450);
+  // Phone held sideways: its own layout from the board's 915x412 landscape pages. 1 board unit = 800/412 stage px; --dw is how much wider (or narrower) this phone is than 915.
+  const land = !portrait && document.body.classList.contains('phone');
+  document.body.classList.toggle('land', land); document.body.classList.toggle('tab', !portrait && !land);
+  r.setProperty('--dw', land ? Math.round(412 * W / 800 - 915) : 0);
   r.setProperty('--ui', ui.toFixed(3)); r.setProperty('--d', portrait ? Math.round(412 * H / 800 - 887) : 0); r.setProperty('--pz', (innerWidth / 412).toFixed(4)); document.body.classList.toggle('mshort', portrait && 412 * H / 800 < 860); r.setProperty('--uix', Math.round((ui - 1) * 74) + 'px');
 }
 let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fit, 250); }); fit();   // a short wait so a quick flash of the bars doesn't reshuffle the screen
@@ -1170,7 +1174,7 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
   let back; const feel = (m, ms) => { face(m); clearTimeout(back); back = setTimeout(() => face('smile'), ms || 2200); };
   const emo = pal.querySelector('.sp-emote');
   const EMOTES = [['♥','love'], ['♪','happy'], ['!','excited'], ['?','unsure'], ['✿','cheeky'], ['★','silly'], ['☺','yum'], ['!?','shock']];
-  const on = () => document.body.classList.contains('tall') && document.body.classList.contains('portrait') &&
+  const on = () => (document.body.classList.contains('land') || document.body.classList.contains('tab')) && !document.body.classList.contains('srrun') && document.body.dataset.screen !== 'game' || document.body.classList.contains('tall') && document.body.classList.contains('portrait') &&
     ((document.body.dataset.screen === 'study' && (!document.getElementById('studyRun').hidden || !document.getElementById('studySetup').hidden)) || (document.body.dataset.screen === 'breathe' && !document.getElementById('breatheSetup').hidden) || (document.body.dataset.screen === 'stretch' && !document.getElementById('stretchDone').hidden));
   const calm = () => document.body.classList.contains('saver') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   let x = 0.5, busy = false;

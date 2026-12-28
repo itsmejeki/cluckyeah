@@ -55,18 +55,18 @@ a(f"{P} #home .mode svg{{width:{m(26)};height:{m(26)}}}")
 a(f"{P} #home .mode.primary{{grid-column:1 / 3;height:{m(72)};font-size:{m(28)}}}")
 a(f"{P} #home .mode.primary svg{{width:{m(30)};height:{m(30)}}}")
 # ---- Other screens: small chick on a note top-left, bubble to his right
-a(f"{O} #sticky{{left:{m(30)};top:{m(96)};width:{m(140)};height:{m(131)};transform:rotate(-2deg)}}")
+a(f"{O} #sticky{{left:{m(30)};top:{m(90)};width:{m(140)};height:{m(131)};transform:rotate(-2deg)}}")
 a(f"{O} #sticky::before{{width:{m(71)};height:{m(26)};top:{m(-10)};margin-left:{m(-35)}}}")
-a(f"{O} #chickBtn{{left:{m(40)};top:{m(102)};transform-origin:0 0;transform:scale({120*f/330:.4f})}}")
-a(f"{P}[data-screen=study]:not(.srrun) #desk{{left:{m(40)};top:{m(150)};transform-origin:0 0;transform:scale({120*f/330:.4f})}}")
+a(f"{O} #chickBtn{{left:{m(40)};top:{m(96)};transform-origin:0 0;transform:scale({120*f/330:.4f})}}")
+a(f"{P}[data-screen=study]:not(.srrun) #desk{{left:{m(40)};top:{m(144)};transform-origin:0 0;transform:scale({120*f/330:.4f})}}")
 a(f"{O} .bubble{{box-sizing:border-box;left:{m(176)};top:{m(108)};width:{m(214)};min-height:{m(47)};font-size:{m(17)};padding:{m(10)} {m(14)};border-radius:{m(18)}}}")
 # Cards: the app's card at zoom so its chips, labels and buttons come out the mockup's size
 Z = 1.45
 def card(sel, x, y, w):
     a(f"{P} {sel}{{zoom:{Z};left:{x*f/Z:.1f}px;top:{y*f/Z:.1f}px;width:{w*f/Z:.1f}px;right:auto;bottom:auto;transform:none;max-height:none;height:auto}}")
-card("#studySetup", 36, 238, 340); card("#studyRun", 36, 248, 340); card("#studyDone", 36, 248, 340)
-card("#breatheSetup", 36, 238, 340); card("#breatheRun", 36, 248, 340)
-card("#stretchSetup", 36, 247, 340); card("#stretchDone", 36, 248, 340)
+card("#studySetup", 36, 232, 340); card("#studyRun", 36, 242, 340); card("#studyDone", 36, 242, 340)
+card("#breatheSetup", 36, 232, 340); card("#breatheRun", 36, 242, 340)
+card("#stretchSetup", 36, 241, 340); card("#stretchDone", 36, 242, 340)
 a(f"{P} .main-card .big{{min-height:{52*f/Z:.1f}px;font-size:{18*f/Z:.1f}px}}")
 a(f"{P} .main-card h1{{font-size:{32*f/Z:.1f}px}}")
 a(f"{P} #stCount{{font-size:{96*f/Z:.1f}px}}")
@@ -109,7 +109,7 @@ a(f"{R} #srName.long{{font-size:{m(22)};top:{md(494,.55)}}}")
 a(f"{R} #stretchRun .next{{background:none;border:0;padding:0;flex-direction:row;text-align:left;min-height:0;height:auto}}")
 a(f"{R} #stretchRun .next{{top:auto;bottom:calc(var(--sh) - ({md(836,1)}) + {m(14)})}}")
 # Our chick: chick on the note at the top, the card below like the mockup
-card("#ocCard", 36, 238, 340)
+card("#ocCard", 36, 232, 340)
 a(f"{P} #ocCard{{bottom:{24*f/Z:.1f}px;max-height:none;overflow:visible;display:flex;flex-direction:column;gap:{6}px}}")
 a(f"{P} #ocCard .oc-scroll{{display:flex;flex-direction:column;gap:{6}px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}}")
 a(f"{P} #ocCard>.row.btns{{flex:0 0 auto;margin-top:{4}px}}")
@@ -119,7 +119,7 @@ a(f"{P} #ocCard .stats>div{{justify-content:center;text-align:center;gap:{3*f/Z:
 a(f"{P} #ocCard .stats span{{font-size:{12.5*f/Z:.1f}px;line-height:1.15;white-space:nowrap}}")
 # Our chick: the next-outfit note moves up beside the sticky note, under the bubble
 OC = f"{P}[data-screen=ourchick]"
-a(f"{P} #ocCard #ocOutfit{{position:absolute;z-index:2;left:{(188-36)*f/Z:.1f}px;top:{(164+5-238)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;padding:{6*f/Z:.1f}px {9*f/Z:.1f}px;gap:{8*f/Z:.1f}px;border:{2*f/Z:.1f}px solid var(--ink);border-radius:{12*f/Z:.1f}px;box-shadow:{2*f/Z:.1f}px {3*f/Z:.1f}px 0 var(--ink)}}")
+a(f"{P} #ocCard #ocOutfit{{position:absolute;z-index:2;left:{(188-36)*f/Z:.1f}px;top:{(158+5-232)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;padding:{6*f/Z:.1f}px {9*f/Z:.1f}px;gap:{8*f/Z:.1f}px;border:{2*f/Z:.1f}px solid var(--ink);border-radius:{12*f/Z:.1f}px;box-shadow:{2*f/Z:.1f}px {3*f/Z:.1f}px 0 var(--ink)}}")
 a(f"{P} #ocCard #ocOutfit .no-icon{{width:{36*f/Z:.1f}px;height:{36*f/Z:.1f}px;border-width:{2*f/Z:.1f}px;border-radius:{9*f/Z:.1f}px}}")
 a(f"{P} #ocCard #ocOutfit .no-icon svg{{width:{28*f/Z:.1f}px;height:{28*f/Z:.1f}px}}")
 a(f"{P} #ocCard #ocOutfit .no-text{{gap:0;min-width:0}}")
@@ -198,10 +198,10 @@ a(f"{P} #breatheRun .br-left{{margin-bottom:auto}}")
 a(f"{P} #breatheRun .row.btns{{margin-top:0}}")
 # Card titles move up beside the chick as a green ribbon banner (like Our chick)
 # Bubble and banner sit as a pair around the chick note's middle (161 mock): bubble grows up from 5 above it, banner starts 5 below
-MID=164; GAP=10
+MID=158; GAP=10
 a(f"{O}[data-screen=stretch] .bubble,{O}[data-screen=study] .bubble,{O}[data-screen=breathe] .bubble,{O}[data-screen=ourchick] .bubble{{top:{m(MID-GAP/2)};transform:translateY(-100%)}}")
 BT=MID+GAP/2
-for _c,_t in [("#stretchSetup",247),("#stretchDone",248),("#studySetup",238),("#studyRun",248),("#studyDone",248),("#breatheSetup",238),("#breatheRun",248)]:
+for _c,_t in [("#stretchSetup",241),("#stretchDone",242),("#studySetup",232),("#studyRun",242),("#studyDone",242),("#breatheSetup",232),("#breatheRun",242)]:
     a(f"{P} {_c}>.ttl{{position:absolute;z-index:2;left:{(188-36)*f/Z:.1f}px;top:{(BT-_t)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;margin:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{1*f/Z:.1f}px;min-height:{50*f/Z:.1f}px;background:#9ED9B0;padding:{6*f/Z:.1f}px {16*f/Z:.1f}px;clip-path:polygon(0 0,100% 0,calc(100% - {9*f/Z:.1f}px) 50%,100% 100%,0 100%,{9*f/Z:.1f}px 50%)}}")
 T=f"{P} .main-card>.ttl"
 a(f"{T} .head-row{{display:flex;flex-direction:column;align-items:flex-start;gap:{1*f/Z:.1f}px;margin:0;padding:0;flex-wrap:nowrap}}")

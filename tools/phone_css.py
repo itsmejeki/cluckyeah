@@ -115,6 +115,18 @@ a(f"{P} #ocCard .oc-scroll{{display:flex;flex-direction:column;gap:{6}px;flex:1 
 a(f"{P} #ocCard>.row.btns{{flex:0 0 auto;margin-top:{4}px}}")
 a(f"{P} #ocCard>.badges{{flex:0 0 auto;margin-top:{4}px}}")
 a(f"{P} #ocCard>.oc-head,{P} #ocCard>.stats{{flex:0 0 auto}}")
+# Our chick: the next-outfit note moves up beside the sticky note, under the bubble
+OC = f"{P}[data-screen=ourchick]"
+a(f"{O}[data-screen=ourchick] .bubble{{top:{m(76)}}}")
+a(f"{P} #ocCard #ocOutfit{{position:absolute;z-index:2;left:{(176-36)*f/Z:.1f}px;top:{(174-238)*f/Z:.1f}px;width:{214*f/Z:.1f}px;box-sizing:border-box;padding:{6*f/Z:.1f}px {9*f/Z:.1f}px;gap:{8*f/Z:.1f}px;border:{2*f/Z:.1f}px solid var(--ink);border-radius:{12*f/Z:.1f}px;box-shadow:{2*f/Z:.1f}px {3*f/Z:.1f}px 0 var(--ink)}}")
+a(f"{P} #ocCard #ocOutfit .no-icon{{width:{36*f/Z:.1f}px;height:{36*f/Z:.1f}px;border-width:{2*f/Z:.1f}px;border-radius:{9*f/Z:.1f}px}}")
+a(f"{P} #ocCard #ocOutfit .no-icon svg{{width:{28*f/Z:.1f}px;height:{28*f/Z:.1f}px}}")
+a(f"{P} #ocCard #ocOutfit .no-text{{gap:0;min-width:0}}")
+a(f"{P} #ocCard #ocOutfit .no-text b{{font-size:{14*f/Z:.1f}px;line-height:1.15}}")
+a(f"{P} #ocCard #ocOutfit .no-text span{{font-size:{11.5*f/Z:.1f}px}}")
+a(f"{P} #ocCard #ocOutfit .no-dots{{margin:{3*f/Z:.1f}px 0 0}}")
+a(f"{P} #ocCard #ocOutfit .no-dots i{{height:{6*f/Z:.1f}px}}")
+a(f"{P} #ocCard #ocOutfit .no-text small{{display:none}}")
 a(f"{P} #ocCard .oc-stage{{display:none}}")
 # Settings sheet: wide and readable like the mockup, scrolls if it needs to
 a("body.portrait .sheet{transform:none;zoom:calc(var(--pz) * .72);width:calc(94vw / (var(--pz) * .72));max-height:calc(90vh / (var(--pz) * .72));overflow-y:auto;margin-bottom:calc(3vw / (var(--pz) * .72));background:var(--card)}")

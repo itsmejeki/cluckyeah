@@ -100,6 +100,7 @@ html body.tall.portrait.portrait.portrait.portrait #ocCard{bottom:32.1px;max-hei
 html body.tall.portrait.portrait.portrait.portrait #ocCard .oc-scroll{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 html body.tall.portrait.portrait.portrait.portrait #ocCard>.row.btns{flex:0 0 auto;margin-top:4px}
 html body.tall.portrait.portrait.portrait.portrait #ocCard>.badges{flex:0 0 auto;margin-top:4px}
+html body.tall.portrait.portrait.portrait.portrait #ocCard>.oc-head,html body.tall.portrait.portrait.portrait.portrait #ocCard>.stats{flex:0 0 auto}
 html body.tall.portrait.portrait.portrait.portrait #ocCard .oc-stage{display:none}
 body.portrait .sheet{transform:none;zoom:calc(var(--pz) * .72);width:calc(94vw / (var(--pz) * .72));max-height:calc(90vh / (var(--pz) * .72));overflow-y:auto;margin-bottom:calc(3vw / (var(--pz) * .72));background:var(--card)}
 body.portrait .sheet>.pp,body.portrait .sheet>.ps{display:none}

@@ -484,7 +484,6 @@ body.srrun:not(.portrait) #srName{top:180px;font-size:72px;padding:2px 16px}
 body.srrun:not(.portrait) .run-right .tip{top:282px}
 body.srrun:not(.portrait) .feel-chip{font-size:25px;padding:6px 14px;background:#FCEFB4;color:var(--ink);font-weight:500}
 body.srrun:not(.portrait) #srCount{top:392px;font-size:160px;letter-spacing:-6px;display:flex;align-items:flex-end;color:var(--ink)}
-body.srrun:not(.portrait) #srCount .sec{color:inherit}
 body.srrun:not(.portrait) #srCount::after{content:"slow & easy";font:700 28px var(--fd);letter-spacing:0;color:var(--muted);margin:0 0 18px 18px;white-space:nowrap}
 body.srrun:not(.portrait) #srDots{top:560px}
 body.srrun:not(.portrait) #stretchRun .btns{top:610px;width:480px;gap:20px}
@@ -739,3 +738,13 @@ body:not(.portrait) #breatheRun .pacer-in span{font-size:76px}
 .sobub:after{content:'';position:absolute;right:-5.8px;bottom:min(14px,calc(50% - 5px));box-sizing:border-box;width:10px;height:10px;background:var(--card,#fff);border:solid var(--edge,#1E2230);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
 @keyframes so-bub{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .sobub.now{animation:so-bub .32s ease-out backwards}
+
+/* Tablet, stretch running (moves from Under the hood): next card in the empty spot right of the timer, feel line lower, Stop back in the button row, red seconds */
+body.tab.srrun #stretchRun .next{left:987px;top:327px}
+body.tab.srrun #srFeel{position:relative;top:71px;left:-4px}
+body.tab.srrun #menuBtn{visibility:visible}
+body.tab.srrun #stretchRun .btns{width:660px}
+body.tab.srrun #srStop{position:static;width:auto;height:88px!important;padding:0 18px;border-radius:18px;background:var(--card);border-color:var(--ink);color:var(--ink);font-size:32px;flex:1}
+body.tab.srrun #srStop::before,body.tab.srrun #srStop::after{display:none}
+body.tab.srrun #srFeel{font-size:22px;display:inline-block;max-width:396px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.tab.srrun #chickBtn{left:1130px;top:478px}

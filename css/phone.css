@@ -189,6 +189,8 @@ html body.tall.portrait.portrait.portrait.portrait #stretchSetup>.ttl h1,html bo
 html body.tall.portrait.portrait.portrait.portrait #stretchDone>.ttl h1,html body.tall.portrait.portrait.portrait.portrait #studyDone>.ttl h1{white-space:normal;font-size:21.4px;line-height:1.1}
 html body.tall.portrait.portrait.portrait.portrait .main-card>.ttl #brName,html body.tall.portrait.portrait.portrait.portrait .main-card>.ttl #stTag{font-size:25.4px;white-space:nowrap}
 html body.tall.portrait.portrait.portrait.portrait .main-card>.ttl #stTitle,html body.tall.portrait.portrait.portrait.portrait .main-card>.ttl #brRound{font-size:15.4px;font-family:inherit}
+html body.tall.portrait.portrait.portrait.portrait #breatheSetup>.lbl{margin-top:auto}
+html body.tall.portrait.portrait.portrait.portrait #breatheSetup>.row.btns{margin-top:18.7px}
 /* Changes made from the preview page */
 html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}
 html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}

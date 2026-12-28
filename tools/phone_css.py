@@ -213,6 +213,9 @@ a(f"{P} #stretchSetup>.ttl h1,{P} #stretchDone>.ttl h1{{font-size:{19*f/Z:.1f}px
 a(f"{P} #stretchDone>.ttl h1,{P} #studyDone>.ttl h1{{white-space:normal;font-size:{16*f/Z:.1f}px;line-height:1.1}}")
 a(f"{T} #brName,{T} #stTag{{font-size:{19*f/Z:.1f}px;white-space:nowrap}}")
 a(f"{T} #stTitle,{T} #brRound{{font-size:{11.5*f/Z:.1f}px;font-family:inherit}}")
+# Breathe setup: How long? sits just above Start / Back to clock
+a(f"{P} #breatheSetup>.lbl{{margin-top:auto}}")
+a(f"{P} #breatheSetup>.row.btns{{margin-top:{14*f/Z:.1f}px}}")
 a('/* Changes made from the preview page */')
 a('html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}')
 a('html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}')

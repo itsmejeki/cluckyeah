@@ -195,8 +195,8 @@ html body.tall.portrait.portrait.portrait.portrait #studyRun{top:calc((543px + v
 html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #sticky{left:38.8px;top:163.1px;width:380.6px;height:calc(776.7px + var(--d) * 1.942px)}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #chickBtn{left:54.4px;top:calc(376.7px + var(--d) * 0.971px);transform:scale(1.0591)}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #desk{left:54.4px;top:calc(516.5px + var(--d) * 0.971px);transform:scale(1.0591)}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) .bubble{left:438.8px;width:334.0px;top:calc(541.7px + var(--d) * 0.971px)}
-html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl{left:259.8px;width:219.6px;top:calc((-254.0px + var(--d) * -0.5px) * 1.3391)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) .bubble{left:438.8px;width:334.0px;top:299.0px}
+html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl{left:259.8px;width:219.6px;top:calc((-379px + var(--d) * -1px) * 1.3391)}
 html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl #stTag{font-size:21.4px}
 /* Changes made from the preview page */
 html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}

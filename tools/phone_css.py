@@ -229,9 +229,9 @@ CS = CW/330
 CY = STT + (STH-CW)/2   # chick top, centered on the note (moves .5 with d)
 a(f"{SR} #chickBtn{{left:{m(20+(STW-CW)/2)};top:{md(CY,.5)};transform:scale({CS*f:.4f})}}")
 a(f"{SR} #desk{{left:{m(20+(STW-CW)/2)};top:{md(CY+48*CW/120,.5)};transform:scale({CS*f:.4f})}}")
-SMID = STT + STH/2      # middle of the note (moves .5 with d)
-a(f"{SR} .bubble{{left:{m(226)};width:{m(172)};top:{md(SMID-5,.5)}}}")
-a(f"{P} #studyRun>.ttl{{left:{(230-36)*f/Z:.1f}px;width:{164*f/Z:.1f}px;top:{mdz(SMID+5-CT,.5-1)}}}")
+SMID = STT + 75         # bubble and banner sit up by the top of the note
+a(f"{SR} .bubble{{left:{m(226)};width:{m(172)};top:{m(SMID-5)}}}")
+a(f"{P} #studyRun>.ttl{{left:{(230-36)*f/Z:.1f}px;width:{164*f/Z:.1f}px;top:{mdz(SMID+5-CT,-1)}}}")
 a(f"{P} #studyRun>.ttl #stTag{{font-size:{16*f/Z:.1f}px}}")
 a('/* Changes made from the preview page */')
 a('html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}')

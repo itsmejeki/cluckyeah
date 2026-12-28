@@ -56,6 +56,9 @@ html body.tall.portrait.portrait.portrait.portrait #stCount{font-size:128.6px}
 html body.tall.portrait.portrait.portrait.portrait #stretchSetup{display:flex;flex-direction:column;bottom:32.1px;height:auto}
 html body.tall.portrait.portrait.portrait.portrait #stretchSetup #routineBox{flex:1 1 auto;overflow:auto;min-height:0;max-height:none}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=stretch] #sioPromo{display:none}
+html body.tall.portrait.portrait.portrait.portrait #breatheSetup{display:flex;flex-direction:column;bottom:32.1px;height:auto}
+html body.tall.portrait.portrait.portrait.portrait #breatheSetup .row.btns{margin-top:auto}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=breathe]:has(#breatheSetup:not([hidden])) #sioPromo{display:none!important}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=study] #sioPromo,html body.tall.portrait.portrait.portrait.portrait[data-screen=breathe] #sioPromo{display:flex;left:104.9px;right:auto;top:auto;bottom:31.1px;width:636.9px;gap:0;align-items:flex-end}
 html body.tall.portrait.portrait.portrait.portrait #sioPromo .sio-bub{width:411.7px;font-size:29.1px;padding:23.3px 27.2px;border-radius:31.1px}
 html body.tall.portrait.portrait.portrait.portrait #sioPromo img{width:252.4px;height:auto;margin-left:-27.2px}

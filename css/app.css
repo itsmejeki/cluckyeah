@@ -285,7 +285,7 @@ html,body{background:var(--paper)}
 body{font-family:'Nunito',system-ui,sans-serif;font-weight:600}
 #bg{background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 33px)}
 #bg::before{content:"";position:absolute;top:0;bottom:0;left:max(18px,3.4vw);width:2px;background:var(--margin)}
-html[data-theme=honey] body.paper-sunset #bg{background-color:#F8EEE2}
+html[data-theme=honey] body.paper-sunset #bg{background-color:#F6F4EE}
 html[data-theme=honey] body.paper-night #bg{background-color:#E7E5EF}
 #opening{background:var(--paper)}
 h1,.clock,.countdown,.sr-name,.mode,.big,.chip-btn,.pill-date,.op-name,.stats b,.lbl,.summary,.bubble,.tour-body h1,.day b,#wxLabel,.toast,.font-opt b{font-family:var(--fd)}

@@ -723,3 +723,11 @@ span.rt-fig{background:none}
 #gameField{display:none}
 .gold-note{display:none}
 #gTime .sec{color:var(--coral);font-size:inherit}
+
+/* Every layout uses the round breathing circle (the wind picture is retired) */
+#breatheRun .wind{display:none}
+#breatheRun .pacer{display:flex}
+body:not(.portrait) #breatheRun .pacer{width:340px;height:340px;margin:16px auto}
+body:not(.portrait) #breatheRun .pacer-in{width:272px;height:272px}
+body:not(.portrait) #breatheRun .pacer-in b{font-size:34px}
+body:not(.portrait) #breatheRun .pacer-in span{font-size:76px}

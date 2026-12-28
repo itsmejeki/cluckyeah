@@ -665,3 +665,4 @@ body.phone .chip-menu[hidden]{display:none}
 
 .oc-scroll{display:contents}
 .ttl{display:contents}
+select.chip-menu.picked,select#daySel.picked{background-color:#9ED9B0!important;border-color:var(--ink);font-weight:700;box-shadow:2px 3px 0 var(--ink);transition:background-color .25s,box-shadow .25s}

@@ -310,6 +310,7 @@ $('#chickBtn').addEventListener('click', () => {
 /* ---------- Speech bubble and puns ---------- */
 let askShowing = false, punTimer = 0;
 const bubble = (t, ask = false) => { $('#bubbleText').textContent = t; fitBubble(); $('#bubble').classList.toggle('ask', ask); };
+window.cySay = t => bubble(t);   // lets the dropdown menus below make the chick talk
 function fitBubble() { const n = $('#bubbleText').textContent.length, b = $('#bubble'); b.classList.toggle('len-m', n > 30 && n <= 52); b.classList.toggle('len-l', n > 52); }
 function randomPun() { const p = (D.promos && Math.random() < 1 / 7) ? D.promos : D.puns; return p[Math.floor(Math.random() * p.length)]; }
 function punTick() {
@@ -1080,10 +1081,47 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
     ['#pvActions', 'Choose what to do…', true]
   ];
   const label = c => (c.querySelector('span:not(.ico)') || c).textContent.replace(/\s+/g, ' ').trim() || c.textContent.trim();
+  // A picked menu lights up, and the chick answers with a pun about the pick
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const PUNS = {
+    'Sat a lot': ['Sat a lot? Let’s un-chair you!', 'Time to get off your nest egg!'],
+    'Stiff neck': ['Stiff neck? Let’s neck-st level this!', 'No more turkey neck, let’s loosen up!'],
+    'Tight back': ['Tight back? I’ve got your back!', 'Let’s crack that back… gently, no eggs harmed!'],
+    'Sore legs': ['Sore legs? Let’s get you hopping again!', 'Drumsticks need love too!'],
+    'On my feet': ['On your feet all day? Let’s give them a breather!', 'Happy feet, happy cluck!'],
+    'Low energy': ['Low energy? Let’s get you egg-cited!', 'Time to put some pep in your peck!'],
+    'Lymph and fascia flow': ['Go with the flow, chick-a-doo!', 'Flowing like a fresh latte!'],
+    'Box': ['Box breathing? Let’s think inside the box!', 'Four corners, one calm chick.'],
+    '4-7-8': ['4-7-8, breathe and feel great!', 'Counting with you, one feather at a time.'],
+    'Belly breathing': ['Belly breaths? Fill that nest!', 'Big belly, big calm. Cluck yeah!'],
+    'Coherent': ['Smooth and steady, like a good pour-over.', 'In sync, chick-a-sync!'],
+    'Physiological sigh': ['A double sniff and a big sigh. Ahh-mazing!', 'Sigh it out, I’ll sigh with you.'],
+    'Study': ['Study time? Egg-cellent choice!', 'Hatch a plan, then study!'],
+    'Research': ['Research? Let’s dig for worms of wisdom!', 'Curious chicks find the best seeds.'],
+    'Coding': ['Coding? Don’t let the bugs peck you!', 'Let’s hatch some clean code!'],
+    'Reading': ['Reading? I’ll be your book-chick!', 'Turn the page, I won’t cheep a word.'],
+    'No break': ['No break? Brave chick! I’ll still cheer you on.'],
+    'Head': ['Hats off to you… then on again!'], 'Face': ['Looking egg-stra fabulous!'], 'Neck': ['A little neck flair never hurt!'],
+    'Pins': ['Pin it to win it!'], 'Extras': ['Extra cute, extra cluck!'],
+    'Start this': ['Let’s wing it!', 'Ready, set, stretch!'], 'Use as my routine': ['Saved! This one’s our new nest routine.'], 'My routine': ['Back to our usual flock of stretches.'],
+    'Own length': ['Your own length? You rule the roost!']
+  };
+  const BY_KIND = {
+    '#stretchSetup .row:has(>[data-quick])': l => [`${l}? Quick stretch, no yolk!`, `${l} on the clock. Shake those feathers!`],
+    '#quickLens': l => [`${l}? Let’s hatch some focus!`, `${l} of study. I’ll keep the nest quiet.`],
+    '#breakChips': l => [`${l} break after. Eggs-actly right!`, `A ${l} break? Time to stretch those wings.`],
+    '#lenChips': l => [`${l} of breathing? Let’s fluff up our calm!`, `${l}. Slow and steady wins the feather.`],
+    '#wxChoices2': l => [`${l}? Feather forecast updated!`], '#saverChoices': l => [`Battery saver: ${l}. Saving my energy for you!`]
+  };
+  const quip = (sel, l) => { if (!l || !window.cySay) return; const t = PUNS[l] || (BY_KIND[sel] && BY_KIND[sel](l)) || [`${l}? Cluck yeah, good pick!`]; window.cySay(pick(t)); };
+  const flash = s => { s.classList.add('picked'); clearTimeout(s._pt); if (s.dataset.oneShot) s._pt = setTimeout(() => s.classList.remove('picked'), 1600); };
+  const day = document.getElementById('daySel');
+  if (day) day.addEventListener('change', () => { if (day.value) { day.classList.add('picked'); quip('#daySel', day.options[day.selectedIndex].text); } else day.classList.remove('picked'); });
   groups.forEach(([sel, placeholder, oneShot, own]) => {
     const box = document.querySelector(sel); if (!box) return;
     box.classList.add('chips-as-menu');
     const s = document.createElement('select'); s.className = 'rest-sel chip-menu';
+    if (oneShot) s.dataset.oneShot = '1';
     const lbl = box.querySelector('.lbl'); s.setAttribute('aria-label', lbl ? lbl.textContent : 'Choose');
     box.insertAdjacentElement('afterend', s);
     const ownEl = own && document.querySelector(own);
@@ -1101,8 +1139,10 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
       if (ownEl) ownEl.classList.toggle('show', !!ownOn);
     };
     s.addEventListener('change', () => {
-      if (s.value === 'own') { ownEl.classList.add('on', 'show'); const i = ownEl.querySelector('input'); i && i.focus(); return; }
-      const c = chips[+s.value]; if (c) c.click();
+      const picked = s.value === 'own' ? 'Own length' : (s.options[s.selectedIndex] || {}).text || '';
+      if (s.value === 'own') { ownEl.classList.add('on', 'show'); const i = ownEl.querySelector('input'); i && i.focus(); }
+      else { const c = chips[+s.value]; if (c) c.click(); }
+      flash(s); quip(sel, picked);
       if (oneShot) setTimeout(() => { s.value = ''; }, 300);
     });
     new MutationObserver(build).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });

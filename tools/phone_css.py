@@ -226,9 +226,10 @@ CW = 180             # chick width on the note
 a(f"{P} #studyRun{{top:{mdz(CT,1)}}}")
 a(f"{SR} #sticky{{left:{m(20)};top:{m(STT)};width:{m(STW)};height:{md(STH,1)}}}")
 CS = CW/330
-CY = STT + (STH-CW)/2   # chick top, centered on the note (moves .5 with d)
-a(f"{SR} #chickBtn{{left:{m(20+(STW-CW)/2)};top:{md(CY,.5)};transform:scale({CS*f:.4f})}}")
-a(f"{SR} #desk{{left:{m(20+(STW-CW)/2)};top:{md(CY+48*CW/120,.5)};transform:scale({CS*f:.4f})}}")
+CY = STT + STH - 215    # chick top: low on the note, his desk near the note's bottom (moves 1:1 with d)
+a(f"{SR} #chickBtn{{left:{m(20+(STW-CW)/2)};top:{md(CY,1)};transform:scale({CS*f:.4f})}}")
+a(f"{SR} #desk{{left:{m(20+(STW-CW)/2)};top:{md(CY+48*CW/120,1)};transform:scale({CS*f:.4f})}}")
+a(f"{SR} #desk::after{{content:'';position:absolute;z-index:-1;left:4%;width:92%;bottom:-14px;height:26px;border-radius:50%;background:rgba(30,34,48,.16)}}")
 SMID = STT + 75         # bubble and banner sit up by the top of the note
 a(f"{SR} .bubble{{left:{m(226)};width:{m(172)};top:{m(SMID-5)}}}")
 a(f"{P} #studyRun>.ttl{{left:{(230-36)*f/Z:.1f}px;width:{164*f/Z:.1f}px;top:{mdz(SMID+5-CT,-1)}}}")

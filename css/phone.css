@@ -193,8 +193,9 @@ html body.tall.portrait.portrait.portrait.portrait #breatheSetup>.lbl{margin-top
 html body.tall.portrait.portrait.portrait.portrait #breatheSetup>.row.btns{margin-top:18.7px}
 html body.tall.portrait.portrait.portrait.portrait #studyRun{top:calc((543px + var(--d) * 1px) * 1.3391)}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #sticky{left:38.8px;top:217.5px;width:380.6px;height:calc(776.7px + var(--d) * 1.942px)}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #chickBtn{left:54.4px;top:calc(431.1px + var(--d) * 0.971px);transform:scale(1.0591)}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #desk{left:54.4px;top:calc(570.9px + var(--d) * 0.971px);transform:scale(1.0591)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #chickBtn{left:54.4px;top:calc(576.7px + var(--d) * 1.942px);transform:scale(1.0591)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #desk{left:54.4px;top:calc(716.5px + var(--d) * 1.942px);transform:scale(1.0591)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #desk::after{content:'';position:absolute;z-index:-1;left:4%;width:92%;bottom:-14px;height:26px;border-radius:50%;background:rgba(30,34,48,.16)}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) .bubble{left:438.8px;width:334.0px;top:353.4px}
 html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl{left:259.8px;width:219.6px;top:calc((-351px + var(--d) * -1px) * 1.3391)}
 html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl #stTag{font-size:21.4px}

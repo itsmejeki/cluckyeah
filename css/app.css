@@ -756,3 +756,13 @@ body.land.srrun #menuBtn{visibility:visible}
 body.land.srrun #stretchRun .btns{width:660px}
 body.land.srrun #srStop{position:static!important;width:auto!important;height:88px!important;padding:0 18px;border-radius:18px!important;background:var(--card);border-color:var(--ink);color:var(--ink);font-size:32px;flex:1}
 body.land.srrun #srStop::before,body.land.srrun #srStop::after{display:none}
+
+/* Tablets held upright (Under the hood, Xiaomi Pad 6 900×1440): top bar runs the full width of the screen, bubble a bit lower, "today!" note further right */
+html body.tabup.tall.portrait.portrait.portrait.portrait .topbar{left:calc(-1 * var(--bx));width:calc(800px + 2 * var(--bx))}
+html body.tabup.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble{margin-top:17px}
+html body.tabup.tall.portrait.portrait.portrait.portrait #home .today-n{left:567px}
+
+/* Tablets held upright (Under the hood moves on the Xiaomi Pad 6 upright): top bar runs the full width of the screen, bubble and "today!" doodle nudged on Home */
+html body.tall.portrait.portrait.portrait.portrait.tabup .topbar{left:calc(-1 * var(--bandx, 0px));width:calc(800px + 2 * var(--bandx, 0px))}
+html body.tall.portrait.portrait.portrait.portrait.tabup[data-screen=home] .bubble{left:157.1px;top:552px}
+html body.tall.portrait.portrait.portrait.portrait.tabup #home .today-n{left:567.1px;top:1081.6px}

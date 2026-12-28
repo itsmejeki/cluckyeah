@@ -101,6 +101,9 @@ function fit() {
   r.setProperty('--scale', sc.toFixed(4)); r.setProperty('--sw', W + 'px'); r.setProperty('--sh', H + 'px');
   r.setProperty('--ex', (portrait ? H - 1280 : 0) + 'px'); r.setProperty('--exn', (portrait ? Math.max(0, H - 1280) / 500 : 0).toFixed(3)); r.setProperty('--exw', (portrait ? 0 : (W - 1280) / 2) + 'px'); r.setProperty('--exh', (portrait ? 0 : (H - 800) / 2) + 'px');
   document.body.classList.toggle('tall', portrait && H >= 1450);
+  // tablet held upright: same tall stage as phones, with paper bands at the sides; --bandx is how wide each band is, in stage units
+  document.body.classList.toggle('tabup', portrait && innerWidth >= 600); r.setProperty('--bandx', (portrait ? Math.max(0, (innerWidth / sc - W) / 2) : 0).toFixed(1) + 'px');
+  document.body.classList.toggle('tabup', portrait && innerWidth >= 600); r.setProperty('--bx', Math.max(0, (innerWidth / sc - W) / 2).toFixed(1) + 'px');   // tablets held upright: --bx is the paper band at each side, in stage units
   // Phone held sideways: its own layout from the board's 915x412 landscape pages. 1 board unit = 800/412 stage px; --dw is how much wider (or narrower) this phone is than 915.
   const land = !portrait && document.body.classList.contains('phone') && innerWidth / innerHeight >= 1.5;   // a nearly square screen (an open foldable) uses the tablet layout instead
   document.body.classList.toggle('land', land); document.body.classList.toggle('tab', !portrait && !land);

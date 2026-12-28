@@ -173,6 +173,10 @@ html body.tall.portrait.portrait.portrait.portrait #breatheRun .pacer-in b{font-
 html body.tall.portrait.portrait.portrait.portrait #breatheRun .pacer-in span{font-size:calc(var(--ps,267.8px) * .24)}
 html body.tall.portrait.portrait.portrait.portrait #breatheRun .br-left{margin-bottom:auto}
 html body.tall.portrait.portrait.portrait.portrait #breatheRun .row.btns{margin-top:0}
+html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun)[data-screen=stretch]:has(#stretchSetup:not([hidden])) .bubble{top:147.6px}
+html body.tall.portrait.portrait.portrait.portrait #stretchSetup>.head-row{position:absolute;z-index:2;left:187.5px;top:-120.5px;width:254.4px;box-sizing:border-box;margin:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.3px;min-height:69.6px;background:#9ED9B0;padding:8.0px 21.4px;clip-path:polygon(0 0,100% 0,calc(100% - 12.1px) 50%,100% 100%,0 100%,12.1px 50%)}
+html body.tall.portrait.portrait.portrait.portrait #stretchSetup>.head-row h1{font-size:26.8px;line-height:1.05;margin:0}
+html body.tall.portrait.portrait.portrait.portrait #stretchSetup>.head-row .note{font-size:15.4px;color:var(--ink);font-weight:700;margin:0}
 /* Changes made from the preview page */
 html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}
 html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}

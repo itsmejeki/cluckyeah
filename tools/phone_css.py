@@ -110,7 +110,7 @@ a(f"{R} #stretchRun .next{{background:none;border:0;padding:0;flex-direction:row
 a(f"{R} #stretchRun .next{{top:auto;bottom:calc(var(--sh) - ({md(836,1)}) + {m(14)})}}")
 # Our chick: chick on the note at the top, the card below like the mockup
 card("#ocCard", 36, 238, 340)
-a(f"{P} #ocCard{{bottom:{24*f/Z:.1f}px;max-height:none;overflow:hidden;display:flex;flex-direction:column;gap:{6}px}}")
+a(f"{P} #ocCard{{bottom:{24*f/Z:.1f}px;max-height:none;overflow:visible;display:flex;flex-direction:column;gap:{6}px}}")
 a(f"{P} #ocCard .oc-scroll{{display:flex;flex-direction:column;gap:{6}px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}}")
 a(f"{P} #ocCard>.row.btns{{flex:0 0 auto;margin-top:{4}px}}")
 a(f"{P} #ocCard>.badges{{flex:0 0 auto;margin-top:{4}px}}")

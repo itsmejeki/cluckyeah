@@ -1166,7 +1166,7 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
   const emo = pal.querySelector('.sp-emote');
   const EMOTES = [['♥','love'], ['♪','happy'], ['!','excited'], ['?','unsure'], ['✿','cheeky'], ['★','silly'], ['☺','yum'], ['!?','shock']];
   const on = () => document.body.classList.contains('tall') && document.body.classList.contains('portrait') &&
-    document.body.dataset.screen === 'study' && (!document.getElementById('studyRun').hidden || !document.getElementById('studySetup').hidden);
+    ((document.body.dataset.screen === 'study' && (!document.getElementById('studyRun').hidden || !document.getElementById('studySetup').hidden)) || (document.body.dataset.screen === 'breathe' && !document.getElementById('breatheSetup').hidden));
   const calm = () => document.body.classList.contains('saver') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   let x = 0.5, busy = false;
   const setX = v => { const dir = v < x ? -1 : 1; x = v; pal.style.setProperty('--sx', x.toFixed(3)); pal.classList.toggle('face-l', dir < 0); };

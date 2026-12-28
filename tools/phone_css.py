@@ -220,24 +220,29 @@ a(f"{P} #breatheSetup>.row.btns{{margin-top:{14*f/Z:.1f}px}}")
 # with a little Brew's Cool Siopao walking beside the note
 def mdz(v, k):  # md() inside the zoomed card
     return f"calc(({v}px + var(--d) * {k}px) * {f/Z:.4f})"
-def big_note(card, CT, STH, CW, tagsel=None):
-    SR = f"{P}[data-screen=study]:has({card}:not([hidden]))"
+def big_note(card, CT, STH, CW, tagsel=None, scr="study", desk=True, SPW=84):
+    SR = f"{P}[data-screen={scr}]:has({card}:not([hidden]))"
     STT, STW = 112, 196          # note top and width; the note's height moves 1:1 with the screen height
     a(f"{P} {card}{{top:{mdz(CT,1)}}}")
     a(f"{SR} #sticky{{left:{m(20)};top:{m(STT)};width:{m(STW)};height:{md(STH,1)}}}")
     CS = CW/330
     CY = STT + STH - 35 - CW*1.0   # chick top: low on the note, his desk near the note's bottom
     a(f"{SR} #chickBtn{{left:{m(20+(STW-CW)/2)};top:{md(CY,1)};transform:scale({CS*f:.4f})}}")
-    a(f"{SR} #desk{{left:{m(20+(STW-CW)/2)};top:{md(CY+48*CW/120,1)};transform:scale({CS*f:.4f})}}")
-    a(f"{SR} #desk::after{{content:'';position:absolute;z-index:-1;left:4%;width:92%;bottom:-14px;height:26px;border-radius:50%;background:rgba(30,34,48,.16)}}")
+    if not desk:
+        CY = STT + STH - 2 - CW*1.15
+        a(f"{SR} #chickBtn{{left:{m(20+(STW-CW)/2)};top:{md(CY,1)};transform:scale({CS*f:.4f})}}")
+        a(f"{SR} #sticky::after{{content:'';position:absolute;left:50%;width:{m(CW*.8)};margin-left:{m(-CW*.4)};bottom:{m(22)};height:{m(16)};border-radius:50%;background:rgba(30,34,48,.16)}}")
+    if desk: a(f"{SR} #desk{{left:{m(20+(STW-CW)/2)};top:{md(CY+48*CW/120,1)};transform:scale({CS*f:.4f})}}")
+    if desk: a(f"{SR} #desk::after{{content:'';position:absolute;z-index:-1;left:4%;width:92%;bottom:-14px;height:26px;border-radius:50%;background:rgba(30,34,48,.16)}}")
     SMID = STT + 75              # bubble and banner sit up by the top of the note
     a(f"{SR} .bubble{{left:{m(226)};width:{m(172)};top:{m(SMID-5)}}}")
     a(f"{P} {card}>.ttl{{left:{(230-36)*f/Z:.1f}px;width:{164*f/Z:.1f}px;top:{mdz(SMID+5-CT,-1)}}}")
     if tagsel: a(f"{P} {card}>.ttl {tagsel}{{font-size:{16*f/Z:.1f}px}}")
-    SPW = 84                     # Siopao walks along the bottom of the note, right of it
+    # Siopao walks along the bottom of the note, right of it
     a(f"{SR} #sioPal{{display:block;width:{m(SPW)};top:{md(STT+STH-SPW*292/320,1)};left:calc({m(230)} + var(--sx,.5) * {(398-SPW-230)*f:.1f}px);font-size:{m(20)};transition:left 2.2s ease-in-out}}")
 big_note("#studyRun", 543, 400, 180, "#stTag")
 big_note("#studySetup", 445, 302, 160)
+big_note("#breatheSetup", 397, 263, 130, scr="breathe", desk=False, SPW=64)
 a('/* Changes made from the preview page */')
 a('html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}')
 a('html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}')

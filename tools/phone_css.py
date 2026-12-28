@@ -221,7 +221,7 @@ SR = f"{P}[data-screen=study]:has(#studyRun:not([hidden]))"
 def mdz(v, k):  # md() inside the zoomed card
     return f"calc(({v}px + var(--d) * {k}px) * {f/Z:.4f})"
 CT = 543             # card top at d=0 (mock); moves 1:1 with the screen height
-STT, STH, STW = 84, 400, 196   # note top, height (moves 1:1 with d), width
+STT, STH, STW = 112, 400, 196   # note top, height (moves 1:1 with d), width
 CW = 180             # chick width on the note
 a(f"{P} #studyRun{{top:{mdz(CT,1)}}}")
 a(f"{SR} #sticky{{left:{m(20)};top:{m(STT)};width:{m(STW)};height:{md(STH,1)}}}")

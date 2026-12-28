@@ -192,13 +192,13 @@ html body.tall.portrait.portrait.portrait.portrait .main-card>.ttl #stTitle,html
 html body.tall.portrait.portrait.portrait.portrait #breatheSetup>.lbl{margin-top:auto}
 html body.tall.portrait.portrait.portrait.portrait #breatheSetup>.row.btns{margin-top:18.7px}
 html body.tall.portrait.portrait.portrait.portrait #studyRun{top:calc((543px + var(--d) * 1px) * 1.3391)}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #sticky{left:38.8px;top:163.1px;width:380.6px;height:calc(776.7px + var(--d) * 1.942px)}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #chickBtn{left:54.4px;top:calc(376.7px + var(--d) * 0.971px);transform:scale(1.0591)}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #desk{left:54.4px;top:calc(516.5px + var(--d) * 0.971px);transform:scale(1.0591)}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) .bubble{left:438.8px;width:334.0px;top:299.0px}
-html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl{left:259.8px;width:219.6px;top:calc((-379px + var(--d) * -1px) * 1.3391)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #sticky{left:38.8px;top:217.5px;width:380.6px;height:calc(776.7px + var(--d) * 1.942px)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #chickBtn{left:54.4px;top:calc(431.1px + var(--d) * 0.971px);transform:scale(1.0591)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #desk{left:54.4px;top:calc(570.9px + var(--d) * 0.971px);transform:scale(1.0591)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) .bubble{left:438.8px;width:334.0px;top:353.4px}
+html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl{left:259.8px;width:219.6px;top:calc((-351px + var(--d) * -1px) * 1.3391)}
 html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl #stTag{font-size:21.4px}
-html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #sioPal{display:block;width:120.4px;top:calc(830.0px + var(--d) * 1.942px);left:calc(446.6px + var(--sx,.5) * 205.8px);font-size:38.8px;transition:left 2.2s ease-in-out}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #sioPal{display:block;width:120.4px;top:calc(884.3px + var(--d) * 1.942px);left:calc(446.6px + var(--sx,.5) * 205.8px);font-size:38.8px;transition:left 2.2s ease-in-out}
 /* Changes made from the preview page */
 html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}
 html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}

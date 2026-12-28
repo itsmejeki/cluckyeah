@@ -110,7 +110,9 @@ a(f"{R} #stretchRun .next{{background:none;border:0;padding:0;flex-direction:row
 a(f"{R} #stretchRun .next{{top:auto;bottom:calc(var(--sh) - ({md(836,1)}) + {m(14)})}}")
 # Our chick: chick on the note at the top, the card below like the mockup
 card("#ocCard", 36, 238, 340)
-a(f"{P} #ocCard{{bottom:{24*f/Z:.1f}px;max-height:none;overflow-y:auto;gap:{6}px}}")
+a(f"{P} #ocCard{{bottom:{24*f/Z:.1f}px;max-height:none;overflow:hidden;display:flex;flex-direction:column;gap:{6}px}}")
+a(f"{P} #ocCard .oc-scroll{{display:flex;flex-direction:column;gap:{6}px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}}")
+a(f"{P} #ocCard>.row.btns{{flex:0 0 auto;margin-top:{4}px}}")
 a(f"{P} #ocCard .oc-stage{{display:none}}")
 # Settings sheet: wide and readable like the mockup, scrolls if it needs to
 a("body.portrait .sheet{transform:none;zoom:calc(var(--pz) * .72);width:calc(94vw / (var(--pz) * .72));max-height:calc(90vh / (var(--pz) * .72));overflow-y:auto;margin-bottom:calc(3vw / (var(--pz) * .72));background:var(--card)}")

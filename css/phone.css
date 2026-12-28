@@ -96,7 +96,9 @@ html body.tall.portrait.portrait.portrait.portrait.srrun #srName.long{font-size:
 html body.tall.portrait.portrait.portrait.portrait.srrun #stretchRun .next{background:none;border:0;padding:0;flex-direction:row;text-align:left;min-height:0;height:auto}
 html body.tall.portrait.portrait.portrait.portrait.srrun #stretchRun .next{top:auto;bottom:calc(var(--sh) - (calc(1623.3px + var(--d) * 1.942px)) + 27.2px)}
 html body.tall.portrait.portrait.portrait.portrait #ocCard{zoom:1.45;left:48.2px;top:318.7px;width:455.3px;right:auto;bottom:auto;transform:none;max-height:none;height:auto}
-html body.tall.portrait.portrait.portrait.portrait #ocCard{bottom:32.1px;max-height:none;overflow-y:auto;gap:6px}
+html body.tall.portrait.portrait.portrait.portrait #ocCard{bottom:32.1px;max-height:none;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+html body.tall.portrait.portrait.portrait.portrait #ocCard .oc-scroll{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+html body.tall.portrait.portrait.portrait.portrait #ocCard>.row.btns{flex:0 0 auto;margin-top:4px}
 html body.tall.portrait.portrait.portrait.portrait #ocCard .oc-stage{display:none}
 body.portrait .sheet{transform:none;zoom:calc(var(--pz) * .72);width:calc(94vw / (var(--pz) * .72));max-height:calc(90vh / (var(--pz) * .72));overflow-y:auto;margin-bottom:calc(3vw / (var(--pz) * .72));background:var(--card)}
 body.portrait .sheet>.pp,body.portrait .sheet>.ps{display:none}

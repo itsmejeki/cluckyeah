@@ -662,3 +662,5 @@ body.phone .chip-menu{font:inherit;font-weight:600;color:var(--ink);background:v
 body.phone .main-card .chip-menu{font-size:21px}
 body.phone #daySel{font:inherit;font-size:21px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:44px;flex:1 1 100%}
 body.phone .chip-menu[hidden]{display:none}
+
+.oc-scroll{display:contents}

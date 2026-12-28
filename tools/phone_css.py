@@ -216,6 +216,23 @@ a(f"{T} #stTitle,{T} #brRound{{font-size:{11.5*f/Z:.1f}px;font-family:inherit}}"
 # Breathe setup: How long? sits just above Start / Back to clock
 a(f"{P} #breatheSetup>.lbl{{margin-top:auto}}")
 a(f"{P} #breatheSetup>.row.btns{{margin-top:{14*f/Z:.1f}px}}")
+# Study timer: the timer card drops to the bottom, and the chick, his note, bubble and banner grow in the room it frees
+SR = f"{P}[data-screen=study]:has(#studyRun:not([hidden]))"
+def mdz(v, k):  # md() inside the zoomed card
+    return f"calc(({v}px + var(--d) * {k}px) * {f/Z:.4f})"
+CT = 543             # card top at d=0 (mock); moves 1:1 with the screen height
+STT, STH, STW = 84, 400, 196   # note top, height (moves 1:1 with d), width
+CW = 180             # chick width on the note
+a(f"{P} #studyRun{{top:{mdz(CT,1)}}}")
+a(f"{SR} #sticky{{left:{m(20)};top:{m(STT)};width:{m(STW)};height:{md(STH,1)}}}")
+CS = CW/330
+CY = STT + (STH-CW)/2   # chick top, centered on the note (moves .5 with d)
+a(f"{SR} #chickBtn{{left:{m(20+(STW-CW)/2)};top:{md(CY,.5)};transform:scale({CS*f:.4f})}}")
+a(f"{SR} #desk{{left:{m(20+(STW-CW)/2)};top:{md(CY+48*CW/120,.5)};transform:scale({CS*f:.4f})}}")
+SMID = STT + STH/2      # middle of the note (moves .5 with d)
+a(f"{SR} .bubble{{left:{m(226)};width:{m(172)};top:{md(SMID-5,.5)}}}")
+a(f"{P} #studyRun>.ttl{{left:{(230-36)*f/Z:.1f}px;width:{164*f/Z:.1f}px;top:{mdz(SMID+5-CT,.5-1)}}}")
+a(f"{P} #studyRun>.ttl #stTag{{font-size:{16*f/Z:.1f}px}}")
 a('/* Changes made from the preview page */')
 a('html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}')
 a('html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}')

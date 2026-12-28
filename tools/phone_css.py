@@ -75,9 +75,11 @@ a(f"{P} #stretchSetup{{display:flex;flex-direction:column;bottom:{24*f/Z:.1f}px;
 a(f"{P} #stretchSetup #routineBox{{flex:1 1 auto;overflow:auto;min-height:0;max-height:none}}")
 a(f"{P}[data-screen=stretch] #sioPromo{{display:none}}")
 # Breathe setup reaches down near the bottom too; buttons and note sit at its foot
-a(f"{P} #breatheSetup{{display:flex;flex-direction:column;bottom:{24*f/Z:.1f}px;height:auto}}")
-a(f"{P} #breatheSetup .row.btns{{margin-top:auto}}")
-a(f"{P}[data-screen=breathe]:has(#breatheSetup:not([hidden])) #sioPromo{{display:none!important}}")
+for _c in ["#breatheSetup","#breatheRun","#studySetup","#studyRun","#studyDone","#stretchDone"]:
+    a(f"{P} {_c}{{display:flex;flex-direction:column;bottom:{24*f/Z:.1f}px;height:auto}}")
+    a(f"{P} {_c} .row.btns{{margin-top:auto}}")
+a(f"{P} [hidden].main-card{{display:none!important}}")
+a(f"{P}[data-screen=breathe] #sioPromo,{P}[data-screen=study] #sioPromo{{display:none!important}}")
 # Siopao promo at the bottom (hidden on short screens, where the card needs the room)
 a(f"{P}[data-screen=study] #sioPromo,{P}[data-screen=breathe] #sioPromo{{display:flex;left:{m(54)};right:auto;top:auto;bottom:{m(16)};width:{m(328)};gap:0;align-items:flex-end}}")
 a(f"{P} #sioPromo .sio-bub{{width:{m(212)};font-size:{m(15)};padding:{m(12)} {m(14)};border-radius:{m(16)}}}")
@@ -146,7 +148,6 @@ a(f"{O} .bubble.len-m{{font-size:{15*f:.1f}px}}")
 a(f"{O} .bubble.len-l{{font-size:{13*f:.1f}px;line-height:1.12}}")
 a(f"{O} #bubbleText{{max-height:none;overflow:visible}}")
 # Short phones: Siopao still shows on the running screens, where there's room
-a(f"{P}.mshort[data-screen=study]:has(#studyRun:not([hidden])) #sioPromo,{P}.mshort[data-screen=breathe]:has(#breatheRun:not([hidden])) #sioPromo{{display:flex!important}}")
 # Home extras from the board: short weather, sparkles, "N today!" note
 a(f"{P} #home .wx-full{{display:none}}")
 a(f"{P} #home .wx-short{{display:inline}}")

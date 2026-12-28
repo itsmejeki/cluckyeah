@@ -612,7 +612,21 @@ let brRun = null;
 function showBreathe(part) {
   $('#breatheSetup').hidden = part !== 'setup'; $('#breatheRun').hidden = part !== 'run';
   if (part === 'setup') renderBreatheSetup();
+  if (part === 'run') requestAnimationFrame(sizePacer);
 }
+// Phone: the breathing circle grows to fill the free room in its card
+function sizePacer() {
+  const c = $('#breatheRun'), p = $('#brPacer'), btns = c && c.querySelector('.row.btns'), left = $('#brLeft');
+  if (!c || !p) return;
+  if (c.hidden || !document.body.classList.contains('tall') || !document.body.classList.contains('portrait') || !btns || !left) { p.style.removeProperty('--ps'); return; }
+  p.style.setProperty('--ps', '60px');
+  const k = c.getBoundingClientRect().width / (c.offsetWidth || 1) || 1;
+  const top = $('#brCounts').getBoundingClientRect().bottom;
+  const room = (btns.getBoundingClientRect().top - top) / k - left.offsetHeight - 8;
+  const inner = c.clientWidth - 40;
+  p.style.setProperty('--ps', Math.round(Math.max(120, Math.min(inner, room - 56))) + 'px');
+}
+addEventListener('resize', () => setTimeout(sizePacer, 300));
 function cycleLen(t) { return t.steps.reduce((a, [, s]) => a + s, 0); }
 function renderBreatheSetup() {
   $('#techChips').innerHTML = D.techniques.map((t, i) => `<button class="chip${i === S.tech ? ' on' : ''}" data-tech="${i}">${t.short}</button>`).join('');

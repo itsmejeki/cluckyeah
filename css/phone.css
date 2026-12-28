@@ -167,6 +167,12 @@ body.portrait .about-card .chip{font-size:calc(14px * var(--pz))}
 body.portrait .about-card,body.portrait .tour-card{background:var(--card);border-radius:calc(14px * var(--pz))}
 body.portrait .about-card>.pp,body.portrait .about-card>.ps,body.portrait .tour-card>.pp,body.portrait .tour-card>.ps{display:none}
 body.portrait .about-card>*,body.portrait .tour-card>*{flex-shrink:0}
+html body.tall.portrait.portrait.portrait.portrait #breatheRun .pacer{width:var(--ps,267.8px);height:var(--ps,267.8px);margin:auto 0 8.0px;flex:none}
+html body.tall.portrait.portrait.portrait.portrait #breatheRun .pacer-in{width:80%;height:80%}
+html body.tall.portrait.portrait.portrait.portrait #breatheRun .pacer-in b{font-size:calc(var(--ps,267.8px) * .11)}
+html body.tall.portrait.portrait.portrait.portrait #breatheRun .pacer-in span{font-size:calc(var(--ps,267.8px) * .24)}
+html body.tall.portrait.portrait.portrait.portrait #breatheRun .br-left{margin-bottom:auto}
+html body.tall.portrait.portrait.portrait.portrait #breatheRun .row.btns{margin-top:0}
 /* Changes made from the preview page */
 html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}
 html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}

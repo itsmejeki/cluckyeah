@@ -222,8 +222,9 @@ def mdz(v, k):  # md() inside the zoomed card
     return f"calc(({v}px + var(--d) * {k}px) * {f/Z:.4f})"
 def big_note(card, CT, STH, CW, tagsel=None, scr="study", desk=True, SPW=84):
     SR = f"{P}[data-screen={scr}]:has({card}:not([hidden]))"
-    STT, STW = 112, 196          # note top and width; the note's height moves 1:1 with the screen height
+    STT, STW = 86, 196          # note top and width; the note's height moves 1:1 with the screen height
     a(f"{P} {card}{{top:{mdz(CT,1)}}}")
+    STH = STH + 26               # the note reaches up near the top menu; its bottom stays put
     a(f"{SR} #sticky{{left:{m(20)};top:{m(STT)};width:{m(STW)};height:{md(STH,1)}}}")
     CS = CW/330
     CY = STT + STH - 35 - CW*1.0   # chick top: low on the note, his desk near the note's bottom

@@ -751,3 +751,8 @@ body.tab.srrun #srFeel{font-size:22px;display:inline-block;max-width:396px;white
 body.srrun:not(.portrait) #chickBtn{left:1063px;top:462px}
 body.srrun:not(.portrait) #stretchRun .next{height:131px}
 body.tab.srrun #stretchRun .next{top:332px}
+/* Phone sideways too: Stop goes back in the button row (no more ✕ in the top bar) */
+body.land.srrun #menuBtn{visibility:visible}
+body.land.srrun #stretchRun .btns{width:660px}
+body.land.srrun #srStop{position:static!important;width:auto!important;height:88px!important;padding:0 18px;border-radius:18px!important;background:var(--card);border-color:var(--ink);color:var(--ink);font-size:32px;flex:1}
+body.land.srrun #srStop::before,body.land.srrun #srStop::after{display:none}

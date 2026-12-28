@@ -94,7 +94,7 @@ function fit() {
   document.body.classList.toggle('portrait', portrait); document.body.classList.toggle('phone', Math.min(...(window.self !== window.top ? [innerWidth, innerHeight] : [window.screen.width, window.screen.height])) < 600);
   // The stage stretches to the screen's shape, so tall phones and wide phones have no empty bands.
   let W = 1280, H = 800;
-  if (portrait) { W = 800; H = Math.max(1280, Math.min(2000, Math.round(800 * vh / innerWidth))); }
+  if (portrait) { W = 800; H = Math.max(1280, Math.min(2000, Math.round(800 * vh / innerWidth))); if (innerWidth >= 600 && H < 1450) H = 1450; }   // tablets held upright use the phone's tall layout, centered with paper at the sides
   else { W = Math.max(1280, Math.min(2200, Math.round(800 * innerWidth / innerHeight))); H = Math.max(800, Math.min(1000, Math.round(1280 * innerHeight / innerWidth))); }   // squarer tablets (4:3) get a taller stage, centered
   const sc = Math.min(innerWidth / W, innerHeight / H);
   const ui = Math.max(1, Math.min(portrait ? 1.6 : 1.8, 46 / (52 * sc)));   // top buttons stay at least ~46px on small screens

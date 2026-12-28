@@ -664,3 +664,4 @@ body.phone #daySel{font:inherit;font-size:21px;font-weight:600;color:var(--ink);
 body.phone .chip-menu[hidden]{display:none}
 
 .oc-scroll{display:contents}
+.ttl{display:contents}

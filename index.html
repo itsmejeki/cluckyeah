@@ -71,7 +71,7 @@
   <!-- STRETCH -->
   <section id="stretch" class="screen" hidden>
     <div class="card main-card" id="stretchSetup"><div class="ps"></div><div class="pp"></div>
-      <div class="head-row"><h1>Stretch</h1><span class="note">Go easy, stop if it hurts.</span></div>
+      <div class="ttl"><div class="head-row"><h1>Stretch</h1><span class="note">Go easy, stop if it hurts.</span></div></div>
       <div class="row"><span class="lbl">Quick timer</span><button class="chip" data-quick="30">30s</button><button class="chip" data-quick="45">45s</button><button class="chip" data-quick="60">1 min</button></div>
       <div class="row"><label class="lbl" for="daySel">How’s your day?</label><select class="rest-sel day-sel" id="daySel"></select></div>
       <div class="inner" id="routineBox"></div>
@@ -93,7 +93,7 @@
       <div class="row btns"><button class="big white" id="srPause">Pause</button><button class="big white" id="srSkip">Skip</button><button class="big white" id="srStop">Stop</button></div>
     </div>
     <div class="card main-card" id="stretchDone" hidden><div class="ps"></div><div class="pp"></div>
-      <h1>All done, nice work!</h1>
+      <div class="ttl"><h1>All done, nice work!</h1></div>
       <p class="big-p" id="sdText"></p>
       <button class="chip-btn soft game-btn" id="sdGame">Play a quick game</button>
       <div class="row btns"><button class="big primary" id="sdMark">Mark stretched today</button><button class="big white" id="sdAgain">Again</button><button class="big white" data-go="home">Clock</button></div>
@@ -103,8 +103,8 @@
   <!-- STUDY -->
   <section id="study" class="screen" hidden>
     <div class="card main-card" id="studySetup"><div class="ps"></div><div class="pp"></div>
-      <h1>Study</h1>
-      <div class="sub-note">What are you working on?</div>
+      <div class="ttl"><h1>Study</h1>
+      <div class="sub-note">What are you working on?</div></div>
       <div class="row wrap" id="kindChips"></div>
       <div class="lbl">How long?</div>
       <div class="row wrap"><span class="row wrap" id="quickLens"></span><label class="chip own" id="ownLen"><span>Own:</span><input id="mins" type="number" min="1" max="240" value="25" inputmode="numeric" aria-label="Your own length in minutes"><span>min</span></label></div>
@@ -114,8 +114,8 @@
       <div class="row btns"><button class="big primary" id="studyStart">Start</button><button class="big white" data-go="home">Back to clock</button></div>
     </div>
     <div class="card main-card" id="studyRun" hidden><div class="ps"></div><div class="pp"></div>
-      <div class="tag-tape" id="stTag">Study</div>
-      <div class="head-row"><h2 id="stTitle">Study</h2></div>
+      <div class="ttl"><div class="tag-tape" id="stTag">Study</div>
+      <div class="head-row"><h2 id="stTitle">Study</h2></div></div>
       <div class="count-row"><div class="countdown huge" id="stCount">25:00</div><span class="left-word">left</span></div>
       <div class="bar"><div id="stBar"></div></div>
       <div class="note" id="stSub"></div>
@@ -124,7 +124,7 @@
       <button class="big white wide-btn" id="stDesk">Desk stretch</button>
     </div>
     <div class="card main-card" id="studyDone" hidden><div class="ps"></div><div class="pp"></div>
-      <h1>Study time done</h1>
+      <div class="ttl"><h1>Study time done</h1></div>
       <p class="big-p">Been sitting a while? Try the desk stretch.</p>
       <div class="row btns"><button class="big primary" id="deskStretch">Desk stretch</button><button class="big white" data-go="home">Clock</button></div>
     </div>
@@ -133,8 +133,8 @@
   <!-- BREATHE -->
   <section id="breathe" class="screen" hidden>
     <div class="card main-card" id="breatheSetup"><div class="ps"></div><div class="pp"></div>
-      <h1>Breathe</h1>
-      <div class="sub-note">Pick a way to breathe</div>
+      <div class="ttl"><h1>Breathe</h1>
+      <div class="sub-note">Pick a way to breathe</div></div>
       <div class="row wrap" id="techChips"></div>
       <div class="inner tip-y" id="techDesc"></div>
       <div class="lbl">How long?</div>
@@ -143,7 +143,7 @@
       <div class="note">Go gently. If you feel lightheaded, breathe normally.</div>
     </div>
     <div class="card main-card" id="breatheRun" hidden><div class="ps"></div><div class="pp"></div>
-      <div class="head-row"><h1 id="brName">Box breathing</h1><span class="note" id="brRound">Round 1</span></div>
+      <div class="ttl"><div class="head-row"><h1 id="brName">Box breathing</h1><span class="note" id="brRound">Round 1</span></div></div>
       <div class="counts-red" id="brCounts"></div>
       <div class="wind" id="wind"></div>
       <div class="pacer" id="brPacer"><div class="pacer-in"><b id="brCue">Breathe in</b><span id="brNum">4</span></div></div>

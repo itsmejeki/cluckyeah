@@ -120,7 +120,7 @@ a(f"{P} #ocCard .stats span{{font-size:{12.5*f/Z:.1f}px;line-height:1.15;white-s
 # Our chick: the next-outfit note moves up beside the sticky note, under the bubble
 OC = f"{P}[data-screen=ourchick]"
 a(f"{O}[data-screen=ourchick] .bubble{{top:{m(76)}}}")
-a(f"{P} #ocCard #ocOutfit{{position:absolute;z-index:2;left:{(176-36)*f/Z:.1f}px;top:{(157-238)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;padding:{6*f/Z:.1f}px {9*f/Z:.1f}px;gap:{8*f/Z:.1f}px;border:{2*f/Z:.1f}px solid var(--ink);border-radius:{12*f/Z:.1f}px;box-shadow:{2*f/Z:.1f}px {3*f/Z:.1f}px 0 var(--ink)}}")
+a(f"{P} #ocCard #ocOutfit{{position:absolute;z-index:2;left:{(176-36)*f/Z:.1f}px;top:{(151-238)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;padding:{6*f/Z:.1f}px {9*f/Z:.1f}px;gap:{8*f/Z:.1f}px;border:{2*f/Z:.1f}px solid var(--ink);border-radius:{12*f/Z:.1f}px;box-shadow:{2*f/Z:.1f}px {3*f/Z:.1f}px 0 var(--ink)}}")
 a(f"{P} #ocCard #ocOutfit .no-icon{{width:{36*f/Z:.1f}px;height:{36*f/Z:.1f}px;border-width:{2*f/Z:.1f}px;border-radius:{9*f/Z:.1f}px}}")
 a(f"{P} #ocCard #ocOutfit .no-icon svg{{width:{28*f/Z:.1f}px;height:{28*f/Z:.1f}px}}")
 a(f"{P} #ocCard #ocOutfit .no-text{{gap:0;min-width:0}}")
@@ -168,8 +168,8 @@ a(f"{P} #stretchSetup .head-row{{align-items:baseline;justify-content:space-betw
 # Long chick lines get smaller type so the bubble keeps its size
 a(f"{H} .bubble.len-m{{font-size:{17*f:.1f}px}}")
 a(f"{H} .bubble.len-l{{font-size:{15*f:.1f}px;line-height:1.12}}")
-a(f"{O} .bubble.len-m{{font-size:{15*f:.1f}px}}")
-a(f"{O} .bubble.len-l{{font-size:{13*f:.1f}px;line-height:1.12}}")
+a(f"{O} .bubble.len-m{{font-size:{14*f:.1f}px;line-height:1.15}}")
+a(f"{O} .bubble.len-l{{font-size:{12.5*f:.1f}px;line-height:1.12}}")
 a(f"{O} #bubbleText{{max-height:none;overflow:visible}}")
 # Short phones: Siopao still shows on the running screens, where there's room
 # Home extras from the board: short weather, sparkles, "N today!" note
@@ -197,11 +197,21 @@ a(f"{P} #breatheRun .pacer-in b{{font-size:calc(var(--ps,{200*f/Z:.1f}px) * .11)
 a(f"{P} #breatheRun .pacer-in span{{font-size:calc(var(--ps,{200*f/Z:.1f}px) * .24)}}")
 a(f"{P} #breatheRun .br-left{{margin-bottom:auto}}")
 a(f"{P} #breatheRun .row.btns{{margin-top:0}}")
-# Stretch setup: the title moves up beside the chick as a green ribbon banner (like Our chick)
-a(f"{O}[data-screen=stretch]:has(#stretchSetup:not([hidden])) .bubble{{top:{m(76)}}}")
-a(f"{P} #stretchSetup>.head-row{{position:absolute;z-index:2;left:{(176-36)*f/Z:.1f}px;top:{(157-247)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;margin:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{1*f/Z:.1f}px;min-height:{52*f/Z:.1f}px;background:#9ED9B0;padding:{6*f/Z:.1f}px {16*f/Z:.1f}px;clip-path:polygon(0 0,100% 0,calc(100% - {9*f/Z:.1f}px) 50%,100% 100%,0 100%,{9*f/Z:.1f}px 50%)}}")
-a(f"{P} #stretchSetup>.head-row h1{{font-size:{20*f/Z:.1f}px;line-height:1.05;margin:0}}")
-a(f"{P} #stretchSetup>.head-row .note{{font-size:{11.5*f/Z:.1f}px;color:var(--ink);font-weight:700;margin:0}}")
+# Card titles move up beside the chick as a green ribbon banner (like Our chick)
+a(f"{O}[data-screen=stretch] .bubble,{O}[data-screen=study] .bubble,{O}[data-screen=breathe] .bubble{{top:{m(76)}}}")
+BT=151
+for _c,_t in [("#stretchSetup",247),("#stretchDone",248),("#studySetup",238),("#studyRun",248),("#studyDone",248),("#breatheSetup",238),("#breatheRun",248)]:
+    a(f"{P} {_c}>.ttl{{position:absolute;z-index:2;left:{(176-36)*f/Z:.1f}px;top:{(BT-_t)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;margin:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{1*f/Z:.1f}px;min-height:{50*f/Z:.1f}px;background:#9ED9B0;padding:{6*f/Z:.1f}px {16*f/Z:.1f}px;clip-path:polygon(0 0,100% 0,calc(100% - {9*f/Z:.1f}px) 50%,100% 100%,0 100%,{9*f/Z:.1f}px 50%)}}")
+T=f"{P} .main-card>.ttl"
+a(f"{T} .head-row{{display:flex;flex-direction:column;align-items:flex-start;gap:{1*f/Z:.1f}px;margin:0;padding:0;flex-wrap:nowrap}}")
+a(f"{T} h1,{T} .tag-tape{{font-family:var(--fd);font-weight:700;font-size:{19*f/Z:.1f}px;line-height:1.05;margin:0;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}")
+a(f"{T} .tag-tape{{background:none;padding:0;transform:none;letter-spacing:0;text-transform:none;box-shadow:none;position:static}}")
+a(f"{T} .sub-note,{T} .note,{T} h2{{font-family:inherit;font-size:{11.5*f/Z:.1f}px;color:var(--ink);font-weight:700;margin:0;line-height:1.2;white-space:normal}}")
+a(f"{T}::before,{T}::after{{display:none}}")
+a(f"{P} #stretchSetup>.ttl h1,{P} #stretchDone>.ttl h1{{font-size:{19*f/Z:.1f}px}}")
+a(f"{P} #stretchDone>.ttl h1,{P} #studyDone>.ttl h1{{white-space:normal;font-size:{16*f/Z:.1f}px;line-height:1.1}}")
+a(f"{T} #brName,{T} #stTag{{font-size:{19*f/Z:.1f}px;white-space:nowrap}}")
+a(f"{T} #stTitle,{T} #brRound{{font-size:{11.5*f/Z:.1f}px;font-family:inherit}}")
 a('/* Changes made from the preview page */')
 a('html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}')
 a('html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}')

@@ -102,7 +102,7 @@ html body.tall.portrait.portrait.portrait.portrait #ocCard>.row.btns{flex:0 0 au
 html body.tall.portrait.portrait.portrait.portrait #ocCard>.badges{flex:0 0 auto;margin-top:4px}
 html body.tall.portrait.portrait.portrait.portrait #ocCard>.oc-head,html body.tall.portrait.portrait.portrait.portrait #ocCard>.stats{flex:0 0 auto}
 html body.tall.portrait.portrait.portrait.portrait:not([data-screen=home]):not([data-screen=game]):not(.srrun)[data-screen=ourchick] .bubble{top:147.6px}
-html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit{position:absolute;z-index:2;left:187.5px;top:-85.7px;width:286.6px;box-sizing:border-box;padding:8.0px 12.1px;gap:10.7px;border:2.7px solid var(--ink);border-radius:16.1px;box-shadow:2.7px 4.0px 0 var(--ink)}
+html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit{position:absolute;z-index:2;left:187.5px;top:-108.5px;width:254.4px;box-sizing:border-box;padding:8.0px 12.1px;gap:10.7px;border:2.7px solid var(--ink);border-radius:16.1px;box-shadow:2.7px 4.0px 0 var(--ink)}
 html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-icon{width:48.2px;height:48.2px;border-width:2.7px;border-radius:12.1px}
 html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-icon svg{width:37.5px;height:37.5px}
 html body.tall.portrait.portrait.portrait.portrait #ocCard #ocOutfit .no-text{gap:0;min-width:0}

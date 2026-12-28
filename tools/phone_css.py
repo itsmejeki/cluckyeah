@@ -118,7 +118,7 @@ a(f"{P} #ocCard>.oc-head,{P} #ocCard>.stats{{flex:0 0 auto}}")
 # Our chick: the next-outfit note moves up beside the sticky note, under the bubble
 OC = f"{P}[data-screen=ourchick]"
 a(f"{O}[data-screen=ourchick] .bubble{{top:{m(76)}}}")
-a(f"{P} #ocCard #ocOutfit{{position:absolute;z-index:2;left:{(176-36)*f/Z:.1f}px;top:{(174-238)*f/Z:.1f}px;width:{214*f/Z:.1f}px;box-sizing:border-box;padding:{6*f/Z:.1f}px {9*f/Z:.1f}px;gap:{8*f/Z:.1f}px;border:{2*f/Z:.1f}px solid var(--ink);border-radius:{12*f/Z:.1f}px;box-shadow:{2*f/Z:.1f}px {3*f/Z:.1f}px 0 var(--ink)}}")
+a(f"{P} #ocCard #ocOutfit{{position:absolute;z-index:2;left:{(176-36)*f/Z:.1f}px;top:{(157-238)*f/Z:.1f}px;width:{190*f/Z:.1f}px;box-sizing:border-box;padding:{6*f/Z:.1f}px {9*f/Z:.1f}px;gap:{8*f/Z:.1f}px;border:{2*f/Z:.1f}px solid var(--ink);border-radius:{12*f/Z:.1f}px;box-shadow:{2*f/Z:.1f}px {3*f/Z:.1f}px 0 var(--ink)}}")
 a(f"{P} #ocCard #ocOutfit .no-icon{{width:{36*f/Z:.1f}px;height:{36*f/Z:.1f}px;border-width:{2*f/Z:.1f}px;border-radius:{9*f/Z:.1f}px}}")
 a(f"{P} #ocCard #ocOutfit .no-icon svg{{width:{28*f/Z:.1f}px;height:{28*f/Z:.1f}px}}")
 a(f"{P} #ocCard #ocOutfit .no-text{{gap:0;min-width:0}}")

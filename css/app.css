@@ -683,3 +683,7 @@ select.chip-menu.picked,select#daySel.picked{background-color:#9ED9B0!important;
 @keyframes sp-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
 @keyframes sp-sleepy{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.94) translateY(3%)}}
 @media (prefers-reduced-motion:reduce){#sioPal .sp-body svg{animation:none!important}}
+#sioPal::after{content:'';position:absolute;z-index:-1;left:12%;width:76%;bottom:-6%;height:16%;border-radius:50%;background:rgba(30,34,48,.16);transition:transform .2s}
+#sioPal{isolation:isolate}
+#sioPal.jump::after,#sioPal.tapped::after{animation:sp-shadow .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes sp-shadow{35%{transform:scale(.6);opacity:.6}}

@@ -235,7 +235,7 @@ a(f"{SR} .bubble{{left:{m(226)};width:{m(172)};top:{m(SMID-5)}}}")
 a(f"{P} #studyRun>.ttl{{left:{(230-36)*f/Z:.1f}px;width:{164*f/Z:.1f}px;top:{mdz(SMID+5-CT,-1)}}}")
 a(f"{P} #studyRun>.ttl #stTag{{font-size:{16*f/Z:.1f}px}}")
 # Siopao buddy walks along the bottom of the chick note area, right of the note
-SPW = 62
+SPW = 84
 a(f"{SR} #sioPal{{display:block;width:{m(SPW)};top:{md(STT+STH-SPW*292/320,1)};left:calc({m(230)} + var(--sx,.5) * {(398-SPW-230)*f:.1f}px);font-size:{m(20)};transition:left 2.2s ease-in-out}}")
 a('/* Changes made from the preview page */')
 a('html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}')

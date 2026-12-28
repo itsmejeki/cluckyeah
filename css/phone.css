@@ -200,6 +200,14 @@ html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#study
 html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl{left:259.8px;width:219.6px;top:calc((-351px + var(--d) * -1px) * 1.3391)}
 html body.tall.portrait.portrait.portrait.portrait #studyRun>.ttl #stTag{font-size:21.4px}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studyRun:not([hidden])) #sioPal{display:block;width:163.1px;top:calc(845.3px + var(--d) * 1.942px);left:calc(446.6px + var(--sx,.5) * 163.1px);font-size:38.8px;transition:left 2.2s ease-in-out}
+html body.tall.portrait.portrait.portrait.portrait #studySetup{top:calc((445px + var(--d) * 1px) * 1.3391)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studySetup:not([hidden])) #sticky{left:38.8px;top:217.5px;width:380.6px;height:calc(586.4px + var(--d) * 1.942px)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studySetup:not([hidden])) #chickBtn{left:73.8px;top:calc(425.2px + var(--d) * 1.942px);transform:scale(0.9415)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studySetup:not([hidden])) #desk{left:73.8px;top:calc(549.5px + var(--d) * 1.942px);transform:scale(0.9415)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studySetup:not([hidden])) #desk::after{content:'';position:absolute;z-index:-1;left:4%;width:92%;bottom:-14px;height:26px;border-radius:50%;background:rgba(30,34,48,.16)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studySetup:not([hidden])) .bubble{left:438.8px;width:334.0px;top:353.4px}
+html body.tall.portrait.portrait.portrait.portrait #studySetup>.ttl{left:259.8px;width:219.6px;top:calc((-253px + var(--d) * -1px) * 1.3391)}
+html body.tall.portrait.portrait.portrait.portrait[data-screen=study]:has(#studySetup:not([hidden])) #sioPal{display:block;width:163.1px;top:calc(655.0px + var(--d) * 1.942px);left:calc(446.6px + var(--sx,.5) * 163.1px);font-size:38.8px;transition:left 2.2s ease-in-out}
 /* Changes made from the preview page */
 html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}
 html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}

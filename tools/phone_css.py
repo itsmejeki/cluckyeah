@@ -216,27 +216,28 @@ a(f"{T} #stTitle,{T} #brRound{{font-size:{11.5*f/Z:.1f}px;font-family:inherit}}"
 # Breathe setup: How long? sits just above Start / Back to clock
 a(f"{P} #breatheSetup>.lbl{{margin-top:auto}}")
 a(f"{P} #breatheSetup>.row.btns{{margin-top:{14*f/Z:.1f}px}}")
-# Study timer: the timer card drops to the bottom, and the chick, his note, bubble and banner grow in the room it frees
-SR = f"{P}[data-screen=study]:has(#studyRun:not([hidden]))"
+# Study timer and study setup: the card drops to the bottom, and the chick, his note, bubble and banner grow in the room it frees,
+# with a little Brew's Cool Siopao walking beside the note
 def mdz(v, k):  # md() inside the zoomed card
     return f"calc(({v}px + var(--d) * {k}px) * {f/Z:.4f})"
-CT = 543             # card top at d=0 (mock); moves 1:1 with the screen height
-STT, STH, STW = 112, 400, 196   # note top, height (moves 1:1 with d), width
-CW = 180             # chick width on the note
-a(f"{P} #studyRun{{top:{mdz(CT,1)}}}")
-a(f"{SR} #sticky{{left:{m(20)};top:{m(STT)};width:{m(STW)};height:{md(STH,1)}}}")
-CS = CW/330
-CY = STT + STH - 215    # chick top: low on the note, his desk near the note's bottom (moves 1:1 with d)
-a(f"{SR} #chickBtn{{left:{m(20+(STW-CW)/2)};top:{md(CY,1)};transform:scale({CS*f:.4f})}}")
-a(f"{SR} #desk{{left:{m(20+(STW-CW)/2)};top:{md(CY+48*CW/120,1)};transform:scale({CS*f:.4f})}}")
-a(f"{SR} #desk::after{{content:'';position:absolute;z-index:-1;left:4%;width:92%;bottom:-14px;height:26px;border-radius:50%;background:rgba(30,34,48,.16)}}")
-SMID = STT + 75         # bubble and banner sit up by the top of the note
-a(f"{SR} .bubble{{left:{m(226)};width:{m(172)};top:{m(SMID-5)}}}")
-a(f"{P} #studyRun>.ttl{{left:{(230-36)*f/Z:.1f}px;width:{164*f/Z:.1f}px;top:{mdz(SMID+5-CT,-1)}}}")
-a(f"{P} #studyRun>.ttl #stTag{{font-size:{16*f/Z:.1f}px}}")
-# Siopao buddy walks along the bottom of the chick note area, right of the note
-SPW = 84
-a(f"{SR} #sioPal{{display:block;width:{m(SPW)};top:{md(STT+STH-SPW*292/320,1)};left:calc({m(230)} + var(--sx,.5) * {(398-SPW-230)*f:.1f}px);font-size:{m(20)};transition:left 2.2s ease-in-out}}")
+def big_note(card, CT, STH, CW, tagsel=None):
+    SR = f"{P}[data-screen=study]:has({card}:not([hidden]))"
+    STT, STW = 112, 196          # note top and width; the note's height moves 1:1 with the screen height
+    a(f"{P} {card}{{top:{mdz(CT,1)}}}")
+    a(f"{SR} #sticky{{left:{m(20)};top:{m(STT)};width:{m(STW)};height:{md(STH,1)}}}")
+    CS = CW/330
+    CY = STT + STH - 35 - CW*1.0   # chick top: low on the note, his desk near the note's bottom
+    a(f"{SR} #chickBtn{{left:{m(20+(STW-CW)/2)};top:{md(CY,1)};transform:scale({CS*f:.4f})}}")
+    a(f"{SR} #desk{{left:{m(20+(STW-CW)/2)};top:{md(CY+48*CW/120,1)};transform:scale({CS*f:.4f})}}")
+    a(f"{SR} #desk::after{{content:'';position:absolute;z-index:-1;left:4%;width:92%;bottom:-14px;height:26px;border-radius:50%;background:rgba(30,34,48,.16)}}")
+    SMID = STT + 75              # bubble and banner sit up by the top of the note
+    a(f"{SR} .bubble{{left:{m(226)};width:{m(172)};top:{m(SMID-5)}}}")
+    a(f"{P} {card}>.ttl{{left:{(230-36)*f/Z:.1f}px;width:{164*f/Z:.1f}px;top:{mdz(SMID+5-CT,-1)}}}")
+    if tagsel: a(f"{P} {card}>.ttl {tagsel}{{font-size:{16*f/Z:.1f}px}}")
+    SPW = 84                     # Siopao walks along the bottom of the note, right of it
+    a(f"{SR} #sioPal{{display:block;width:{m(SPW)};top:{md(STT+STH-SPW*292/320,1)};left:calc({m(230)} + var(--sx,.5) * {(398-SPW-230)*f:.1f}px);font-size:{m(20)};transition:left 2.2s ease-in-out}}")
+big_note("#studyRun", 543, 400, 180, "#stTag")
+big_note("#studySetup", 445, 302, 160)
 a('/* Changes made from the preview page */')
 a('html body.tall.portrait.portrait.portrait.portrait .topbar{background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}')
 a('html body.tall.portrait.portrait.portrait.portrait #home .clock,html body.tall.portrait.portrait.portrait.portrait #home .clock.long{left:409.7px;right:auto;width:max-content;white-space:nowrap;transform:translateX(-50%)}')

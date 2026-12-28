@@ -11,14 +11,14 @@ html body.tall.portrait.portrait.portrait.portrait #topMenu:not([hidden]){displa
 html body.tall.portrait.portrait.portrait.portrait #topMenu button{position:relative;text-align:left;font-family:var(--fd);font-weight:600;font-size:35.0px;padding:23.3px 27.2px;border-radius:19.4px;color:var(--ink);background:none}
 html body.tall.portrait.portrait.portrait.portrait #topMenu button:active{background:var(--note)}
 html body.tall.portrait.portrait.portrait.portrait #home .week,html body.tall.portrait.portrait.portrait.portrait #home .row.center,html body.tall.portrait.portrait.portrait.portrait #home .grow,html body.tall.portrait.portrait.portrait.portrait #home .summary{display:none}
-html body.tall.portrait.portrait.portrait.portrait #home .date-tape{left:75.7px;top:219.4px;font-size:33.0px;padding:13.6px 31.1px;height:auto}
-html body.tall.portrait.portrait.portrait.portrait #home .clock{left:101.0px;top:271.8px;font-size:240.8px;letter-spacing:-5.8px;align-items:flex-end;background:none;padding:0;line-height:.92}
-html body.tall.portrait.portrait.portrait.portrait #home .clock.long{font-size:213.6px;top:295.1px;left:66.0px}
+html body.tall.portrait.portrait.portrait.portrait #home .date-tape{left:75.7px;top:176.7px;font-size:33.0px;padding:13.6px 31.1px;height:auto}
+html body.tall.portrait.portrait.portrait.portrait #home .clock{left:101.0px;top:229.1px;font-size:240.8px;letter-spacing:-5.8px;align-items:flex-end;background:none;padding:0;line-height:.92}
+html body.tall.portrait.portrait.portrait.portrait #home .clock.long{font-size:213.6px;top:252.4px;left:66.0px}
 html body.tall.portrait.portrait.portrait.portrait #home .clock.long .sec,html body.tall.portrait.portrait.portrait.portrait #home .clock.long .c.sec{font-size:.38em}
 html body.tall.portrait.portrait.portrait.portrait #home .clock .sec{font-size:.46em}
 html body.tall.portrait.portrait.portrait.portrait #home .clock .c.sec{font-size:.46em}
 html body.tall.portrait.portrait.portrait.portrait #home .clock .ampm{position:absolute;right:11.7px;top:35.0px;margin:0;font-size:50.5px;padding:1.9px 19.4px}
-html body.tall.portrait.portrait.portrait.portrait #home .wx-line{left:110.7px;top:493.2px;font-size:38.8px;padding:1.9px 19.4px}
+html body.tall.portrait.portrait.portrait.portrait #home .wx-line{left:110.7px;top:450.5px;font-size:38.8px;padding:1.9px 19.4px}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=home] #sticky{left:112.6px;top:calc(617.5px + var(--d) * 0.485px);width:594.2px;height:calc(683.5px + var(--d) * 0.971px);transform:rotate(-1.5deg)}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=home] #sticky::before{width:235.0px;height:66.0px;top:-25.2px;margin-left:-116.5px}
 html body.tall.portrait.portrait.portrait.portrait[data-screen=home] .bubble{box-sizing:border-box;left:155.3px;top:calc(656.3px + var(--d) * 0.485px);width:508.7px;min-height:155.3px;font-size:38.8px;line-height:1.25;padding:23.3px 35.0px}
@@ -154,7 +154,7 @@ html body.tall.portrait.portrait.portrait.portrait #home .wx-full{display:none}
 html body.tall.portrait.portrait.portrait.portrait #home .wx-short{display:inline}
 html body.tall.portrait.portrait.portrait.portrait #home .home-deco{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
 html body.tall.portrait.portrait.portrait.portrait #home .spark{position:absolute;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-html body.tall.portrait.portrait.portrait.portrait #home .spark.s1{left:679.6px;top:213.6px;width:46.6px;height:46.6px}
+html body.tall.portrait.portrait.portrait.portrait #home .spark.s1{left:679.6px;top:170.9px;width:46.6px;height:46.6px}
 html body.tall.portrait.portrait.portrait.portrait #home .spark.s2{left:58.3px;top:calc(1242.7px + var(--d) * 1.456px);width:38.8px;height:38.8px}
 html body.tall.portrait.portrait.portrait.portrait #home .today-n{position:absolute;left:485.4px;top:calc(1285.4px + var(--d) * 1.456px);font-family:'Patrick Hand',var(--fd);font-size:36.9px;color:var(--ink);transform:rotate(-4deg)}
 body.portrait .about-card,body.portrait .tour-card{width:calc(92vw / var(--pz) * 1px * var(--pz));max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}

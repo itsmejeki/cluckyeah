@@ -127,8 +127,8 @@ BC.sio.lift = function (free) {
   function clear() { seen = ""; (document.getElementById("view") || document.body).style.paddingBottom = ""; }
 };
 /* hide and seek: when no Siopao is on the screen, a small one peeks from the left or right side now and then. Tap him and he says hi */
-BC.sio.side = function (free) {
-  var WAIT = [20000, 45000], STAY = 3600, SAYS = ["You found me!", "Boo! Did I scare you?", "I’m not here…", "Bean watching you.", "Just checking your foam.", "Shh. Hide and seek."], FACE = ["smile", "happy", "cheeky", "shock", "smile"];
+BC.sio.side = function (free, says) {
+  var WAIT = [20000, 45000], STAY = 3600, SAYS = says || ["You found me!", "Boo! Did I scare you?", "I’m not here…", "Bean watching you.", "Just checking your foam.", "Shh. Hide and seek."], FACE = ["smile", "happy", "cheeky", "shock", "smile"];
   var el = null, say = null, T = 0, next = 0, last = "", still = 0, y0 = 0, n = Math.floor(Math.random() * 6), f = -1, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   function later() { next = Date.now() + WAIT[0] + Math.random() * (WAIT[1] - WAIT[0]); }
   function other() { return [].some.call(document.querySelectorAll(".sio"), function (x) { if (el && el.contains(x)) return false; var r = x.getBoundingClientRect(); return r.width > 30 && r.bottom > 6 && r.top < innerHeight - 6 && (!x.checkVisibility || x.checkVisibility({ visibilityProperty: true })); }); }

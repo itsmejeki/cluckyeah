@@ -87,7 +87,7 @@ a(f"{L} #breatheSetup>.note{{display:none}}")
 # Breathe (from Under the hood): left column = pick a way + how long; right column = the tall description
 a(f"{L} #breatheSetup{{display:block;columns:auto}}")
 a(f"{L} #breatheSetup>:not(#techDesc):not(.btns):not(.ps):not(.pp){{width:calc(50% - {z(8)})}}")
-a(f"{L} #breatheSetup>#techDesc{{position:absolute;left:calc(50% + {z(8)});right:{z(16)};top:{z(16)};height:208px;overflow:auto;margin:0}}")
+a(f"{L} #breatheSetup>#techDesc{{position:absolute;left:calc(50% + {z(8)});right:{z(16)};top:88.9px;height:208px;overflow:auto;margin:0}}")
 a(f"{L} #studySetup .inner.quote{{font-size:{z(13)};padding:{z(6)} {z(10)};margin-top:{z(8)}}}")
 a(f"{L} #breatheSetup .tip-y{{font-size:{z(13)};padding:{z(8)} {z(10)};margin-top:{z(6)}}}")
 a(f"{L} #stretchSetup>.ttl .head-row{{display:flex;align-items:baseline;justify-content:space-between;gap:{z(8)}}}")

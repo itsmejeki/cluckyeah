@@ -78,12 +78,16 @@ a(f"{O} .main-card .big{{min-height:{z(46)};height:auto;font-size:{z(17)};border
 a(f"{O} .main-card .row.btns{{gap:{z(10)};margin-top:{z(12)}}}")
 a(f"{O} .main-card .row{{gap:{z(8)}}}")
 # setup cards read as two columns, like the board; the buttons run across the bottom
-for card, first_right in [("#studySetup", "#studySetup>#kindChips + .chip-menu + .lbl"), ("#breatheSetup", "#breatheSetup>.lbl"), ("#stretchSetup", "#routineBox")]:
+for card, first_right in [("#studySetup", "#studySetup>.lbl ~ .lbl"), ("#stretchSetup", "#routineBox")]:
     a(f"{L} {card}{{display:block;columns:2;column-gap:{z(16)};column-fill:auto}}")
     a(f"{L} {first_right}{{break-before:column}}")
 a(f"{L} #studySetup>.row.btns,{L} #breatheSetup>.row.btns,{L} #breatheSetup>.note{{column-span:all}}")
 a(f"{L} #studySetup>.row.btns,{L} #breatheSetup>.row.btns{{position:absolute;left:{z(16)};right:{z(16)};bottom:{z(16)};margin:0}}")
 a(f"{L} #breatheSetup>.note{{display:none}}")
+# Breathe (from Under the hood): left column = pick a way + how long; right column = the tall description
+a(f"{L} #breatheSetup{{display:block;columns:auto}}")
+a(f"{L} #breatheSetup>:not(#techDesc):not(.btns):not(.ps):not(.pp){{width:calc(50% - {z(8)})}}")
+a(f"{L} #breatheSetup>#techDesc{{position:absolute;left:calc(50% + {z(8)});right:{z(16)};top:{z(16)};height:208px;overflow:auto;margin:0}}")
 a(f"{L} #studySetup .inner.quote{{font-size:{z(13)};padding:{z(6)} {z(10)};margin-top:{z(8)}}}")
 a(f"{L} #breatheSetup .tip-y{{font-size:{z(13)};padding:{z(8)} {z(10)};margin-top:{z(6)}}}")
 a(f"{L} #stretchSetup>.ttl .head-row{{display:flex;align-items:baseline;justify-content:space-between;gap:{z(8)}}}")
@@ -149,6 +153,11 @@ a(f"{L}.srrun #chickBtn{{translate:var(--exw) 0}}")
 a(f"{L}.srrun #stretch{{z-index:6;pointer-events:none}}")
 a(f"{L}.srrun #stretchRun{{pointer-events:none}}")
 a(f"{L}.srrun #stretchRun button,{L}.srrun #srFigBox,{L}.srrun #stretchRun .next{{pointer-events:auto}}")
+# Stretch running, moved in Under the hood (S24 Ultra sideways)
+a(f"{L}.srrun #srFigBox{{top:163px;left:87px}}")
+a(f"{L}.srrun #srFeel{{position:relative;top:67px}}")
+a(f"{L}.srrun #stretchRun .next{{top:317px;left:1166px;rotate:8deg}}")
+a(f"{L}.srrun #stretchRun>.ps{{top:463px;left:1184px}}")
 a(f"{L}.srrun #srStop{{left:calc(572px + var(--exw));top:-594px;width:{m(52)};height:{m(52)}!important;border-radius:{m(14)}}}")
 # ---- Peck the seeds (NbLandGame): dashed field on the left, the score card on the right
 a(f"{G} #sticky,{G} .bubble{{display:none!important}}")

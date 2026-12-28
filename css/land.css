@@ -58,14 +58,15 @@ html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game
 html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .row.btns{gap:14.9px;margin-top:17.9px}
 html body.land.land.land.land.land:not([data-screen=home]):not([data-screen=game]):not(.srrun) .main-card .row{gap:11.9px}
 html body.land.land.land.land.land #studySetup{display:block;columns:2;column-gap:23.9px;column-fill:auto}
-html body.land.land.land.land.land #studySetup>#kindChips + .chip-menu + .lbl{break-before:column}
-html body.land.land.land.land.land #breatheSetup{display:block;columns:2;column-gap:23.9px;column-fill:auto}
-html body.land.land.land.land.land #breatheSetup>.lbl{break-before:column}
+html body.land.land.land.land.land #studySetup>.lbl ~ .lbl{break-before:column}
 html body.land.land.land.land.land #stretchSetup{display:block;columns:2;column-gap:23.9px;column-fill:auto}
 html body.land.land.land.land.land #routineBox{break-before:column}
 html body.land.land.land.land.land #studySetup>.row.btns,html body.land.land.land.land.land #breatheSetup>.row.btns,html body.land.land.land.land.land #breatheSetup>.note{column-span:all}
 html body.land.land.land.land.land #studySetup>.row.btns,html body.land.land.land.land.land #breatheSetup>.row.btns{position:absolute;left:23.9px;right:23.9px;bottom:23.9px;margin:0}
 html body.land.land.land.land.land #breatheSetup>.note{display:none}
+html body.land.land.land.land.land #breatheSetup{display:block;columns:auto}
+html body.land.land.land.land.land #breatheSetup>:not(#techDesc):not(.btns):not(.ps):not(.pp){width:calc(50% - 11.9px)}
+html body.land.land.land.land.land #breatheSetup>#techDesc{position:absolute;left:calc(50% + 11.9px);right:23.9px;top:23.9px;height:208px;overflow:auto;margin:0}
 html body.land.land.land.land.land #studySetup .inner.quote{font-size:19.4px;padding:9.0px 14.9px;margin-top:11.9px}
 html body.land.land.land.land.land #breatheSetup .tip-y{font-size:19.4px;padding:11.9px 14.9px;margin-top:9.0px}
 html body.land.land.land.land.land #stretchSetup>.ttl .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:11.9px}
@@ -126,6 +127,10 @@ html body.land.land.land.land.land.srrun #chickBtn{translate:var(--exw) 0}
 html body.land.land.land.land.land.srrun #stretch{z-index:6;pointer-events:none}
 html body.land.land.land.land.land.srrun #stretchRun{pointer-events:none}
 html body.land.land.land.land.land.srrun #stretchRun button,html body.land.land.land.land.land.srrun #srFigBox,html body.land.land.land.land.land.srrun #stretchRun .next{pointer-events:auto}
+html body.land.land.land.land.land.srrun #srFigBox{top:163px;left:87px}
+html body.land.land.land.land.land.srrun #srFeel{position:relative;top:67px}
+html body.land.land.land.land.land.srrun #stretchRun .next{top:317px;left:1166px;rotate:8deg}
+html body.land.land.land.land.land.srrun #stretchRun>.ps{top:463px;left:1184px}
 html body.land.land.land.land.land.srrun #srStop{left:calc(572px + var(--exw));top:-594px;width:101.0px;height:101.0px!important;border-radius:27.2px}
 html body.land.land.land.land.land[data-screen=game] #sticky,html body.land.land.land.land.land[data-screen=game] .bubble{display:none!important}
 html body.land.land.land.land.land[data-screen=game] #gameField{display:block;position:absolute;left:77.7px;top:155.3px;width:calc(1048.5px + var(--dw) * 1.9417px);height:613.6px;border:5.8px dashed #C9C2B2;border-radius:35.0px;background:rgba(255,255,255,.4);box-sizing:border-box}

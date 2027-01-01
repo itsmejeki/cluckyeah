@@ -770,3 +770,5 @@ html body.tall.portrait.portrait.portrait.portrait.tabup #home .today-n{left:567
 html body.tab.tab.tab[data-screen=study] #sticky{top:160.3px;height:551.4px}
 html body.tab.tab.tab[data-screen=study] #chickBtn{top:362px}
 html body.tab.tab.tab[data-screen=study] #desk{top:525px}
+/* The note's darker yellow tape always sits in the middle of the note, on every screen and size */
+#sticky::before{left:50%!important;margin-left:0!important;translate:-50% 0}

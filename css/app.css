@@ -774,3 +774,6 @@ html body.tab.tab.tab[data-screen=study] #desk{top:525px}
 #sticky::before{left:50%!important;margin-left:0!important;translate:-50% 0}
 /* Tablets sideways, Study: the chick keeps his solid ground shadow (it shows under the desk) */
 html body.tab.tab.tab[data-screen=study] #chickBtn::after{display:block}
+/* Sideways (tablets): the top bar gets the same plain paper band as upright phones, edge to edge, no notebook lines behind it */
+html body.tab .topbar::before{content:'';position:absolute;z-index:-1;left:calc(-28px / var(--ui, 1));top:calc(-22px / var(--ui, 1));width:calc(var(--sw) / var(--ui, 1));bottom:calc(-16px / var(--ui, 1));background:var(--paper);box-shadow:inset 0 -3px 0 var(--sky)}
+html body.land.land.land.land.land .topbar{border-bottom:0;box-shadow:inset 0 -3px 0 var(--sky)}

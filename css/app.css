@@ -766,3 +766,7 @@ html body.tabup.tall.portrait.portrait.portrait.portrait #home .today-n{left:567
 html body.tall.portrait.portrait.portrait.portrait.tabup .topbar{left:calc(-1 * var(--bandx, 0px));width:calc(800px + 2 * var(--bandx, 0px))}
 html body.tall.portrait.portrait.portrait.portrait.tabup[data-screen=home] .bubble{left:157.1px;top:552px}
 html body.tall.portrait.portrait.portrait.portrait.tabup #home .today-n{left:567.1px;top:1081.6px}
+/* Tablets sideways, Study (Under the hood, saved Jan 1): taller note reaching up near the top bar, chick and desk lower */
+html body.tab.tab.tab[data-screen=study] #sticky{top:160.3px;height:551.4px}
+html body.tab.tab.tab[data-screen=study] #chickBtn{top:362px}
+html body.tab.tab.tab[data-screen=study] #desk{top:525px}

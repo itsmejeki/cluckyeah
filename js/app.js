@@ -1171,3 +1171,24 @@ addEventListener('resize', showScreenInfo); document.getElementById('aboutBtn')?
     ![].some.call(document.querySelectorAll('.overlay'), o => !o.hidden && o.offsetParent !== null);
   BC.sio.side(free, ['You found me!', 'Boo! Did I scare you?', 'Shh. Hide and seek.', 'Just peeking at your egg.', 'Stretch break soon?', 'I’m not here…', 'Cluck yeah!', 'Keep going, you got this.']);
 })();
+
+// Sideways, Stretch setup: the yellow note stretches down so its bottom lines up with the bottom of the Start routine / Back to clock buttons, on every size
+(function () {
+  const B = document.body, st = document.getElementById('stage'), note = document.getElementById('sticky'), btn = document.getElementById('startRoutine');
+  if (!st || !note || !btn) return;
+  let busy = false;
+  function align() {
+    if (busy) return; busy = true;
+    const on = (B.classList.contains('land') || B.classList.contains('tab')) && B.dataset.screen === 'stretch' && !B.classList.contains('srrun') && btn.offsetParent;
+    note.style.removeProperty('height');
+    if (on) {
+      const k = st.getBoundingClientRect().width / (st.offsetWidth || 1), n = note.getBoundingClientRect(), b = btn.getBoundingClientRect();
+      const grow = (b.bottom - n.bottom) / k;   // how far the note's bottom is from the buttons' bottom, in stage units
+      if (Math.abs(grow) > 1) note.style.setProperty('height', (note.offsetHeight + grow) + 'px', 'important');
+    }
+    busy = false;
+  }
+  new MutationObserver(() => requestAnimationFrame(align)).observe(B, { attributes: true, attributeFilter: ['class', 'data-screen'] });
+  addEventListener('resize', () => setTimeout(align, 400));
+  setTimeout(align, 600);
+})();

@@ -66,7 +66,7 @@ a(f"{O} .bubble{{left:{m(46)};top:{m(180)};width:{m(224)}}}")
 a(f"{O} #chickBtn{{left:{m(66)};top:{m(200)};transform-origin:0 0;transform:scale({184*f/330:.4f})}}")
 a(f"{O} #desk{{left:{m(60)};top:{m(278)};transform-origin:0 0;transform:scale({184*f/330:.4f})}}")
 # The cards: one look, zoomed so tablet-sized styles land on the board's sizes; they fill the room right of the note
-a(f"{O} .main-card{{zoom:{Z};left:{z(300)};top:{z(84)};bottom:{z(16)};width:calc(({580*f:.1f}px + var(--dw) * {f:.4f}px) / {Z});right:auto;max-height:none;height:auto;transform:none;padding:{z(16)};box-sizing:border-box;overflow:hidden}}")
+a(f"{O} .main-card{{zoom:{Z};left:{z(300)};top:{z(84)};bottom:{z(16)};width:calc(({580*f:.1f}px + var(--dw) * {f:.4f}px) / {Z});right:auto;max-height:none;height:auto;transform:none;padding:{z(16)};box-sizing:border-box;overflow:clip;overflow-clip-margin:24px}}")
 a(f"{O} .main-card>.ttl{{display:contents}}")
 a(f"{O} .main-card h1,{O} .main-card .ttl h1{{font-size:{z(29)};margin:0;line-height:1.1}}")
 a(f"{O} .main-card .sub-note{{font-size:{z(14)};margin:{z(2)} 0 {z(6)}}}")

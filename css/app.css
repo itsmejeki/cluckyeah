@@ -772,3 +772,5 @@ html body.tab.tab.tab[data-screen=study] #chickBtn{top:362px}
 html body.tab.tab.tab[data-screen=study] #desk{top:525px}
 /* The note's darker yellow tape always sits in the middle of the note, on every screen and size */
 #sticky::before{left:50%!important;margin-left:0!important;translate:-50% 0}
+/* Tablets sideways, Study: the chick keeps his solid ground shadow (it shows under the desk) */
+html body.tab.tab.tab[data-screen=study] #chickBtn::after{display:block}

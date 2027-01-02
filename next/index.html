@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CluckYeah · stretch, study, breathe</title>
+<meta name="description" content="A desk clock with a chick who helps you stretch, study and breathe.">
+<meta name="theme-color" content="#FAF9F3">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>/* Works offline. When an update arrives right after opening, switch to it at once; later than that, wait for the next open so nothing gets interrupted. */
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller,t=Date.now();navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&Date.now()-t<8000)location.reload()})}</script>
+<link rel="stylesheet" href="app/motion.css"><link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<div class="app" id="app" data-press="squish" data-tabs="folder"></div>
+<noscript>CluckYeah needs JavaScript to run.</noscript>
+<script src="app/data.js"></script><script src="app/art.js"></script><script src="app/seasons.js"></script><script src="app/core.js"></script>
+<script src="app/figures.js"></script><script src="app/move.js"></script><script src="app/siopao.js"></script><script src="app/turns.js"></script>
+<script src="app/animals.js"></script><script src="app/roam.js"></script><script src="app/voices.js"></script><script src="app/house.js"></script>
+<script src="app/yard.js"></script><script src="app/desk.js"></script><script src="app/more.js"></script><script src="app/app.js"></script>
+</body>
+</html>
